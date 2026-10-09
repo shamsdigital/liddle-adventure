@@ -1,0 +1,254 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import BookOpen from "@lucide/astro/icons/book-open";
+import FlaskConical from "@lucide/astro/icons/flask-conical";
+import HeartHandshake from "@lucide/astro/icons/heart-handshake";
+import Leaf from "@lucide/astro/icons/leaf";
+import PencilRuler from "@lucide/astro/icons/pencil-ruler";
+import Puzzle from "@lucide/astro/icons/puzzle";
+import Sprout from "@lucide/astro/icons/sprout";
+import CTASection from "../components/CTASection.astro";
+import HeroCarousel from "../components/HeroCarousel.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import { curriculums, homePrograms, imageUrls, pages } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.home;
+const curriculumIcons = [Sprout, FlaskConical, BookOpen, PencilRuler];
+const imagesDir = path.join(process.cwd(), "public/images");
+const heroSlides = [
+  {
+    src: imageUrls.carousel1,
+    file: "carousel-1.jpg",
+    alt: "A teacher sharing a storybook with a child at Liddle Adventures Learning Academy",
+  },
+  {
+    src: imageUrls.carousel2,
+    file: "carousel-2.jpg",
+    alt: "Children playing and learning in a classroom at Liddle Adventures Learning Academy",
+  },
+  {
+    src: imageUrls.carousel3,
+    file: "carousel-3.jpg",
+    alt: "Children exploring and discovering together at Liddle Adventures Learning Academy",
+  },
+  {
+    src: imageUrls.carousel4,
+    file: "carousel-4.jpg",
+    alt: "Children playing indoors at Liddle Adventures Learning Academy",
+  },
+].filter(slide => fs.existsSync(path.join(imagesDir, slide.file)));
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+>
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span> Early learning, thoughtfully grown
+        </div>
+        <h1>
+          <span class="hero-title-line">Unlocking <em>curiosity</em></span>
+          every day.
+        </h1>
+        <p class="hero-lede">
+          A supportive place where children can thrive, explore, and build a
+          strong foundation for future happiness and success.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="/student-registration"
+            >Explore registration <ArrowUpRight size={17} /></a
+          >
+          <a class="text-link" href="/services-1"
+            >See our curriculums <ArrowDownRight size={16} /></a
+          >
+        </div>
+        <div class="hero-trust">
+          <span><HeartHandshake size={16} /> Caring environment</span>
+          <span><Puzzle size={16} /> Learning through play</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <HeroCarousel slides={heroSlides} />
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-section">
+    <div class="container statement-grid">
+      <div class="statement-visual tone-0">
+        <div class="statement-image-wrap">
+          <span class="blob blob-a"></span>
+          <span class="blob blob-b"></span>
+          <span class="blob blob-c"></span>
+          <img
+            src={imageUrls.statement}
+            alt="Children learning in a caring classroom at Liddle Adventures Learning Academy"
+            loading="lazy"
+          />
+          <span class="statement-sticker">Everyday play</span>
+        </div>
+      </div>
+      <div class="statement-copy">
+        <span class="eyebrow">Our point of view</span>
+        <h2>Every child brings a world of possibility.</h2>
+        <p>
+          At Liddle Adventures Learning Academy, we’re proud to provide a caring
+          and safe environment for your children. By following our mission,
+          vision and values, we create a nurturing, stimulating and welcoming
+          learning environment for all children.
+        </p>
+        <a class="text-link" href="/our-team"
+          >Meet the people behind the care <ArrowUpRight size={16} /></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="programs-section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Learning through play"
+        title="A place for every little learner."
+        body="From infants and wobblers through Pre-K, school-age care, and summer camp, each classroom follows Frog Street curricula made for that age."
+      />
+      <div class="program-grid">
+        {
+          homePrograms.map((program, index) => (
+            <article class={`program-card tone-${index % 4}`}>
+              <a class="program-card-link" href={program.href}>
+                <div class="program-card-image">
+                  <span class="blob blob-a"></span>
+                  <span class="blob blob-b"></span>
+                  <span class="blob blob-c"></span>
+                  <img
+                    src={program.image}
+                    alt={`${program.title} at Liddle Adventures Learning Academy`}
+                    loading="lazy"
+                  />
+                  <span class="program-age">{program.age}</span>
+                </div>
+                <div class="program-card-body">
+                  <span class="age-label">{program.curriculum}</span>
+                  <h3>{program.shortTitle}</h3>
+                  <p>{program.summary}</p>
+                  <span class="program-card-cta">
+                    View program <ArrowUpRight size={20} />
+                  </span>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="programs-volunteer-link">
+        <a class="text-link" href="/general-6#volunteers"
+          >Teen volunteer opportunities, ages 13–15 <ArrowUpRight size={16} /></a
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="rhythm-section">
+    <div class="container rhythm-grid">
+      <div class="rhythm-visual tone-2">
+        <div class="rhythm-image">
+          <span class="blob blob-a"></span>
+          <span class="blob blob-b"></span>
+          <span class="blob blob-c"></span>
+          <img
+            src={imageUrls.rhythm}
+            alt="Children exploring a playful learning space"
+            loading="lazy"
+          />
+          <span class="statement-sticker">Play is serious work</span>
+        </div>
+      </div>
+      <div class="rhythm-copy">
+        <span class="eyebrow">The Liddle Adventures story</span>
+        <h2>Growing futures with heart, patience, and play.</h2>
+        <p>
+          We provide our students with the tools they need for future happiness
+          and success. Our unique programs incorporate a variety of educational
+          theories, while always keeping the child’s best interests in mind and
+          allowing for hands-on, experiential learning.
+        </p>
+        <div class="mini-values">
+          <span
+            ><span class="value-icon yellow"><Leaf size={20} /></span><strong
+              >Curiosity</strong
+            ></span
+          >
+          <span
+            ><span class="value-icon coral"
+              ><HeartHandshake size={20} /></span
+            ><strong>Connection</strong></span
+          >
+          <span
+            ><span class="value-icon blue"><Puzzle size={20} /></span><strong
+              >Confidence</strong
+            ></span
+          >
+        </div>
+        <a class="text-link" href="/our-team"
+          >Get to know our team <ArrowUpRight size={16} /></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="curriculum-teaser">
+    <div class="container">
+      <div class="curriculum-teaser-head">
+        <div>
+          <span class="eyebrow">Thoughtful by design</span>
+          <h2>Many ways to wonder. <em>One caring approach.</em></h2>
+        </div>
+        <div class="curriculum-teaser-copy">
+          <p>
+            Our curriculum choices bring together research, exploration,
+            literacy, math, arts, and social-emotional learning in ways that
+            make every day feel meaningful.
+          </p>
+          <a class="button button-dark" href="/services-1"
+            >Explore curriculums <ArrowUpRight size={17} /></a
+          >
+        </div>
+      </div>
+      <div class="curriculum-teaser-list">
+        {
+          curriculums.map((item, index) => {
+            const Icon = curriculumIcons[index];
+            return (
+              <a
+                class={`participating-card tone-${index} curriculum-teaser-card`}
+                href="/services-1"
+              >
+                <div class="participating-visual" aria-hidden="true">
+                  <span class="blob blob-a"></span>
+                  <span class="blob blob-b"></span>
+                  <span class="blob blob-c"></span>
+                  <div class="participating-icon">
+                    <Icon size={40} stroke-width={1.8} />
+                  </div>
+                </div>
+                <div class="participating-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.eyebrow}</p>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+  <CTASection />
+</BaseLayout>

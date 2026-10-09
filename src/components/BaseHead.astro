@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+import { brand, imageUrls, siteUrl } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  noIndex?: boolean;
+}
+
+const { title, description, canonical, noIndex = false } = Astro.props;
+const ogImage = imageUrls.hero;
+const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
+const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#112b3c" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noIndex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={noIndex ? "noindex, follow" : "index, follow"} />
+<meta name="author" content={brand.name} />
+<meta name="reply-to" content={brand.email} />
+<meta name="geo.region" content="US-VA" />
+<meta name="geo.placename" content={`${brand.address.city}, ${brand.address.region}`} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={brand.name} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<link rel="icon" href={imageUrls.logo} type="image/jpeg" />
+{
+  analyticsEndpoint && analyticsWebsiteId && (
+    <script
+      defer
+      src={`${analyticsEndpoint}/umami`}
+      data-website-id={analyticsWebsiteId}
+    />
+  )
+}
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="generator" content={Astro.generator} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://static.wixstatic.com" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="application-name" content={brand.shortName} />
+<link rel="alternate" href={siteUrl} hreflang="en-US" />

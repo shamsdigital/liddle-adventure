@@ -1,0 +1,75 @@
+---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import { breadcrumbJsonLd, pages, team } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.team;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  jsonLd={breadcrumbJsonLd("Our team", page.path)}
+>
+  <PageHero
+    eyebrow="The people behind the play"
+    title="Meet our team"
+    body="The five managers who lead Liddle Adventures Learning Academy, from ownership through daily program direction."
+    accent="coral"
+  />
+  <Breadcrumbs current="Our team" />
+  <section class="team-section container">
+    <div class="team-intro">
+      <div class="team-intro-copy">
+        <span class="eyebrow">Leadership first</span>
+        <p>
+          At Liddle Adventures Learning Academy, our managers lead a safe,
+          nurturing, and enriching environment where every child can flourish.
+        </p>
+      </div>
+      <div class="team-intro-facts">
+        <div>
+          <strong>{team.length}</strong>
+          <span>Managers</span>
+        </div>
+        <div>
+          <strong>Birth–12</strong>
+          <span>Ages we serve</span>
+        </div>
+        <div>
+          <strong>Licensed</strong>
+          <span>Virginia child care</span>
+        </div>
+      </div>
+    </div>
+    <div class="team-grid">
+      {
+        team.map((member, index) => (
+          <article class={`participating-card team-card tone-${index % 4}`}>
+            <div class="participating-visual">
+              <span class="blob blob-a"></span>
+              <span class="blob blob-b"></span>
+              <span class="blob blob-c"></span>
+              <div class="team-photo">
+                <img
+                  src={member.image}
+                  alt={`${member.name}, ${member.role}`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="participating-card-body team-card-copy">
+              <span class="eyebrow">{member.role}</span>
+              <h2>{member.name}</h2>
+              <p>{member.bio}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <CTASection compact />
+</BaseLayout>

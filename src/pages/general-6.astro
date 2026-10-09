@@ -1,0 +1,188 @@
+---
+import Apple from "@lucide/astro/icons/apple";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Droplets from "@lucide/astro/icons/droplets";
+import HeartHandshake from "@lucide/astro/icons/heart-handshake";
+import Sprout from "@lucide/astro/icons/sprout";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import {
+  brand,
+  breadcrumbJsonLd,
+  imageUrls,
+  pages,
+  participatingPrograms,
+  programs,
+  volunteerProgram,
+} from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.programs;
+const icons = [Droplets, Apple, Sprout];
+
+function programId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  jsonLd={breadcrumbJsonLd("Programs", page.path)}
+>
+  <PageHero
+    eyebrow="Infant through school-age, plus teen volunteers"
+    title="Programs for every stage"
+    body="Seven age groups with matching Frog Street curricula, a supervised teen volunteer path, and nutrition programs that fuel the day."
+    accent="blue"
+  />
+  <Breadcrumbs current="Programs" />
+  <section class="age-groups-section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Classrooms by age"
+        title="A place for every little learner."
+        body="Each group has its own rhythm, curriculum, and daily goals, from first tummy time through after-school clubs and summer camp."
+      />
+      <div class="age-groups-stack">
+        {
+          programs.map((program, index) => (
+            <article
+              class={`programs-intro-copy age-group-card tone-${index % 4}`}
+              id={program.slug}
+            >
+              <div class="programs-intro-visual">
+                <span class="blob blob-a"></span>
+                <span class="blob blob-b"></span>
+                <span class="blob blob-c"></span>
+                <img
+                  src={program.image}
+                  alt={`${program.title} at Liddle Adventures Learning Academy`}
+                  loading="lazy"
+                />
+              </div>
+              <div class="programs-intro-text">
+                <span class="eyebrow">{program.age}</span>
+                <h2>{program.title}</h2>
+                <p class="age-group-tagline">{program.tagline}</p>
+                <p>{program.description}</p>
+                <div class="programs-intro-pills">
+                  <span>{program.curriculum}</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+        <article class="participating-card volunteer-card tone-1" id={volunteerProgram.slug}>
+          <div class="participating-visual" aria-hidden="true">
+            <span class="blob blob-a"></span>
+            <span class="blob blob-b"></span>
+            <span class="blob blob-c"></span>
+            <div class="participating-icon">
+              <HeartHandshake size={48} stroke-width={1.8} />
+            </div>
+          </div>
+          <div class="participating-card-body">
+            <span class="eyebrow">{volunteerProgram.age}</span>
+            <h2>{volunteerProgram.title}</h2>
+            <p class="age-group-tagline">{volunteerProgram.tagline}</p>
+            <p>{volunteerProgram.description}</p>
+            <ul class="volunteer-helps">
+              {
+                volunteerProgram.helps.map((item) => (
+                  <li>{item}</li>
+                ))
+              }
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="programs-page-intro container" id="nutrition">
+    <div class="programs-intro-copy tone-0">
+      <div class="programs-intro-visual">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <img
+          src={imageUrls.playroom}
+          alt="A child playing and learning at Liddle Adventures Learning Academy"
+          loading="lazy"
+        />
+      </div>
+      <div class="programs-intro-text">
+        <span class="eyebrow">Nourishment is part of care</span>
+        <h2>Fuel for play, learning, and growth.</h2>
+        <p>
+          We believe kids should have access to fresh fruit and nutritious meals
+          that fuel their play, learning, and growth. These programs help us make
+          healthy choices part of the everyday experience.
+        </p>
+        <div class="programs-intro-pills">
+          <span>Fresh fruit</span>
+          <span>Nutritious meals</span>
+          <span>Everyday play</span>
+        </div>
+        <a
+          href="https://www.myplate.gov"
+          target="_blank"
+          rel="noreferrer"
+          class="text-link">Explore MyPlate <ArrowUpRight size={16} /></a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="participating-section">
+    <div class="container participating-grid">
+      {
+        participatingPrograms.map((program, index) => {
+          const Icon = icons[index];
+          return (
+            <article class={`participating-card tone-${index}`} id={programId(program.title)}>
+              <a
+                class="participating-card-link"
+                href={program.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div class="participating-visual" aria-hidden="true">
+                  <span class="blob blob-a"></span>
+                  <span class="blob blob-b"></span>
+                  <span class="blob blob-c"></span>
+                  <div class="participating-icon">
+                    <Icon size={48} stroke-width={1.8} />
+                  </div>
+                </div>
+                <div class="participating-card-body">
+                  <span class="eyebrow">{program.eyebrow}</span>
+                  <h2>{program.title}</h2>
+                  <p>{program.description}</p>
+                  <span class="participating-cta">
+                    Learn more <ArrowUpRight size={20} />
+                  </span>
+                </div>
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+  <section class="callout-strip">
+    <div class="container callout-inner">
+      <span class="callout-symbol">✳</span>
+      <p>
+        Questions about classrooms, volunteers, or meals?{" "}
+        <a href={brand.phoneHref}>Give us a call at {brand.phone}.</a>
+      </p>
+    </div>
+  </section>
+  <CTASection />
+</BaseLayout>

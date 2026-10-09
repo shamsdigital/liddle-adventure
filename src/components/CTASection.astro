@@ -1,0 +1,32 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Phone from "@lucide/astro/icons/phone";
+import { brand } from "../data/site";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class:list={["cta-section", compact && "compact"]}>
+  <div class="container cta-inner">
+    <div class="cta-copy">
+      <span class="eyebrow">Your next step</span>
+      <h2>Let’s make room for wonder.</h2>
+      <p>
+        Have a question about our programs or curriculum? Our team would be
+        happy to help.
+      </p>
+    </div>
+    <div class="cta-actions">
+      <a class="button button-dark" href="/student-registration"
+        >Student registration <ArrowUpRight size={17} /></a
+      >
+      <a class="button button-cta-outline" href={brand.phoneHref}
+        ><Phone size={16} /> Call {brand.phone}</a
+      >
+    </div>
+  </div>
+</section>

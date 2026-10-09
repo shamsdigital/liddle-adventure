@@ -1,0 +1,114 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import ClipboardCheck from "@lucide/astro/icons/clipboard-check";
+import FileCheck2 from "@lucide/astro/icons/file-check-2";
+import Phone from "@lucide/astro/icons/phone";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import PageHero from "../components/PageHero.astro";
+import { brand, breadcrumbJsonLd, imageUrls, pages } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.registration;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  jsonLd={breadcrumbJsonLd("Student registration", page.path)}
+>
+  <PageHero
+    eyebrow="New or returning student"
+    title="Student registration"
+    body="We're excited to learn more about your family and help you take the next step with Liddle Adventures."
+    accent="coral"
+  />
+  <Breadcrumbs current="Student registration" />
+  <section class="registration-section container">
+    <div class="registration-grid">
+      <div class="registration-copy tone-1">
+        <div class="registration-copy-visual">
+          <span class="blob blob-a"></span>
+          <span class="blob blob-b"></span>
+          <span class="blob blob-c"></span>
+          <img
+            src={imageUrls.sleepingBaby}
+            alt="Children exploring and learning at Liddle Adventures Learning Academy"
+            loading="lazy"
+          />
+        </div>
+        <div class="registration-copy-body">
+          <span class="eyebrow">Start here</span>
+          <h2>Ready when you are.</h2>
+          <p>
+            Use our secure Procare registration link to begin. If you have
+            questions about the process or what your child needs, reach out to our
+            team directly.
+          </p>
+          <div class="registration-cta">
+            <a
+              class="button registration-cta-button"
+              href={brand.registrationUrl}
+              target="_blank"
+              rel="noreferrer"
+              >Register your child <ArrowUpRight size={22} /></a
+            >
+            <small>Opens our secure Procare registration form in a new tab</small>
+          </div>
+          <a class="text-link" href={brand.phoneHref}
+            ><Phone size={16} /> Questions? Call {brand.phone}</a
+          >
+        </div>
+      </div>
+      <aside class="registration-card tone-0">
+        <div class="registration-visual" aria-hidden="true">
+          <span class="blob blob-a"></span>
+          <span class="blob blob-b"></span>
+          <span class="blob blob-c"></span>
+          <div class="registration-icon">
+            <ClipboardCheck size={48} stroke-width={1.8} />
+          </div>
+        </div>
+        <div class="registration-card-body">
+          <span class="eyebrow">General info</span>
+          <h2>Qualifying ages</h2>
+          <p class="age-range">Birth to 12 years</p>
+          <div class="requirements-heading">
+            <FileCheck2 size={18} /> Please prepare
+          </div>
+          <ul>
+            <li>Birth Certificate Copy</li>
+            <li>Immunization / Well Child Visit Copy</li>
+            <li>School Entrance Health Form</li>
+            <li>Medication Consent Form</li>
+            <li>Registration Fee</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="registration-notes">
+    <div class="container registration-notes-grid">
+      <div>
+        <ShieldCheck size={22} />
+        <h3>Have questions?</h3>
+        <p>
+          Email{" "}
+          <a href={brand.emailHref}>{brand.email}</a>{" "}
+          or call before you begin if you want to walk through the steps.
+        </p>
+      </div>
+      <div>
+        <Phone size={22} />
+        <h3>Call the academy</h3>
+        <a href={brand.phoneHref}>{brand.phone}</a>
+      </div>
+      <div>
+        <FileCheck2 size={22} />
+        <h3>Already registered?</h3>
+        <p>Returning students can use the same registration link above.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

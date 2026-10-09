@@ -1,0 +1,46 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { canonicalUrl, localBusinessJsonLd } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noIndex?: boolean;
+}
+
+const { title, description, path, jsonLd = [], noIndex = false } = Astro.props;
+const schemas = [
+  localBusinessJsonLd(),
+  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      canonical={canonicalUrl(path)}
+      noIndex={noIndex}
+    />
+    {
+      schemas.map(schema => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <div class="site-frame">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

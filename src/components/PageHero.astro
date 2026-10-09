@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  body?: string;
+  accent?: "yellow" | "coral" | "blue";
+}
+
+const { eyebrow, title, body, accent = "yellow" } = Astro.props;
+---
+
+<section class={`page-hero accent-${accent}`}>
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title}</h1>
+      {body && <p>{body}</p>}
+    </div>
+  </div>
+  <div class="page-hero-doodle doodle-one">✳</div>
+  <div class="page-hero-doodle doodle-two">○</div>
+</section>

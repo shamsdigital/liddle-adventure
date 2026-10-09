@@ -1,0 +1,110 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import BookOpen from "@lucide/astro/icons/book-open";
+import FlaskConical from "@lucide/astro/icons/flask-conical";
+import PencilRuler from "@lucide/astro/icons/pencil-ruler";
+import Sprout from "@lucide/astro/icons/sprout";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import { breadcrumbJsonLd, curriculums, imageUrls, pages } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.curriculums;
+const icons = [Sprout, FlaskConical, BookOpen, PencilRuler];
+
+function curriculumId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  jsonLd={breadcrumbJsonLd("Curriculums", page.path)}
+>
+  <PageHero
+    eyebrow="Providing everything your child needs on a daily basis"
+    title="Offered curriculums"
+    body="Our curriculum choices foster development at every stage, with a focus on nurturing curiosity and a love for learning."
+    accent="yellow"
+  />
+  <Breadcrumbs current="Curriculums" />
+  <section class="curriculum-intro container">
+    <div class="curriculum-intro-copy tone-2">
+      <div class="curriculum-intro-visual">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <img
+          src={imageUrls.hero}
+          alt="A teacher sharing a storybook with a child at Liddle Adventures Learning Academy"
+          loading="lazy"
+        />
+      </div>
+      <div class="curriculum-intro-text">
+        <span class="eyebrow">Learning with purpose</span>
+        <h2>A partnership around your child's growth.</h2>
+        <p>
+          Introducing our curriculums to families is all about clear communication
+          and excitement for their child's growth. Consistency in our updates and
+          feedback ensures parents feel involved and reassured that their child is
+          in a supportive and enriching environment.
+        </p>
+        <p>
+          It is all about building a partnership with our parents, where their
+          input and engagement are welcomed and valued.
+        </p>
+        <div class="programs-intro-pills">
+          <span>Clear communication</span>
+          <span>Child's growth</span>
+          <span>Family partnership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="curriculum-list-section">
+    <div class="container curriculum-grid">
+      {
+        curriculums.map((item, index) => {
+          const Icon = icons[index];
+          return (
+            <article
+              class={`participating-card tone-${index}`}
+              id={curriculumId(item.title)}
+            >
+              <a
+                class="participating-card-link"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div class="participating-visual" aria-hidden="true">
+                  <span class="blob blob-a"></span>
+                  <span class="blob blob-b"></span>
+                  <span class="blob blob-c"></span>
+                  <div class="participating-icon">
+                    <Icon size={48} stroke-width={1.8} />
+                  </div>
+                </div>
+                <div class="participating-card-body">
+                  <span class="eyebrow">{item.eyebrow}</span>
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
+                  <span class="participating-cta">
+                    Learn more <ArrowUpRight size={20} />
+                  </span>
+                </div>
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+  <CTASection />
+</BaseLayout>
