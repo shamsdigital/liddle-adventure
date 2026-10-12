@@ -9,7 +9,8 @@ import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { siteImages } from "../data/images";
-import { breadcrumbJsonLd, curriculums, pages } from "../data/site";
+import LastUpdated from "../components/LastUpdated.astro";
+import { curriculums, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.curriculums;
@@ -27,7 +28,7 @@ function curriculumId(title: string) {
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Curriculums", page.path)}
+  breadcrumbName="Curriculum"
 >
   <PageHero
     eyebrow="Providing everything your child needs on a daily basis"
@@ -110,5 +111,6 @@ function curriculumId(title: string) {
       }
     </div>
   </section>
+  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>

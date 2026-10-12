@@ -23,31 +23,44 @@ Branch: `rupesh` · Site: https://www.liddleadventures.com
 
 ## Phase 2 — Performance
 
-- [ ] Pending
+- [x] Self-hosted fonts, src/assets images, LCP preload, inline CSS, `_headers`, Lighthouse CI
+- [x] After-phase-2 Lighthouse home: Perf 94, A11y 100, BP 100, SEO 100 (LCP ~3.0s)
+- [x] Commit `phase-2`
 
 ## Phase 3 — Accessibility
 
-- [ ] Pending
+- [x] Carousel pause/play, hover/focus pause, aria-pressed dots, reduced motion
+- [x] Skip link, focus-visible, 44px mobile nav targets, contrast tweaks on eyebrows
+- [x] External links: noopener + “opens in new tab”
+- [x] Commit `phase-3`
 
 ## Phase 4 — On-page SEO
 
-- [ ] Pending
+- [x] `docs/keyword-map.md`, meta length check script, updated titles/descriptions
+- [x] FAQ (home + enroll), at-a-glance, trust scaffold, program answer-first leads
+- [x] Commit `phase-4`
 
 ## Phase 5 — Structured data
 
-- [ ] Pending
+- [x] `@graph` in `src/lib/schema.ts`, program ages, FAQPage, Person on team page
+- [x] `scripts/lint-jsonld.mjs` wired to build
+- [x] C9 logged in OPEN_QUESTIONS (CID not auto-verified)
+- [x] Commit `phase-5`
 
 ## Phase 6 — GEO / AEO
 
-- [ ] Pending
+- [x] llms.txt + robots aligned; `docs/ai-prompt-baseline.md`; Last updated UI
+- [x] Commit `phase-6`
 
 ## Phase 7 — Measurement
 
-- [ ] Pending
+- [x] `Analytics.astro`, `.env.example`, UTM + measurement owner checklist
+- [x] Commit `phase-7`
 
 ## Phase 8 — Owner handover docs
 
-- [ ] Pending
+- [x] `docs/cloudflare-checklist.md`, `docs/gbp-local-seo-checklist.md`
+- [x] Commit `phase-8`
 
 ## Phase 9 — Final verification & reporting
 

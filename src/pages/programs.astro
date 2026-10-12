@@ -8,11 +8,11 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
+import LastUpdated from "../components/LastUpdated.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { siteImages } from "../data/images";
 import {
   brand,
-  breadcrumbJsonLd,
   pages,
   participatingPrograms,
   programs,
@@ -35,7 +35,7 @@ function programId(title: string) {
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Programs", page.path)}
+  breadcrumbName="Programs"
 >
   <PageHero
     eyebrow="Infant through school-age, plus teen volunteers"
@@ -74,7 +74,7 @@ function programId(title: string) {
                 <span class="eyebrow">{program.age}</span>
                 <h2>{program.title}</h2>
                 <p class="age-group-tagline">{program.tagline}</p>
-                <p>{program.description}</p>
+                <p><strong>{program.summary}</strong> {program.description}</p>
                 <div class="programs-intro-pills">
                   <span>{program.curriculum}</span>
                 </div>
@@ -189,5 +189,6 @@ function programId(title: string) {
       </p>
     </div>
   </section>
+  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>

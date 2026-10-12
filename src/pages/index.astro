@@ -9,7 +9,12 @@ import Leaf from "@lucide/astro/icons/leaf";
 import PencilRuler from "@lucide/astro/icons/pencil-ruler";
 import Puzzle from "@lucide/astro/icons/puzzle";
 import Sprout from "@lucide/astro/icons/sprout";
+import AtAGlance from "../components/AtAGlance.astro";
 import CTASection from "../components/CTASection.astro";
+import FAQSection from "../components/FAQSection.astro";
+import LastUpdated from "../components/LastUpdated.astro";
+import TrustSection from "../components/TrustSection.astro";
+import { homeFaqs } from "../data/faqs";
 import HeroCarousel from "../components/HeroCarousel.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -44,7 +49,12 @@ const lcpPreload = await getImage({
 });
 ---
 
-<BaseLayout title={page.title} description={page.description} path={page.path}>
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  faq={homeFaqs}
+>
   <link
     slot="head"
     rel="preload"
@@ -262,5 +272,9 @@ const lcpPreload = await getImage({
       </div>
     </div>
   </section>
+  <AtAGlance />
+  <FAQSection items={homeFaqs} />
+  <TrustSection />
+  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>

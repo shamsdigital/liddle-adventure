@@ -358,4 +358,39 @@ main { padding-top:100px; }
   .age-group-card h2 { font-size:var(--step-1); }
   .footer-bottom { display:block; }
   .footer-bottom a { display:block; margin-top:12px; }
+  .mobile-nav a { min-height:44px; }
+  .menu-toggle { min-width:44px; min-height:44px; }
 }
+
+.skip-link {
+  position:absolute;
+  left:12px;
+  top:-48px;
+  z-index:9999;
+  padding:10px 16px;
+  background:var(--navy);
+  color:var(--white);
+  font-weight:700;
+  border-radius:4px;
+}
+.skip-link:focus-visible { top:12px; }
+
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+:focus-visible {
+  outline:3px solid var(--yellow);
+  outline-offset:2px;
+}
+
+.eyebrow { color:#2a1454; }
+.hero-kicker { color:#0a5859; }

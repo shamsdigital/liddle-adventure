@@ -1,0 +1,51 @@
+---
+const ga4 = import.meta.env.PUBLIC_GA4_ID;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bing = import.meta.env.PUBLIC_BING_VERIFICATION;
+const umamiEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
+const umamiId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
+---
+
+{gsc ? <meta name="google-site-verification" content={gsc} /> : null}
+{bing ? <meta name="msvalidate.01" content={bing} /> : null}
+{
+  ga4 ? (
+    <script is:inline define:vars={{ ga4 }}>
+      (function () {
+        let loaded = false;
+        function loadGa() {
+          if (loaded) return;
+          loaded = true;
+          const s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = gtag;
+          gtag("js", new Date());
+          gtag("config", ga4);
+          document.dispatchEvent(new CustomEvent("ga4:ready"));
+        }
+        ["pointerdown", "keydown", "scroll", "touchstart"].forEach(evt => {
+          window.addEventListener(evt, loadGa, { once: true, passive: true });
+        });
+        document.addEventListener("click", e => {
+          const t = e.target.closest("[data-analytics-event]");
+          if (!t || !window.gtag) return;
+          window.gtag("event", t.dataset.analyticsEvent, {
+            event_category: "engagement",
+            event_label: t.getAttribute("href") || t.textContent?.trim(),
+          });
+        });
+      })();
+    </script>
+  ) : null
+}
+{
+  umamiEndpoint && umamiId ? (
+    <script defer src={`${umamiEndpoint}/umami`} data-website-id={umamiId} />
+  ) : null
+}

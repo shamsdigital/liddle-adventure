@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "astro dev --host",
     "prebuild": "node scripts/generate-brand-assets.mjs",
-    "build": "astro build",
+    "build": "astro build && node scripts/lint-jsonld.mjs",
+    "check:meta": "node scripts/check-meta.mjs",
     "start": "astro preview --host",
     "preview": "astro preview --host",
-    "check": "astro check",
+    "check": "astro check && node scripts/check-meta.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

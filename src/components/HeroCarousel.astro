@@ -64,6 +64,15 @@ const canCycle = slides.length > 1;
         <button
           type="button"
           class="hero-carousel-btn"
+          data-hero-pause
+          aria-label="Pause slideshow"
+          aria-pressed="false"
+        >
+          Pause
+        </button>
+        <button
+          type="button"
+          class="hero-carousel-btn"
           data-hero-next
           aria-label="Next photo"
         >
@@ -86,9 +95,11 @@ const canCycle = slides.length > 1;
     const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-hero-dot]")];
     const prev = root.querySelector<HTMLButtonElement>("[data-hero-prev]");
     const next = root.querySelector<HTMLButtonElement>("[data-hero-next]");
+    const pauseBtn = root.querySelector<HTMLButtonElement>("[data-hero-pause]");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let index = 0;
     let timer = 0;
+    let paused = reduced;
 
     function show(nextIndex: number) {
       index = (nextIndex + pages.length) % pages.length;
@@ -99,11 +110,31 @@ const canCycle = slides.length > 1;
       });
     }
 
+    function updatePauseUi() {
+      if (!pauseBtn) return;
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+      pauseBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    }
+
     function schedule() {
       window.clearInterval(timer);
-      if (reduced) return;
+      if (paused || reduced) return;
       timer = window.setInterval(() => show(index + 1), 6000);
     }
+
+    pauseBtn?.addEventListener("click", () => {
+      paused = !paused;
+      updatePauseUi();
+      schedule();
+    });
+
+    root.addEventListener("mouseenter", () => {
+      window.clearInterval(timer);
+    });
+    root.addEventListener("mouseleave", schedule);
+    root.addEventListener("focusin", () => window.clearInterval(timer));
+    root.addEventListener("focusout", schedule);
 
     prev?.addEventListener("click", () => {
       show(index - 1);
@@ -120,6 +151,7 @@ const canCycle = slides.length > 1;
       });
     });
 
+    updatePauseUi();
     schedule();
   }
 

@@ -279,33 +279,33 @@ export const navItems = [
 export const pages = {
   home: {
     path: "/",
-    title: "Liddle Adventures Learning Academy | Unlocking Curiosity",
+    title: "Daycare in Hillsville VA | Liddle Adventures",
     description:
-      "Liddle Adventures Learning Academy in Hillsville, VA provides caring early learning and childcare programs for children from birth to 12 years.",
+      "Child care and early learning in Hillsville, Carroll County VA. Infant through school-age programs. Call (276) 728-5793.",
   },
   team: {
     path: "/our-team",
-    title: "Meet Our Team | Liddle Adventures Learning Academy",
+    title: "Childcare Staff Hillsville VA | Liddle Adventures",
     description:
-      "Meet the leadership team at Liddle Adventures Learning Academy in Hillsville, VA, a licensed childcare center serving children from birth to 12 years.",
+      "Meet licensed childcare leaders at Liddle Adventures Learning Academy in Hillsville, Virginia.",
   },
   curriculums: {
     path: "/curriculum",
-    title: "Curriculums | Liddle Adventures Learning Academy",
+    title: "Frog Street & VKRP Curriculum | Hillsville VA",
     description:
-      "Explore Frog Street, STREAMin3, VKRP, and PALS-K curriculums at Liddle Adventures Learning Academy in Hillsville, Virginia.",
+      "Frog Street, STREAMin3, VKRP, and PALS-K at Liddle Adventures Learning Academy in Hillsville, Carroll County, VA.",
   },
   programs: {
     path: "/programs",
-    title: "Programs | Liddle Adventures Learning Academy",
+    title: "Infant & Pre-K Programs | Hillsville VA",
     description:
-      "Explore infant through school-age programs, teen volunteers, and nutrition offerings at Liddle Adventures Learning Academy in Hillsville, VA.",
+      "Infant, toddler, preschool, Pre-K, and school-age care in Hillsville, VA. Frog Street curriculum. Enroll today.",
   },
   registration: {
     path: "/enroll",
-    title: "Student Registration | Liddle Adventures Learning Academy",
+    title: "Enroll in Daycare | Hillsville VA",
     description:
-      "Register a child for Liddle Adventures Learning Academy in Hillsville, VA. Licensed childcare for ages birth to 12 years. Call (276) 728-5793.",
+      "Register for childcare at Liddle Adventures in Hillsville, VA. Birth–12 years. Procare registration or call (276) 728-5793.",
   },
   notFound: {
     path: "/404",

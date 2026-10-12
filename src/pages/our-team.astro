@@ -3,7 +3,8 @@ import OptimizedImage from "../components/OptimizedImage.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
-import { breadcrumbJsonLd, pages, team } from "../data/site";
+import LastUpdated from "../components/LastUpdated.astro";
+import { pages, team } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.team;
@@ -13,7 +14,7 @@ const page = pages.team;
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Our team", page.path)}
+  breadcrumbName="Our team"
 >
   <PageHero
     eyebrow="The people behind the play"
@@ -75,5 +76,6 @@ const page = pages.team;
       }
     </div>
   </section>
+  <LastUpdated path={page.path} />
   <CTASection compact />
 </BaseLayout>

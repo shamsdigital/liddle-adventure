@@ -8,7 +8,11 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import PageHero from "../components/PageHero.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { siteImages } from "../data/images";
-import { brand, breadcrumbJsonLd, pages } from "../data/site";
+import FAQSection from "../components/FAQSection.astro";
+import LastUpdated from "../components/LastUpdated.astro";
+import ExternalLinkLabel from "../components/ExternalLinkLabel.astro";
+import { enrollFaqs } from "../data/faqs";
+import { brand, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.registration;
@@ -18,7 +22,8 @@ const page = pages.registration;
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Student registration", page.path)}
+  breadcrumbName="Enroll"
+  faq={enrollFaqs}
 >
   <PageHero
     eyebrow="New or returning student"
@@ -55,8 +60,9 @@ const page = pages.registration;
               class="button registration-cta-button"
               href={brand.registrationUrl}
               target="_blank"
-              rel="noreferrer"
-              >Register your child <ArrowUpRight size={22} /></a
+              rel="noopener noreferrer"
+              data-analytics-event="click_registration"
+              >Register your child <ArrowUpRight size={22} /><ExternalLinkLabel /></a
             >
             <small>Opens our secure Procare registration form in a new tab</small>
           </div>
@@ -115,4 +121,6 @@ const page = pages.registration;
       </div>
     </div>
   </section>
+  <FAQSection items={enrollFaqs} />
+  <LastUpdated path={page.path} />
 </BaseLayout>
