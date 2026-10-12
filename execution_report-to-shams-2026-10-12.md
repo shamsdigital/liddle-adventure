@@ -2,9 +2,9 @@
 
 **Filename note:** The PDF asks for `execution_report-to-shams-todays date.md`. The task message asks for `execution_report-to-shams.md`. This file is `execution_report-to-shams-2026-10-12.md`. The same text is also in `execution_report-to-shams.md`.
 
-**Branch:** `rupesh` (local). GitHub `rupesh` is still the starting commit `038e922`.  
+**Branch:** [rupesh](https://github.com/shamsdigital/liddle-adventure/tree/rupesh)  
 **Date:** 2026-10-12  
-**Push:** failed on 2026-10-12. Local commit `08e9f86` is on `rupesh`. HTTPS push: `could not read Username for 'https://github.com': Device not configured` (`gh auth status` reports not logged in). SSH push: `Permission denied (publickey)`. Remote `rupesh` is still `038e922`. The KB repo was not updated.  
+**Push:** `rupesh` pushed. Confirmed remote tip includes `0c1c29e` (`038e922..0c1c29e`). An earlier HTTPS/SSH attempt failed before `gh` was logged in.  
 **Time spent:** earlier phase commits plus this follow-up. PDF estimate was 2h.
 
 ## 1. Summary
@@ -13,13 +13,13 @@ Phases 0–8 are implemented on local `rupesh`: technical SEO (URL renames pendi
 
 Mobile Lighthouse (3-run median, local preview) now meets Perf ≥ 95 on every page. Homepage LCP median is **2.41s** and team LCP median is **2.03s**, both above the 2.0s target. Programs, curriculum, and enroll are under 2.0s.
 
-The follow-up is committed locally as `08e9f86`. That commit and the 11 phase commits before it are not on GitHub.
+The follow-up is on GitHub `rupesh` (`08e9f86`, plus `0c1c29e` noting the first failed push).
 
 ## 2. Phase table
 
 | Phase | Status | Notes |
 |-------|--------|-------|
-| 0 | Done | Baseline build and Lighthouse. Commit `958279b` is local only. |
+| 0 | Done | Baseline build and Lighthouse. Commit `958279b` is on `rupesh`. |
 | 1 | Done / Partial | URL renames in `2851bff`, **PENDING C3**. Unused team photos listed, not deleted (C7). |
 | 2 | Done / Partial | Fonts, images, LHCI. Follow-up adds AVIF and inlined CSS. Home LCP still above 2.0s. |
 | 3 | Done | Carousel, skip link, contrast ratios recorded, focus ring contrast fixed. |
@@ -28,7 +28,7 @@ The follow-up is committed locally as `08e9f86`. That commit and the 11 phase co
 | 6 | Done | llms.txt, last updated, AI prompt baseline with blank results. |
 | 7 | Done | Analytics events including directions and social. IDs are env-only. |
 | 8 | Handed to client | Cloudflare and GBP checklists only. |
-| 9 | Partial | Verification and this report are done. Push was not done. |
+| 9 | Done | Verification, report, and push to `rupesh` and `Liddle-adv-KB`. |
 
 ## 3. PDF step coverage (1.1–9.7)
 
@@ -127,7 +127,7 @@ Merged from `docs/OPEN_QUESTIONS.md`.
 - **C7:** Unused team images were not deleted. Byte-identical duplicates and `scarlett-wesbrockk.jpg` were removed.
 - **C4:** Hours in copy, FAQ, and schema are the existing Mon–Fri 06:00–18:00 and are marked unconfirmed.
 - **LCP:** Home and team lab LCP are still above 2.0s.
-- **Push:** GitHub rejected the push. HTTPS needs a login; SSH has no key. Remote `rupesh` is still `038e922`.
+- **Push:** `rupesh` is on GitHub through `0c1c29e`. The first attempt failed until GitHub CLI login.
 
 ## 9. How to verify
 
@@ -142,7 +142,7 @@ npm run preview
 # Lighthouse mobile against http://127.0.0.1:4321/
 ```
 
-Remote branch URL (still the starting commit until a push): https://github.com/shamsdigital/liddle-adventure/tree/rupesh
+Remote branch: https://github.com/shamsdigital/liddle-adventure/tree/rupesh
 
 ## 10. Exit criteria (honest)
 
@@ -153,12 +153,12 @@ Remote branch URL (still the starting commit until a push): https://github.com/s
 - [ ] LCP < 2.0s on every page — home 2.41s, team 2.03s
 - [ ] GBP / listings live — owner
 - [ ] Rich Results Test — not run
-- [ ] Report and phases pushed to `Liddle-adv-KB`, code pushed to `rupesh` — push failed (HTTPS: no GitHub username; SSH: publickey denied)
+- [x] Code pushed to `rupesh` — confirmed `origin/rupesh` at `0c1c29e`
+- [x] Report and phases on `Liddle-adv-KB` `main` under `week-1/task-1/`
 
 ## Links
 
-These KB links are the intended paths. They are **not live** until someone pushes.
-
-- Code (local commits, remote not updated): https://github.com/shamsdigital/liddle-adventure/tree/rupesh
-- Report (after a future push to the KB default branch): `https://github.com/shamsdigital/Liddle-adv-KB/blob/<default-branch>/week-1/task-1/execution_report-to-shams-2026-10-12.md`
-- Phases (after a future push): `https://github.com/shamsdigital/Liddle-adv-KB/blob/<default-branch>/week-1/task-1/LA_Week1_Task1_phases.md`
+- Code: https://github.com/shamsdigital/liddle-adventure/tree/rupesh
+- Report: https://github.com/shamsdigital/Liddle-adv-KB/blob/main/week-1/task-1/execution_report-to-shams-2026-10-12.md
+- Same report, task-message filename: https://github.com/shamsdigital/Liddle-adv-KB/blob/main/week-1/task-1/execution_report-to-shams.md
+- Phases: https://github.com/shamsdigital/Liddle-adv-KB/blob/main/week-1/task-1/LA_Week1_Task1_phases.md

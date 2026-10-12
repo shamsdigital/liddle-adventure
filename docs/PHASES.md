@@ -2,7 +2,7 @@
 
 Branch: `rupesh` · Site: https://www.liddleadventures.com
 
-Local `rupesh` is 11 commits ahead of `origin/rupesh` (`038e922`). A follow-up pass after `phase-9` is **uncommitted**. Nothing was pushed: the developer instructed not to commit or push.
+`rupesh` is pushed. Confirmed remote update `038e922..0c1c29e`.
 
 ## Phase 0 — Recon & setup
 
@@ -89,8 +89,9 @@ Local `rupesh` is 11 commits ahead of `origin/rupesh` (`038e922`). A follow-up p
 - [x] `robots.txt`, `llms.txt`, sitemap present in `dist/`
 - [x] Final Lighthouse mobile, **3-run median**, local preview `http://127.0.0.1:4321`, Lighthouse 12.8.2, 2026-10-12 → `docs/lighthouse/final-summary.json` and `docs/lighthouse/final-runs/`
 - [x] `execution_report-to-shams-2026-10-12.md` (and `execution_report-to-shams.md`, same report)
-- [x] Commit `phase-9` (`6a1b907`) covers the earlier report. This follow-up is **not committed**.
-- [ ] Push `rupesh` and the KB repo — **failed**. Local commit `08e9f86` is ready. `git push origin rupesh` failed with `could not read Username for 'https://github.com': Device not configured` (`gh` is not logged in). SSH push failed with `Permission denied (publickey)`. Remote `rupesh` is still `038e922`. KB copy was not pushed.
+- [x] Commit `phase-9` (`6a1b907`), follow-up `08e9f86`, and push note `0c1c29e`
+- [x] Push `rupesh` — confirmed `origin/rupesh` at `0c1c29e` (`git log -1 --oneline origin/rupesh`)
+- [x] KB copy — `week-1/task-1/` on `Liddle-adv-KB` `main` (report + `LA_Week1_Task1_phases.md`)
 
 **Final median (mobile lab):**
 
