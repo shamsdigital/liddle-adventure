@@ -1,20 +1,28 @@
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { pageLastModified } from "./src/data/pageMeta.ts";
 
 export default defineConfig({
   site: "https://www.liddleadventures.com",
   trailingSlash: "never",
   integrations: [
     sitemap({
-      changefreq: "weekly",
-      lastmod: new Date(),
+      filter: page => !page.includes("/404"),
       serialize(item) {
-        if (item.url === "https://www.liddleadventures.com") {
-          item.priority = 1.0;
-        } else {
-          item.priority = 0.8;
+        const normalized =
+          item.url === "https://www.liddleadventures.com"
+            ? "https://www.liddleadventures.com/"
+            : item.url.replace(/\/$/, "");
+        const lastmod =
+          pageLastModified[normalized] ??
+          pageLastModified[item.url] ??
+          pageLastModified[`${item.url}/`];
+        if (lastmod) {
+          item.lastmod = new Date(lastmod);
         }
+        delete item.changefreq;
+        delete item.priority;
         return item;
       },
     }),

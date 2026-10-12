@@ -48,13 +48,13 @@ export const imageUrls = {
   playroom: "/images/playroom.jpg",
   indoorPlay: "/images/indoor-play.jpg",
   sleepingBaby: "/images/sleeping-baby.jpg",
-  carousel1: "/images/carousel-1.jpg",
+  carousel1: "/images/hero.jpg",
   carousel2: "/images/carousel-2.jpg",
   carousel3: "/images/carousel-3.jpg",
   carousel4: "/images/carousel-4.jpg",
   statement: "/images/statement.jpg",
   rhythm: "/images/rhythm.jpg",
-  programPreK: "/images/program-pre-k.jpg",
+  programPreK: "/images/hero.jpg",
   programSchoolAge: "/images/program-school-age.jpg",
   programToddler: "/images/program-toddler.jpg",
   programInfant: "/images/program-infant.jpg",
@@ -325,8 +325,10 @@ export const pages = {
 } as const;
 
 export function canonicalUrl(path: string) {
-  return path === "/" ? siteUrl : `${siteUrl}${path}`;
+  return path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
 }
+
+export const ogImageUrl = `${siteUrl}/images/og-default.jpg`;
 
 export function localBusinessJsonLd() {
   return {

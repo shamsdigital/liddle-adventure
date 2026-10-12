@@ -1,0 +1,19 @@
+{
+  "name": "Liddle Adventures Learning Academy",
+  "short_name": "Liddle Adventures",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#112b3c",
+  "background_color": "#f1f5ef",
+  "display": "standalone"
+}

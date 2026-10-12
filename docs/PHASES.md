@@ -16,7 +16,10 @@ Branch: `rupesh` · Site: https://www.liddleadventures.com
 
 ## Phase 1 — Technical SEO
 
-- [ ] Pending
+- [x] URL renames (isolated commit, PENDING C3)
+- [x] Canonical home trailing slash, sitemap lastmod, robots + llms.txt, favicons/OG, hreflang removed
+- [x] Removed duplicate images: carousel-1.jpg, program-pre-k.jpg, scarlett-wesbrockk.jpg (hash-verified)
+- [x] Commit `phase-1: technical SEO foundation`
 
 ## Phase 2 — Performance
 
