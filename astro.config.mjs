@@ -7,7 +7,7 @@ export default defineConfig({
   site: "https://www.liddleadventures.com",
   trailingSlash: "never",
   build: {
-    inlineStylesheets: "auto",
+    inlineStylesheets: "always",
   },
   integrations: [
     sitemap({

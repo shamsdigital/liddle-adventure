@@ -1,3 +1,4 @@
+import { getImage } from "astro:assets";
 import { clientFacts, isTodo } from "../data/clientFacts";
 import { lastModifiedForPath } from "../data/pageMeta";
 import {
@@ -116,7 +117,7 @@ function childCareEntity(
   return omitTodo(base);
 }
 
-export function buildPageGraph(options: {
+export async function buildPageGraph(options: {
   path: string;
   title: string;
   description: string;
@@ -172,10 +173,18 @@ export function buildPageGraph(options: {
 
   if (path === pages.team.path) {
     for (const member of team) {
+      const photo = await getImage({
+        src: member.image,
+        width: 360,
+        height: 360,
+        format: "webp",
+      });
       graph.push({
         "@type": "Person",
+        "@id": `${pageUrl}#person-${member.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         name: member.name,
         jobTitle: member.role,
+        image: new URL(photo.src, siteUrl).href,
         worksFor: { "@id": businessId },
       });
     }

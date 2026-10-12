@@ -74,6 +74,7 @@ const { address } = brand;
             href={brand.placesUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-event="click_directions"
             >Find us on Google Places <ArrowUpRight size={18} /><ExternalLinkLabel /></a
           >
         </div>
@@ -95,7 +96,8 @@ const { address } = brand;
             class="footer-card-link"
             href={brand.facebookUrl}
             target="_blank"
-            rel="noopener noreferrer">Facebook <ArrowUpRight size={18} /><ExternalLinkLabel /></a
+            rel="noopener noreferrer"
+            data-analytics-event="click_social">Facebook <ArrowUpRight size={18} /><ExternalLinkLabel /></a
           >
         </div>
       </div>
@@ -108,20 +110,21 @@ const { address } = brand;
         <a href={sisterLocation.url} rel="noopener noreferrer" data-analytics-event="click_sister_location">{sisterLocation.name}</a>.
       </p>
       <address>
-        <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer">
+        <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions">
           {sisterLocation.address.street}<br />
           {sisterLocation.address.city}, {sisterLocation.address.region}{" "}
           {sisterLocation.address.postalCode}
         </a>
       </address>
-      <a class="footer-phone" href={sisterLocation.phoneHref}
+      <a class="footer-phone" href={sisterLocation.phoneHref} data-analytics-event="click_call"
         >{sisterLocation.phone}</a
       >
       <a
         class="footer-card-link"
         href={sisterLocation.url}
         target="_blank"
-        rel="noopener noreferrer">Visit {sisterLocation.shortName} <ArrowUpRight size={18} /><ExternalLinkLabel /></a
+        rel="noopener noreferrer"
+        data-analytics-event="click_sister_location">Visit {sisterLocation.shortName} <ArrowUpRight size={18} /><ExternalLinkLabel /></a
       >
     </aside>
   </div>

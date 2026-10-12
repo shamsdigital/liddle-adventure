@@ -21,10 +21,10 @@ const { compact = false } = Astro.props;
       </p>
     </div>
     <div class="cta-actions">
-      <a class="button button-dark" href="/enroll"
+      <a class="button button-dark" href="/enroll" data-analytics-event="click_registration"
         >Student registration <ArrowUpRight size={17} /></a
       >
-      <a class="button button-cta-outline" href={brand.phoneHref}
+      <a class="button button-cta-outline" href={brand.phoneHref} data-analytics-event="click_call"
         ><Phone size={16} /> Call {brand.phone}</a
       >
     </div>

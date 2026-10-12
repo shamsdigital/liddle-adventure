@@ -44,8 +44,8 @@ const heroSlides = [
 ];
 const lcpPreload = await getImage({
   src: siteImages.hero,
-  width: 800,
-  format: "webp",
+  widths: [400, 560, 800, 1200],
+  format: "avif",
 });
 ---
 
@@ -59,6 +59,7 @@ const lcpPreload = await getImage({
     slot="head"
     rel="preload"
     as="image"
+    type="image/avif"
     href={lcpPreload.src}
     imagesrcset={lcpPreload.srcSet.attribute}
     imagesizes="(max-width: 720px) 92vw, 560px"

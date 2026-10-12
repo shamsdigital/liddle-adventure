@@ -1,12 +1,11 @@
 ---
 import OptimizedImage from "./OptimizedImage.astro";
-import { brand } from "../data/site";
 import { siteImages } from "../data/images";
 ---
 
 <OptimizedImage
   src={siteImages.logo}
-  alt={brand.name}
+  alt=""
   width={120}
   height={120}
   loading="eager"

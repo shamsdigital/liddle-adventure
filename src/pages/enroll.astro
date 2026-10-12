@@ -66,7 +66,7 @@ const page = pages.registration;
             >
             <small>Opens our secure Procare registration form in a new tab</small>
           </div>
-          <a class="text-link" href={brand.phoneHref}
+          <a class="text-link" href={brand.phoneHref} data-analytics-event="click_call"
             ><Phone size={16} /> Questions? Call {brand.phone}</a
           >
         </div>
@@ -105,14 +105,14 @@ const page = pages.registration;
         <h3>Have questions?</h3>
         <p>
           Email{" "}
-          <a href={brand.emailHref}>{brand.email}</a>{" "}
+          <a href={brand.emailHref} data-analytics-event="click_email">{brand.email}</a>{" "}
           or call before you begin if you want to walk through the steps.
         </p>
       </div>
       <div>
         <Phone size={22} />
         <h3>Call the academy</h3>
-        <a href={brand.phoneHref}>{brand.phone}</a>
+        <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
       </div>
       <div>
         <FileCheck2 size={22} />

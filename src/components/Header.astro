@@ -31,7 +31,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
           </a>
         ))
       }
-      <a href={brand.phoneHref} class="nav-call"><Phone size={16} /> Call us</a>
+      <a href={brand.phoneHref} class="nav-call" data-analytics-event="click_call"><Phone size={16} /> Call us</a>
     </nav>
     <button
       class="menu-toggle"
@@ -53,7 +53,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
         </a>
       ))
     }
-    <a href={brand.phoneHref} class="mobile-call"
+    <a href={brand.phoneHref} class="mobile-call" data-analytics-event="click_call"
       ><Phone size={16} /> {brand.phone}</a
     >
   </div>

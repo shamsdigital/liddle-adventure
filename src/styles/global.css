@@ -388,7 +388,7 @@ main { padding-top:100px; }
 }
 
 :focus-visible {
-  outline:3px solid var(--yellow);
+  outline:3px solid var(--navy);
   outline-offset:2px;
 }
 
