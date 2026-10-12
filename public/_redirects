@@ -1,0 +1,7 @@
+/general-6           /programs    301
+/general-6/          /programs    301
+/general-6/*         /programs/:splat 301
+/services-1          /curriculum  301
+/services-1/         /curriculum  301
+/student-registration /enroll     301
+/student-registration/ /enroll    301

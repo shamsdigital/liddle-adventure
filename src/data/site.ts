@@ -68,7 +68,7 @@ export const programs = [
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
     image: imageUrls.programInfant,
-    href: "/general-6#infant",
+    href: "/programs#infant",
     showOnHome: true,
     tagline: "A gentle, joyful start for your baby",
     summary:
@@ -83,7 +83,7 @@ export const programs = [
     shortTitle: "Wobbler",
     curriculum: "Frog Street Toddler (Early Stages)",
     image: imageUrls.indoorPlay,
-    href: "/general-6#wobbler",
+    href: "/programs#wobbler",
     showOnHome: true,
     tagline: "Encouraging independence and discovery",
     summary:
@@ -98,7 +98,7 @@ export const programs = [
     shortTitle: "Toddler",
     curriculum: "Frog Street Toddler",
     image: imageUrls.programToddler,
-    href: "/general-6#toddler",
+    href: "/programs#toddler",
     showOnHome: true,
     tagline: "Building confidence and social skills",
     summary:
@@ -113,7 +113,7 @@ export const programs = [
     shortTitle: "Preschool",
     curriculum: "Frog Street Threes",
     image: imageUrls.playroom,
-    href: "/general-6#preschool",
+    href: "/programs#preschool",
     showOnHome: true,
     tagline: "Growing curiosity and a love of learning",
     summary:
@@ -128,7 +128,7 @@ export const programs = [
     shortTitle: "Pre-K",
     curriculum: "Frog Street Pre-K, VKRP",
     image: imageUrls.programPreK,
-    href: "/general-6#prek",
+    href: "/programs#prek",
     showOnHome: true,
     tagline: "Preparing for kindergarten and beyond",
     summary:
@@ -143,7 +143,7 @@ export const programs = [
     shortTitle: "Before & After",
     curriculum: "Frog Street AIM",
     image: imageUrls.programSchoolAge,
-    href: "/general-6#before-after",
+    href: "/programs#before-after",
     showOnHome: true,
     tagline: "A safe, supportive space before and after school",
     summary:
@@ -158,7 +158,7 @@ export const programs = [
     shortTitle: "Summer Camp",
     curriculum: "Frog Street Summer Excellence",
     image: imageUrls.rhythm,
-    href: "/general-6#summer",
+    href: "/programs#summer",
     showOnHome: true,
     tagline: "Adventure, exploration, and fun all summer long",
     summary:
@@ -173,7 +173,7 @@ export const volunteerProgram = {
   age: "Ages 13–15",
   title: "Teen Volunteers",
   shortTitle: "Volunteers",
-  href: "/general-6#volunteers",
+  href: "/programs#volunteers",
   tagline: "A great way for teens to learn, lead, and give back",
   summary:
     "Supervised volunteer hours helping teachers, reading with children, and modeling teamwork.",
@@ -280,9 +280,9 @@ export const team = [
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Our team", href: "/our-team" },
-  { label: "Curriculums", href: "/services-1" },
-  { label: "Programs", href: "/general-6" },
-  { label: "Registration", href: "/student-registration" },
+  { label: "Curriculums", href: "/curriculum" },
+  { label: "Programs", href: "/programs" },
+  { label: "Registration", href: "/enroll" },
 ];
 
 export const pages = {
@@ -299,19 +299,19 @@ export const pages = {
       "Meet the leadership team at Liddle Adventures Learning Academy in Hillsville, VA, a licensed childcare center serving children from birth to 12 years.",
   },
   curriculums: {
-    path: "/services-1",
+    path: "/curriculum",
     title: "Curriculums | Liddle Adventures Learning Academy",
     description:
       "Explore Frog Street, STREAMin3, VKRP, and PALS-K curriculums at Liddle Adventures Learning Academy in Hillsville, Virginia.",
   },
   programs: {
-    path: "/general-6",
+    path: "/programs",
     title: "Programs | Liddle Adventures Learning Academy",
     description:
       "Explore infant through school-age programs, teen volunteers, and nutrition offerings at Liddle Adventures Learning Academy in Hillsville, VA.",
   },
   registration: {
-    path: "/student-registration",
+    path: "/enroll",
     title: "Student Registration | Liddle Adventures Learning Academy",
     description:
       "Register a child for Liddle Adventures Learning Academy in Hillsville, VA. Licensed childcare for ages birth to 12 years. Call (276) 728-5793.",
