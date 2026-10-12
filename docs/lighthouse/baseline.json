@@ -1,0 +1,16 @@
+{
+  "note": "Mobile, 3 runs, median scores (homepage only)",
+  "capturedAt": "2026-10-12T15:19:02.548Z",
+  "scores": {
+    "performance": 78,
+    "accessibility": 94,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "largest-contentful-paint": 5706.7981,
+    "cumulative-layout-shift": 0.04197805279000882,
+    "total-blocking-time": 0,
+    "speed-index": 1718.3179
+  }
+}
