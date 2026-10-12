@@ -1,6 +1,5 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
+import { getImage } from "astro:assets";
 import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import BookOpen from "@lucide/astro/icons/book-open";
@@ -12,42 +11,48 @@ import Puzzle from "@lucide/astro/icons/puzzle";
 import Sprout from "@lucide/astro/icons/sprout";
 import CTASection from "../components/CTASection.astro";
 import HeroCarousel from "../components/HeroCarousel.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { curriculums, homePrograms, imageUrls, pages } from "../data/site";
+import { siteImages } from "../data/images";
+import { curriculums, homePrograms, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.home;
 const curriculumIcons = [Sprout, FlaskConical, BookOpen, PencilRuler];
-const imagesDir = path.join(process.cwd(), "public/images");
 const heroSlides = [
   {
-    src: imageUrls.carousel1,
-    file: "hero.jpg",
+    src: siteImages.hero,
     alt: "A teacher sharing a storybook with a child at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel2,
-    file: "carousel-2.jpg",
+    src: siteImages.carousel2,
     alt: "Children playing and learning in a classroom at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel3,
-    file: "carousel-3.jpg",
+    src: siteImages.carousel3,
     alt: "Children exploring and discovering together at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel4,
-    file: "carousel-4.jpg",
+    src: siteImages.carousel4,
     alt: "Children playing indoors at Liddle Adventures Learning Academy",
   },
-].filter(slide => fs.existsSync(path.join(imagesDir, slide.file)));
+];
+const lcpPreload = await getImage({
+  src: siteImages.hero,
+  width: 800,
+  format: "webp",
+});
 ---
 
-<BaseLayout
-  title={page.title}
-  description={page.description}
-  path={page.path}
->
+<BaseLayout title={page.title} description={page.description} path={page.path}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={lcpPreload.src}
+    imagesrcset={lcpPreload.srcSet.attribute}
+    imagesizes="(max-width: 720px) 92vw, 560px"
+  />
   <section class="home-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -88,9 +93,11 @@ const heroSlides = [
           <span class="blob blob-a"></span>
           <span class="blob blob-b"></span>
           <span class="blob blob-c"></span>
-          <img
-            src={imageUrls.statement}
+          <OptimizedImage
+            src={siteImages.statement}
             alt="Children learning in a caring classroom at Liddle Adventures Learning Academy"
+            width={640}
+            height={640}
             loading="lazy"
           />
           <span class="statement-sticker">Everyday play</span>
@@ -128,10 +135,13 @@ const heroSlides = [
                   <span class="blob blob-a"></span>
                   <span class="blob blob-b"></span>
                   <span class="blob blob-c"></span>
-                  <img
+                  <OptimizedImage
                     src={program.image}
-                    alt={`${program.title} at Liddle Adventures Learning Academy`}
+                    alt={`${program.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                    width={480}
+                    height={360}
                     loading="lazy"
+                    sizes="(max-width: 720px) 92vw, 280px"
                   />
                   <span class="program-age">{program.age}</span>
                 </div>
@@ -163,9 +173,11 @@ const heroSlides = [
           <span class="blob blob-a"></span>
           <span class="blob blob-b"></span>
           <span class="blob blob-c"></span>
-          <img
-            src={imageUrls.rhythm}
-            alt="Children exploring a playful learning space"
+          <OptimizedImage
+            src={siteImages.rhythm}
+            alt="Children exploring a playful learning space at Liddle Adventures Learning Academy"
+            width={640}
+            height={640}
             loading="lazy"
           />
           <span class="statement-sticker">Play is serious work</span>

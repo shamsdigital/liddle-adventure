@@ -28,6 +28,7 @@ const schemas = [
       canonical={canonicalUrl(path)}
       noIndex={noIndex}
     />
+    <slot name="head" />
     {
       schemas.map(schema => (
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />

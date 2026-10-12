@@ -1,3 +1,5 @@
+import { siteImages, teamImages } from "./images";
+
 export const siteUrl = "https://www.liddleadventures.com";
 
 export const brand = {
@@ -42,22 +44,11 @@ export const sisterLocation = {
   },
 };
 
+/** Public URLs for schema/OG references (optimized assets also live under /_astro). */
 export const imageUrls = {
-  logo: "/images/logo.jpg",
-  hero: "/images/hero.jpg",
-  playroom: "/images/playroom.jpg",
-  indoorPlay: "/images/indoor-play.jpg",
-  sleepingBaby: "/images/sleeping-baby.jpg",
-  carousel1: "/images/hero.jpg",
-  carousel2: "/images/carousel-2.jpg",
-  carousel3: "/images/carousel-3.jpg",
-  carousel4: "/images/carousel-4.jpg",
-  statement: "/images/statement.jpg",
-  rhythm: "/images/rhythm.jpg",
-  programPreK: "/images/hero.jpg",
-  programSchoolAge: "/images/program-school-age.jpg",
-  programToddler: "/images/program-toddler.jpg",
-  programInfant: "/images/program-infant.jpg",
+  logo: `${siteUrl}/images/logo.jpg`,
+  hero: `${siteUrl}/images/og-default.jpg`,
+  heroPhoto: `${siteUrl}/images/hero.jpg`,
 };
 
 export const programs = [
@@ -67,7 +58,7 @@ export const programs = [
     title: "Infant Care",
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
-    image: imageUrls.programInfant,
+    image: siteImages.programInfant,
     href: "/programs#infant",
     showOnHome: true,
     tagline: "A gentle, joyful start for your baby",
@@ -82,7 +73,7 @@ export const programs = [
     title: "Wobbler Care",
     shortTitle: "Wobbler",
     curriculum: "Frog Street Toddler (Early Stages)",
-    image: imageUrls.indoorPlay,
+    image: siteImages.indoorPlay,
     href: "/programs#wobbler",
     showOnHome: true,
     tagline: "Encouraging independence and discovery",
@@ -97,7 +88,7 @@ export const programs = [
     title: "Toddler Care",
     shortTitle: "Toddler",
     curriculum: "Frog Street Toddler",
-    image: imageUrls.programToddler,
+    image: siteImages.programToddler,
     href: "/programs#toddler",
     showOnHome: true,
     tagline: "Building confidence and social skills",
@@ -112,7 +103,7 @@ export const programs = [
     title: "Preschool",
     shortTitle: "Preschool",
     curriculum: "Frog Street Threes",
-    image: imageUrls.playroom,
+    image: siteImages.playroom,
     href: "/programs#preschool",
     showOnHome: true,
     tagline: "Growing curiosity and a love of learning",
@@ -127,7 +118,7 @@ export const programs = [
     title: "Pre-K",
     shortTitle: "Pre-K",
     curriculum: "Frog Street Pre-K, VKRP",
-    image: imageUrls.programPreK,
+    image: siteImages.hero,
     href: "/programs#prek",
     showOnHome: true,
     tagline: "Preparing for kindergarten and beyond",
@@ -142,7 +133,7 @@ export const programs = [
     title: "Before & After School",
     shortTitle: "Before & After",
     curriculum: "Frog Street AIM",
-    image: imageUrls.programSchoolAge,
+    image: siteImages.programSchoolAge,
     href: "/programs#before-after",
     showOnHome: true,
     tagline: "A safe, supportive space before and after school",
@@ -157,7 +148,7 @@ export const programs = [
     title: "Summer Camp",
     shortTitle: "Summer Camp",
     curriculum: "Frog Street Summer Excellence",
-    image: imageUrls.rhythm,
+    image: siteImages.rhythm,
     href: "/programs#summer",
     showOnHome: true,
     tagline: "Adventure, exploration, and fun all summer long",
@@ -248,31 +239,31 @@ export const team = [
   {
     name: "Tammy Utt",
     role: "Owner",
-    image: "/images/team/tammy-utt.jpg",
+    image: teamImages["tammy-utt.jpg"],
     bio: "Tammy owns and operates licensed early childhood centers and a licensed non-profit before, after, and summer camp program. As a mother of four daughters and a therapeutic foster parent, she is passionate about teaching, guiding, and working with children.",
   },
   {
     name: "Brooke Tipton",
     role: "Director",
-    image: "/images/team/brooke-tipton.jpg",
+    image: teamImages["brooke-tipton.jpg"],
     bio: "Brooke brings a fresh perspective, boundless energy, and a genuine passion for early childhood education, with a vision for transparent communication and creative learning.",
   },
   {
     name: "Candice Newman",
     role: "Program Director",
-    image: "/images/team/candice-newman.jpg",
+    image: teamImages["candice-newman.jpg"],
     bio: "With over a decade of experience in early childhood education, Candice is dedicated to nurturing young minds and fostering an environment where children can flourish. Her expertise in curriculum development keeps every program educational, engaging, and fun.",
   },
   {
     name: "Christian Quintero",
     role: "School Age Lead / Bilingual Teacher / Assistant Director",
-    image: "/images/team/christian-quintero.jpg",
+    image: teamImages["christian-quintero.jpg"],
     bio: "Christian blends administrative oversight with hands-on teaching, helping create enriching learning environments where children can thrive with structure and support.",
   },
   {
     name: "Hope Quintero",
     role: "Assistant Director / Executive Chef",
-    image: "/images/team/hope-quintero.jpg",
+    image: teamImages["hope-quintero.jpg"],
     bio: "Hope supports operations and brings certifications in CPR, MAT, and Serve Safe to her role, along with a dedication to continuous learning and professional development.",
   },
 ];
@@ -336,7 +327,7 @@ export function localBusinessJsonLd() {
     "@type": ["ChildCare", "LocalBusiness", "EducationalOrganization"],
     "@id": `${siteUrl}/#business`,
     name: brand.name,
-    image: [imageUrls.logo, imageUrls.hero],
+    image: [imageUrls.logo, imageUrls.heroPhoto],
     telephone: brand.phone,
     email: brand.email,
     url: siteUrl,

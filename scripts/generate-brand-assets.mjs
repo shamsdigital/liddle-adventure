@@ -4,8 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const logo = join(root, "public/images/logo.jpg");
-const hero = join(root, "public/images/hero.jpg");
+const logo = join(root, "src/assets/images/logo.jpg");
+const hero = join(root, "src/assets/images/hero.jpg");
 const publicDir = join(root, "public");
 const imagesDir = join(publicDir, "images");
 

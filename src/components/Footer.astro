@@ -3,7 +3,8 @@ import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Compass from "@lucide/astro/icons/compass";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Phone from "@lucide/astro/icons/phone";
-import { brand, imageUrls, navItems, sisterLocation } from "../data/site";
+import LogoMark from "./LogoMark.astro";
+import { brand, navItems, sisterLocation } from "../data/site";
 
 const year = new Date().getFullYear();
 const { address } = brand;
@@ -13,7 +14,7 @@ const { address } = brand;
   <div class="footer-top container">
     <div class="footer-brand">
       <a href="/" class="footer-lockup" aria-label={`${brand.name} home`}>
-        <span class="brand-mark"><img src={imageUrls.logo} alt={brand.name} /></span>
+        <span class="brand-mark"><LogoMark /></span>
         <span class="brand-type"
           ><strong>Liddle</strong><span>Adventures</span><small
             >Learning Academy</small

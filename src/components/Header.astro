@@ -3,7 +3,8 @@ import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Menu from "@lucide/astro/icons/menu";
 import Phone from "@lucide/astro/icons/phone";
 import X from "@lucide/astro/icons/x";
-import { brand, imageUrls, navItems } from "../data/site";
+import LogoMark from "./LogoMark.astro";
+import { brand, navItems } from "../data/site";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
@@ -15,7 +16,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
       class="brand-lockup"
       aria-label="Liddle Adventures Learning Academy home"
     >
-      <span class="brand-mark"><img src={imageUrls.logo} alt={brand.name} /></span>
+      <span class="brand-mark"><LogoMark /></span>
       <span class="brand-type"
         ><strong>Liddle</strong><span>Adventures</span><small
           >Learning Academy</small

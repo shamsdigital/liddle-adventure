@@ -6,7 +6,9 @@ import Phone from "@lucide/astro/icons/phone";
 import ShieldCheck from "@lucide/astro/icons/shield-check";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import PageHero from "../components/PageHero.astro";
-import { brand, breadcrumbJsonLd, imageUrls, pages } from "../data/site";
+import OptimizedImage from "../components/OptimizedImage.astro";
+import { siteImages } from "../data/images";
+import { brand, breadcrumbJsonLd, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.registration;
@@ -32,9 +34,11 @@ const page = pages.registration;
           <span class="blob blob-a"></span>
           <span class="blob blob-b"></span>
           <span class="blob blob-c"></span>
-          <img
-            src={imageUrls.sleepingBaby}
-            alt="Children exploring and learning at Liddle Adventures Learning Academy"
+          <OptimizedImage
+            src={siteImages.sleepingBaby}
+            alt="Infant resting peacefully at Liddle Adventures Learning Academy in Hillsville, VA"
+            width={520}
+            height={390}
             loading="lazy"
           />
         </div>

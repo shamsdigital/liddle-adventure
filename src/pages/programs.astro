@@ -8,10 +8,11 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
+import { siteImages } from "../data/images";
 import {
   brand,
   breadcrumbJsonLd,
-  imageUrls,
   pages,
   participatingPrograms,
   programs,
@@ -61,9 +62,11 @@ function programId(title: string) {
                 <span class="blob blob-a"></span>
                 <span class="blob blob-b"></span>
                 <span class="blob blob-c"></span>
-                <img
+                <OptimizedImage
                   src={program.image}
-                  alt={`${program.title} at Liddle Adventures Learning Academy`}
+                  alt={`${program.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                  width={520}
+                  height={390}
                   loading="lazy"
                 />
               </div>
@@ -111,9 +114,11 @@ function programId(title: string) {
         <span class="blob blob-a"></span>
         <span class="blob blob-b"></span>
         <span class="blob blob-c"></span>
-        <img
-          src={imageUrls.playroom}
-          alt="A child playing and learning at Liddle Adventures Learning Academy"
+        <OptimizedImage
+          src={siteImages.playroom}
+          alt="A child playing and learning at Liddle Adventures Learning Academy in Hillsville, VA"
+          width={520}
+          height={390}
           loading="lazy"
         />
       </div>

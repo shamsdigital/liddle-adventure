@@ -6,6 +6,9 @@ import { pageLastModified } from "./src/data/pageMeta.ts";
 export default defineConfig({
   site: "https://www.liddleadventures.com",
   trailingSlash: "never",
+  build: {
+    inlineStylesheets: "auto",
+  },
   integrations: [
     sitemap({
       filter: page => !page.includes("/404"),
