@@ -4,13 +4,14 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://www.liddleadventures.com",
+  output: "static",
   trailingSlash: "never",
   integrations: [
     sitemap({
       changefreq: "weekly",
       lastmod: new Date(),
       serialize(item) {
-        if (item.url === "https://www.liddleadventures.com") {
+        if (item.url === "https://www.liddleadventures.com/") {
           item.priority = 1.0;
         } else {
           item.priority = 0.8;

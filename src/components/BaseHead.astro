@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { brand, imageUrls, siteUrl } from "../data/site";
+import { assetUrl, brand, imageUrls, siteUrl } from "../data/site";
 
 interface Props {
   title: string;
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, canonical, noIndex = false } = Astro.props;
-const ogImage = imageUrls.hero;
+const ogImage = assetUrl(imageUrls.hero);
 const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
 const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
 ---
@@ -51,7 +51,6 @@ const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
 <meta name="generator" content={Astro.generator} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://static.wixstatic.com" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="application-name" content={brand.shortName} />
 <link rel="alternate" href={siteUrl} hreflang="en-US" />

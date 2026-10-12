@@ -328,13 +328,20 @@ export function canonicalUrl(path: string) {
   return path === "/" ? siteUrl : `${siteUrl}${path}`;
 }
 
+export function assetUrl(path: string) {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["ChildCare", "LocalBusiness", "EducationalOrganization"],
     "@id": `${siteUrl}/#business`,
     name: brand.name,
-    image: [imageUrls.logo, imageUrls.hero],
+    image: [assetUrl(imageUrls.logo), assetUrl(imageUrls.hero)],
     telephone: brand.phone,
     email: brand.email,
     url: siteUrl,
