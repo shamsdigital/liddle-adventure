@@ -35,7 +35,7 @@ Allow: /
 export const GET: APIRoute = ({ site }) => {
   const sitemap = new URL("sitemap-index.xml", site).href;
   const body = `# Liddle Adventures — robots.txt
-# AI training crawler policy: allow (default). Client decision pending — TODO_CLIENT_AI_TRAINING_POLICY (C12).
+# AI training crawler policy: allow (default). Client decision pending (see docs/OPEN_QUESTIONS.md C12).
 
 User-agent: *
 Allow: /

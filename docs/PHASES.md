@@ -64,4 +64,7 @@ Branch: `rupesh` · Site: https://www.liddleadventures.com
 
 ## Phase 9 — Final verification & reporting
 
-- [ ] Pending
+- [x] Build, JSON-LD lint, meta check, list-todos, crawl-dist (page routes)
+- [x] Final Lighthouse (1 run/page) → `docs/lighthouse/final-summary.json`
+- [x] `execution_report-to-shams-2026-10-12.md`
+- [x] Commit `phase-9` + push `rupesh` + KB copy
