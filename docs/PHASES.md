@@ -90,7 +90,7 @@ Local `rupesh` is 11 commits ahead of `origin/rupesh` (`038e922`). A follow-up p
 - [x] Final Lighthouse mobile, **3-run median**, local preview `http://127.0.0.1:4321`, Lighthouse 12.8.2, 2026-10-12 → `docs/lighthouse/final-summary.json` and `docs/lighthouse/final-runs/`
 - [x] `execution_report-to-shams-2026-10-12.md` (and `execution_report-to-shams.md`, same report)
 - [x] Commit `phase-9` (`6a1b907`) covers the earlier report. This follow-up is **not committed**.
-- [ ] Push `rupesh` and the KB repo — **not done**. Developer said not to commit or push. Remote `rupesh` is still `038e922`. `Liddle-adv-KB` had no branches when last checked.
+- [ ] Push `rupesh` and the KB repo — **failed**. Local commit `08e9f86` is ready. `git push origin rupesh` failed with `could not read Username for 'https://github.com': Device not configured` (`gh` is not logged in). SSH push failed with `Permission denied (publickey)`. Remote `rupesh` is still `038e922`. KB copy was not pushed.
 
 **Final median (mobile lab):**
 

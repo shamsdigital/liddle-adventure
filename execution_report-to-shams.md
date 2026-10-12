@@ -4,7 +4,7 @@
 
 **Branch:** `rupesh` (local). GitHub `rupesh` is still the starting commit `038e922`.  
 **Date:** 2026-10-12  
-**Push:** not done. The developer said not to commit or push.  
+**Push:** failed on 2026-10-12. Local commit `08e9f86` is on `rupesh`. HTTPS push: `could not read Username for 'https://github.com': Device not configured` (`gh auth status` reports not logged in). SSH push: `Permission denied (publickey)`. Remote `rupesh` is still `038e922`. The KB repo was not updated.  
 **Time spent:** earlier phase commits plus this follow-up. PDF estimate was 2h.
 
 ## 1. Summary
@@ -13,7 +13,7 @@ Phases 0–8 are implemented on local `rupesh`: technical SEO (URL renames pendi
 
 Mobile Lighthouse (3-run median, local preview) now meets Perf ≥ 95 on every page. Homepage LCP median is **2.41s** and team LCP median is **2.03s**, both above the 2.0s target. Programs, curriculum, and enroll are under 2.0s.
 
-Nothing in this follow-up was committed. The 11 phase commits are local only.
+The follow-up is committed locally as `08e9f86`. That commit and the 11 phase commits before it are not on GitHub.
 
 ## 2. Phase table
 
@@ -85,8 +85,9 @@ Local commits, not on `origin/rupesh`:
 | `188e5fb` | phase-7: env-driven analytics scaffolding |
 | `5d23d5b` | phase-8: cloudflare and GBP owner checklists |
 | `6a1b907` | phase-9: final verification and execution report |
+| `08e9f86` | phase-9: record 3-run Lighthouse medians and close remaining gaps |
 
-Uncommitted follow-up (not pushed): AVIF `<Picture>`, inlined CSS, mobile Lighthouse CI settings, focus-ring contrast, decorative logo alt, Person `image` URLs, `click_directions` / `click_social` (and the other event attributes on the matching links), 3-run Lighthouse files, this report, and `docs/PHASES.md`.
+`08e9f86` commits the follow-up: AVIF `<Picture>`, inlined CSS, mobile Lighthouse CI settings, focus-ring contrast, decorative logo alt, Person `image` URLs, `click_directions` / `click_social`, 3-run Lighthouse files, this report, and `docs/PHASES.md`.
 
 ## 6. Open questions / missing client info
 
@@ -126,7 +127,7 @@ Merged from `docs/OPEN_QUESTIONS.md`.
 - **C7:** Unused team images were not deleted. Byte-identical duplicates and `scarlett-wesbrockk.jpg` were removed.
 - **C4:** Hours in copy, FAQ, and schema are the existing Mon–Fri 06:00–18:00 and are marked unconfirmed.
 - **LCP:** Home and team lab LCP are still above 2.0s.
-- **Push:** GitHub does not have these commits yet.
+- **Push:** GitHub rejected the push. HTTPS needs a login; SSH has no key. Remote `rupesh` is still `038e922`.
 
 ## 9. How to verify
 
@@ -152,7 +153,7 @@ Remote branch URL (still the starting commit until a push): https://github.com/s
 - [ ] LCP < 2.0s on every page — home 2.41s, team 2.03s
 - [ ] GBP / listings live — owner
 - [ ] Rich Results Test — not run
-- [ ] Report and phases pushed to `Liddle-adv-KB`, code pushed to `rupesh` — not done (do not commit/push)
+- [ ] Report and phases pushed to `Liddle-adv-KB`, code pushed to `rupesh` — push failed (HTTPS: no GitHub username; SSH: publickey denied)
 
 ## Links
 
