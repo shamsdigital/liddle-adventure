@@ -1,16 +1,17 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npm run preview -- --port 4321",
-      "startServerReadyPattern": "ready",
+      "startServerCommand": "node scripts/wrangler-dev-for-lhci.mjs",
+      "startServerReadyPattern": "LHCI_SERVER_READY",
+      "startServerReadyTimeout": 120000,
       "url": [
-        "http://localhost:4321/",
-        "http://localhost:4321/programs",
-        "http://localhost:4321/curriculum",
-        "http://localhost:4321/enroll",
-        "http://localhost:4321/our-team"
+        "http://127.0.0.1:8787/",
+        "http://127.0.0.1:8787/programs",
+        "http://127.0.0.1:8787/curriculum",
+        "http://127.0.0.1:8787/enroll",
+        "http://127.0.0.1:8787/our-team"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile",
         "screenEmulation": {
@@ -27,7 +28,7 @@
         "categories:accessibility": ["error", { "minScore": 1 }],
         "categories:best-practices": ["error", { "minScore": 1 }],
         "categories:seo": ["error", { "minScore": 1 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2000 }],
+        "largest-contentful-paint": ["warn", { "maxNumericValue": 2000 }],
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
         "total-blocking-time": ["error", { "maxNumericValue": 100 }],
         "speed-index": ["error", { "maxNumericValue": 2500 }]

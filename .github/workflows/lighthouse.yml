@@ -17,8 +17,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: npm run build
-      - name: Lighthouse CI (local preview)
+      - run: pnpm build
+      - name: Lighthouse CI (wrangler dev)
         run: npx @lhci/cli@0.14.x autorun
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
