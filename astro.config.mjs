@@ -8,7 +8,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "never",
   build: {
-    inlineStylesheets: "always",
+    inlineStylesheets: "auto",
   },
   integrations: [
     sitemap({
