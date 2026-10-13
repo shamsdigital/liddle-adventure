@@ -5,6 +5,7 @@ import { pageLastModified } from "./src/data/pageMeta.ts";
 
 export default defineConfig({
   site: "https://www.liddleadventures.com",
+  output: "static",
   trailingSlash: "never",
   build: {
     inlineStylesheets: "always",

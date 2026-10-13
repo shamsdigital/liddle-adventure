@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "liddle-adventures",
+  "compatibility_date": "2026-10-12",
+  // Static Astro build only: no Worker script, Cloudflare serves ./dist directly.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Kept on for pre-launch QA; _headers marks these hosts noindex.
+  "workers_dev": true,
+  "preview_urls": true
+  // After liddleadventures.com is an active zone in this Cloudflare account,
+  // add the production hostname (apex -> www is a zone Redirect Rule):
+  // "routes": [{ "pattern": "www.liddleadventures.com", "custom_domain": true }]
+}

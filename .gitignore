@@ -11,6 +11,9 @@ build/
 # Local Netlify CLI state
 .netlify/
 
+# Local Cloudflare / Wrangler state
+.wrangler/
+
 # Environment variables
 .env
 .env.local
