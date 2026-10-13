@@ -23,7 +23,7 @@ export const clientFacts = {
   priceRange: "TODO_CLIENT_PRICE_RANGE",
   paymentAccepted: "TODO_CLIENT_PAYMENT_ACCEPTED",
   gbpReviewUrl: "TODO_CLIENT_GBP_REVIEW_URL",
-  gbpShareUrl: "https://share.google/y99TKYS9l8ubZqJWf7",
+  gbpShareUrl: "https://share.google/y99TKYS9l8ubZqJWf",
   vectorLogoAvailable: "TODO_CLIENT_VECTOR_LOGO",
   aiTrainingPolicy: "TODO_CLIENT_AI_TRAINING_POLICY",
   umamiDecision: "TODO_CLIENT_UMAMI_DECISION",

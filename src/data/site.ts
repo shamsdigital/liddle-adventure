@@ -46,9 +46,9 @@ export const sisterLocation = {
 
 /** Public URLs for schema/OG references (optimized assets also live under /_astro). */
 export const imageUrls = {
-  logo: `${siteUrl}/images/logo.jpg`,
+  logo: `${siteUrl}/icon.png`,
   hero: `${siteUrl}/images/og-default.jpg`,
-  heroPhoto: `${siteUrl}/images/hero.jpg`,
+  heroPhoto: `${siteUrl}/images/og-default.jpg`,
 };
 
 export const programs = [

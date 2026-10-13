@@ -23,7 +23,7 @@ await sharp(logo)
 
 await sharp(logo)
   .resize(512, 512, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 0 } })
-  .png()
+  .png({ compressionLevel: 9, palette: true, quality: 26, effort: 10 })
   .toFile(join(publicDir, "icon.png"));
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text y="24" x="4" font-size="24">LA</text></svg>`;
