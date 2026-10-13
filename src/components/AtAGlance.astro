@@ -1,6 +1,7 @@
 ---
 import { brand, sisterLocation } from "../data/site";
 import { clientFacts, isTodo } from "../data/clientFacts";
+import ExternalLinkLabel from "./ExternalLinkLabel.astro";
 
 const showLicense = !isTodo(clientFacts.licenseNumber);
 ---
@@ -10,8 +11,10 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
   <ul>
     <li><strong>Address:</strong> {brand.address.street}, {brand.address.city}, {brand.address.region} {brand.address.postalCode}</li>
     <li><strong>Phone:</strong> <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a></li>
-    <li><strong>Ages:</strong> Birth through 12 years</li>
+    <li><strong>Ages:</strong> 6 weeks through 12 years</li>
     <li><strong>Hours:</strong> Monday–Friday, 6:00 AM – 6:00 PM</li>
+    <li><strong>Closures:</strong> Holiday and weather closures generally follow local school vacation days. For weather updates, see <a href={clientFacts.weatherClosingsUrl} target="_blank" rel="noopener noreferrer">WDBJ7 Closings &amp; Delays<ExternalLinkLabel /></a> or call us.</li>
+    <li><strong>Tours:</strong> <a href={brand.phoneHref} data-analytics-event="click_tour">Call</a> or <a href={brand.tourEmailHref} data-analytics-event="click_tour">email us</a> to book a visit</li>
     {
       showLicense ? (
         <li>
@@ -19,7 +22,7 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
         </li>
       ) : null
     }
-    <li><strong>Sister location:</strong> <a href={sisterLocation.url} data-analytics-event="click_sister_location">{sisterLocation.shortName}</a> (separate center in Galax)</li>
+    <li><strong>Sister center:</strong> <a href={sisterLocation.url} data-analytics-event="click_sister_location">{sisterLocation.shortName}</a>, Galax</li>
   </ul>
 </aside>
 

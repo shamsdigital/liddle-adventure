@@ -8,7 +8,7 @@ export const homeFaqs: FaqItem[] = [
     id: "ages",
     question: "What ages does Liddle Adventures accept?",
     answer:
-      "Liddle Adventures Learning Academy serves children from birth through age 12, including infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer programs in Hillsville, Virginia.",
+      "Liddle Adventures Learning Academy serves children from 6 weeks through age 12, including infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer programs in Hillsville, Virginia.",
   },
   {
     id: "location",
@@ -19,6 +19,17 @@ export const homeFaqs: FaqItem[] = [
     id: "hours",
     question: "What are your hours?",
     answer: "Monday–Friday, 6:00 AM – 6:00 PM.",
+  },
+  {
+    id: "tours",
+    question: "Can we tour Liddle Adventures before enrolling?",
+    answer: `Yes, and we recommend it as your first step. Call ${brand.phone} or email ${brand.email} to book a visit.`,
+  },
+  {
+    id: "closures",
+    question: "When is the center closed?",
+    answer:
+      "Holiday and weather closures generally follow local school vacation days. For weather updates, check WDBJ7 Closings & Delays or call the center.",
   },
   {
     id: "curriculum",
@@ -32,12 +43,12 @@ export const enrollFaqs: FaqItem[] = [
   {
     id: "enroll-how",
     question: "How do I enroll my child?",
-    answer: `Start online through the secure Procare registration link on this page, or call ${brand.phone} to speak with the team.`,
+    answer: `Start by booking a tour: call ${brand.phone} or email ${brand.email}. When you are ready, register through the secure Procare link on this page.`,
   },
   {
     id: "enroll-ages",
     question: "What ages can I register?",
     answer:
-      "Registration is open for programs from birth through age 12, depending on current classroom availability.",
+      "Registration is open for programs from 6 weeks through age 12, depending on current classroom availability.",
   },
 ];

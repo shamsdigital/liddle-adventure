@@ -9,6 +9,8 @@ export const brand = {
   phoneHref: "tel:+12767285793",
   email: "liddleadventures@gmail.com",
   emailHref: "mailto:liddleadventures@gmail.com",
+  tourEmailHref:
+    "mailto:liddleadventures@gmail.com?subject=Tour%20request&body=Child%27s%20age%3A%0APreferred%20days%2Ftimes%3A%0APhone%3A",
   registrationUrl:
     "https://www.myprocare.com/Default/Index?aWtuPTQ4MDM2NzE3MzQmc2NoSWQ9MQ==",
   placesUrl: "https://maps.google.com/?cid=12069737325898087632",
@@ -54,7 +56,7 @@ export const imageUrls = {
 export const programs = [
   {
     slug: "infant",
-    age: "Birth–15 months",
+    age: "6 weeks–15 months",
     title: "Infant Care",
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
@@ -305,7 +307,7 @@ export const pages = {
     path: "/enroll",
     title: "Enroll in Daycare | Hillsville VA",
     description:
-      "Register for childcare at Liddle Adventures in Hillsville, VA. Birth–12 years. Procare registration or call (276) 728-5793.",
+      "Register for childcare at Liddle Adventures in Hillsville, VA. 6 weeks–12 years. Book a tour or call (276) 728-5793.",
   },
   notFound: {
     path: "/404",

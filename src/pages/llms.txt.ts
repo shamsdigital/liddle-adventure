@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
 > Licensed childcare in Hillsville, Virginia (separate from ${sisterLocation.shortName} in Galax).
 
 ## Summary
-${brand.name} provides early learning and childcare from birth through school age at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
+${brand.name} provides early learning and childcare for children from 6 weeks through 12 years at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
 
 ## Hours
 Monday–Friday, 6:00 AM – 6:00 PM.
