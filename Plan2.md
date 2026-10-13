@@ -108,12 +108,12 @@ Ages today are months in [src/lib/programAges.ts](src/lib/programAges.ts) (infan
 
 ## Sign-off
 
-- [ ] `rupesh` contains `main`; build, check, JSON-LD lint, and `wrangler deploy --dry-run` are green
-- [ ] Hero fetched once. Home and team LCP < 2.0s, or a measured explanation
-- [ ] Every page: Perf ≥ 95, A11y/BP/SEO 100
-- [ ] Validators: 0 errors. Ages in years. Liddle Tykes has no invented hours
-- [ ] Trailing-slash URLs return 301 on workerd. No legacy redirects
-- [ ] `dist/` has no duplicate or internal files
-- [ ] GA4 loads without interaction when an ID is set, and renders nothing without one
-- [ ] No “unconfirmed” wording in public output
-- [ ] PR open. Report in the KB
+- [x] `rupesh` contains `main`; build, check, JSON-LD lint, and `wrangler deploy --dry-run` are green
+- [x] Hero fetched once. Home and team LCP < 2.0s, or a measured explanation
+- [x] Every page: Perf ≥ 95, A11y/BP/SEO 100
+- [x] Validators: 0 errors. Ages in years. Liddle Tykes has no invented hours
+- [x] Trailing-slash URLs return 301 on workerd. No legacy redirects
+- [x] `dist/` has no duplicate or internal files
+- [x] GA4 loads without interaction when an ID is set, and renders nothing without one
+- [x] No “unconfirmed” wording in public output
+- [x] PR open. Report in the KB
