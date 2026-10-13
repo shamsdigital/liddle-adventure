@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { heroCarouselImage } from "../lib/responsiveImage";
 
 interface Props {
   src: ImageMetadata;
@@ -24,8 +25,8 @@ const {
   fetchpriority,
   decoding = "async",
   class: className,
-  sizes = "(max-width: 720px) 92vw, 560px",
-  widths = [400, 560, 800, 1200],
+  sizes = heroCarouselImage.sizes,
+  widths = [...heroCarouselImage.widths],
 } = Astro.props;
 ---
 

@@ -21,6 +21,10 @@ import SectionIntro from "../components/SectionIntro.astro";
 import { siteImages } from "../data/images";
 import { curriculums, homePrograms, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  heroCarouselGetImageOptions,
+  heroCarouselImage,
+} from "../lib/responsiveImage";
 
 const page = pages.home;
 const curriculumIcons = [Sprout, FlaskConical, BookOpen, PencilRuler];
@@ -42,11 +46,9 @@ const heroSlides = [
     alt: "Children playing indoors at Liddle Adventures Learning Academy",
   },
 ];
-const lcpPreload = await getImage({
-  src: siteImages.hero,
-  widths: [400, 560, 800, 1200],
-  format: "avif",
-});
+const heroImageOptions = heroCarouselGetImageOptions(siteImages.hero);
+const heroLcpAvif = await getImage({ ...heroImageOptions, format: "avif" });
+const heroLcpWebp = await getImage({ ...heroImageOptions, format: "webp" });
 ---
 
 <BaseLayout
@@ -60,9 +62,9 @@ const lcpPreload = await getImage({
     rel="preload"
     as="image"
     type="image/avif"
-    href={lcpPreload.src}
-    imagesrcset={lcpPreload.srcSet.attribute}
-    imagesizes="(max-width: 720px) 92vw, 560px"
+    href={heroLcpAvif.src}
+    imagesrcset={heroLcpAvif.srcSet.attribute}
+    imagesizes={heroCarouselImage.sizes}
   />
   <section class="home-hero">
     <div class="container hero-grid">
@@ -92,7 +94,10 @@ const lcpPreload = await getImage({
         </div>
       </div>
       <div class="hero-visual">
-        <HeroCarousel slides={heroSlides} />
+        <HeroCarousel
+          slides={heroSlides}
+          firstSlidePicture={{ avif: heroLcpAvif, webp: heroLcpWebp }}
+        />
       </div>
     </div>
   </section>
