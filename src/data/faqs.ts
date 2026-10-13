@@ -18,8 +18,7 @@ export const homeFaqs: FaqItem[] = [
   {
     id: "hours",
     question: "What are your hours?",
-    answer:
-      "The center currently lists Monday through Friday, 6:00 AM to 6:00 PM. Please call to confirm holiday schedules and any updates.",
+    answer: "Monday–Friday, 6:00 AM – 6:00 PM.",
   },
   {
     id: "curriculum",

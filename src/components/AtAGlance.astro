@@ -11,7 +11,7 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
     <li><strong>Address:</strong> {brand.address.street}, {brand.address.city}, {brand.address.region} {brand.address.postalCode}</li>
     <li><strong>Phone:</strong> <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a></li>
     <li><strong>Ages:</strong> Birth through 12 years</li>
-    <li><strong>Hours:</strong> Mon–Fri, 6:00 AM – 6:00 PM (confirm with center)</li>
+    <li><strong>Hours:</strong> Monday–Friday, 6:00 AM – 6:00 PM</li>
     {
       showLicense ? (
         <li>

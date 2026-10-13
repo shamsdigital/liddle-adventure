@@ -13,7 +13,7 @@ export const GET: APIRoute = () => {
 ## Summary
 ${brand.name} provides early learning and childcare from birth through school age at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
 
-## Hours (unconfirmed — verify with the center)
+## Hours
 Monday–Friday, 6:00 AM – 6:00 PM.
 
 ## Programs
