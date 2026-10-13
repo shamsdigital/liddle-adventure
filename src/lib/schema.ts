@@ -11,7 +11,7 @@ import {
   team,
   type Program,
 } from "../data/site";
-import { programAgeMonths } from "./programAges";
+import { programAgeYears } from "./programAges";
 
 const businessId = `${siteUrl}/#business`;
 const orgId = `${siteUrl}/#organization`;
@@ -29,7 +29,7 @@ function omitTodo<T extends Record<string, unknown>>(obj: T): T {
 }
 
 function programService(program: Program) {
-  const ages = programAgeMonths(program);
+  const ages = programAgeYears(program);
   const audience: Record<string, unknown> = {
     "@type": "PeopleAudience",
     name: program.age,
@@ -67,15 +67,16 @@ function childCareEntity(
       postalCode: entity.address.postalCode,
       addressCountry: entity.address.country,
     },
-    openingHoursSpecification: {
+    parentOrganization: { "@id": orgId },
+  };
+
+  if (isPrimary) {
+    base.openingHoursSpecification = {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "06:00",
       closes: "18:00",
-    },
-  };
-
-  if (isPrimary) {
+    };
     base.email = brand.email;
     base.image = ogImageUrl;
     base.logo = `${siteUrl}/icon.png`;
@@ -110,8 +111,6 @@ function childCareEntity(
       name: "Childcare programs",
       itemListElement: programs.map(programService),
     };
-    base.parentOrganization = { "@id": orgId };
-    base.subOrganization = { "@id": sisterId };
   }
 
   return omitTodo(base);

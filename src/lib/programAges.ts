@@ -1,23 +1,24 @@
 import type { Program } from "../data/site";
 
-export function programAgeMonths(program: Program): {
+/** Schema.org `suggestedMinAge` / `suggestedMaxAge` in years (not months). */
+export function programAgeYears(program: Program): {
   min?: number;
   max?: number;
 } {
   switch (program.slug) {
     case "infant":
-      return { min: 0, max: 15 };
+      return { min: 0, max: 1.25 };
     case "wobbler":
-      return { min: 16, max: 23 };
+      return { min: 1.33, max: 1.92 };
     case "toddler":
-      return { min: 24, max: 35 };
+      return { min: 2, max: 2.99 };
     case "preschool":
-      return { min: 36, max: 47 };
+      return { min: 3, max: 3.99 };
     case "prek":
-      return { min: 48, max: 71 };
+      return { min: 4, max: 5 };
     case "before-after":
     case "summer":
-      return { min: 60, max: 144 };
+      return { min: 5, max: 12 };
     default:
       return {};
   }

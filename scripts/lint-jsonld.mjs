@@ -15,6 +15,17 @@ function walkHtml(dir, out = []) {
 
 let fail = false;
 
+function walkNodes(value, visit) {
+  if (value === null || value === undefined) return;
+  if (Array.isArray(value)) {
+    for (const item of value) walkNodes(item, visit);
+    return;
+  }
+  if (typeof value !== "object") return;
+  visit(value);
+  for (const nested of Object.values(value)) walkNodes(nested, visit);
+}
+
 for (const file of walkHtml(dist)) {
   const ids = new Set();
   const html = readFileSync(file, "utf8");
@@ -48,7 +59,45 @@ for (const file of walkHtml(dist)) {
       console.error(`Missing WebSite or ChildCare business node in ${file}`);
       fail = true;
     }
+
+    walkNodes(data, node => {
+      if (node.suggestedMaxAge === undefined) return;
+      const max = Number(node.suggestedMaxAge);
+      if (Number.isFinite(max) && max > 18) {
+        console.error(
+          `suggestedMaxAge ${node.suggestedMaxAge} > 18 in ${file} (use years, not months)`,
+        );
+        fail = true;
+      }
+    });
+
+    const sisterBusiness = graph.find(
+      n => n["@id"] === "https://www.liddlettykes.com/#business",
+    );
+    if (sisterBusiness?.openingHoursSpecification) {
+      console.error(`Liddle Tykes must not have openingHoursSpecification in ${file}`);
+      fail = true;
+    }
   }
+}
+
+const primaryBusiness = walkHtml(dist)
+  .map(file => {
+    const html = readFileSync(file, "utf8");
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!match) return null;
+    try {
+      const data = JSON.parse(match[1]);
+      const graph = data["@graph"] || [data];
+      return graph.find(n => n["@id"]?.endsWith("liddleadventures.com/#business"));
+    } catch {
+      return null;
+    }
+  })
+  .find(Boolean);
+if (primaryBusiness?.subOrganization) {
+  console.error("Primary ChildCare must not use subOrganization for Liddle Tykes");
+  fail = true;
 }
 
 if (fail) process.exit(1);
