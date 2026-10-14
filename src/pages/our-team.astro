@@ -1,8 +1,10 @@
 ---
+import OptimizedImage from "../components/OptimizedImage.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
-import { breadcrumbJsonLd, pages, team } from "../data/site";
+import LastUpdated from "../components/LastUpdated.astro";
+import { pages, team } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.team;
@@ -12,12 +14,12 @@ const page = pages.team;
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Our team", page.path)}
+  breadcrumbName="Our team"
 >
   <PageHero
     eyebrow="The people behind the play"
-    title="Meet our team"
-    body="The five managers who lead Liddle Adventures Learning Academy, from ownership through daily program direction."
+    title="Meet our Hillsville team"
+    body="The five managers who lead Liddle Adventures Learning Academy in Hillsville, Virginia, from ownership through daily program direction."
     accent="coral"
   />
   <Breadcrumbs current="Our team" />
@@ -36,7 +38,7 @@ const page = pages.team;
           <span>Managers</span>
         </div>
         <div>
-          <strong>Birth–12</strong>
+          <strong>6 wks–12 yrs</strong>
           <span>Ages we serve</span>
         </div>
         <div>
@@ -54,10 +56,13 @@ const page = pages.team;
               <span class="blob blob-b"></span>
               <span class="blob blob-c"></span>
               <div class="team-photo">
-                <img
+                <OptimizedImage
                   src={member.image}
-                  alt={`${member.name}, ${member.role}`}
+                  alt={`${member.name}, ${member.role} at Liddle Adventures Learning Academy`}
+                  width={360}
+                  height={360}
                   loading="lazy"
+                  sizes="(max-width: 720px) 92vw, 360px"
                 />
               </div>
             </div>
@@ -71,5 +76,6 @@ const page = pages.team;
       }
     </div>
   </section>
+  <LastUpdated path={page.path} />
   <CTASection compact />
 </BaseLayout>

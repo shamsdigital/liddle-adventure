@@ -3,7 +3,10 @@ import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Compass from "@lucide/astro/icons/compass";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Phone from "@lucide/astro/icons/phone";
-import { brand, imageUrls, navItems, sisterLocation } from "../data/site";
+import AtAGlance from "./AtAGlance.astro";
+import ExternalLinkLabel from "./ExternalLinkLabel.astro";
+import LogoMark from "./LogoMark.astro";
+import { brand, navItems, sisterLocation } from "../data/site";
 
 const year = new Date().getFullYear();
 const { address } = brand;
@@ -12,8 +15,8 @@ const { address } = brand;
 <footer class="site-footer">
   <div class="footer-top container">
     <div class="footer-brand">
-      <a href="/" class="footer-lockup" aria-label={`${brand.name} home`}>
-        <span class="brand-mark"><img src={imageUrls.logo} alt={brand.name} /></span>
+      <a href="/" class="footer-lockup">
+        <span class="brand-mark"><LogoMark /></span>
         <span class="brand-type"
           ><strong>Liddle</strong><span>Adventures</span><small
             >Learning Academy</small
@@ -70,8 +73,9 @@ const { address } = brand;
             class="footer-card-link"
             href={brand.placesUrl}
             target="_blank"
-            rel="noreferrer"
-            >Find us on Google Places <ArrowUpRight size={18} /></a
+            rel="noopener noreferrer"
+            data-analytics-event="click_directions"
+            >Find us on Google Places <ArrowUpRight size={18} /><ExternalLinkLabel /></a
           >
         </div>
       </div>
@@ -86,43 +90,46 @@ const { address } = brand;
         </div>
         <div class="participating-card-body">
           <span class="eyebrow">Talk with us</span>
-          <a href={brand.phoneHref} class="footer-phone">{brand.phone}</a>
-          <a class="footer-card-link" href={brand.emailHref}>{brand.email}</a>
+          <a href={brand.phoneHref} class="footer-phone" data-analytics-event="click_call">{brand.phone}</a>
+          <a class="footer-card-link" href={brand.emailHref} data-analytics-event="click_email">{brand.email}</a>
           <a
             class="footer-card-link"
             href={brand.facebookUrl}
             target="_blank"
-            rel="noreferrer">Facebook <ArrowUpRight size={18} /></a
+            rel="noopener noreferrer"
+            data-analytics-event="click_social">Facebook <ArrowUpRight size={18} /><ExternalLinkLabel /></a
           >
         </div>
       </div>
     </div>
+    <AtAGlance />
     <aside class="sister-location" aria-labelledby="sister-location-heading">
       <span class="eyebrow" id="sister-location-heading">Sister location</span>
       <p>
-        Families in Galax can also visit{" "}
-        <a href={sisterLocation.url} rel="noreferrer">{sisterLocation.name}</a>.
+        <a href={sisterLocation.url} rel="noopener noreferrer" data-analytics-event="click_sister_location">{sisterLocation.name}</a>{" "}
+        is our sister center in Galax.
       </p>
       <address>
-        <a href={sisterLocation.mapsUrl} target="_blank" rel="noreferrer">
+        <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions">
           {sisterLocation.address.street}<br />
           {sisterLocation.address.city}, {sisterLocation.address.region}{" "}
           {sisterLocation.address.postalCode}
         </a>
       </address>
-      <a class="footer-phone" href={sisterLocation.phoneHref}
+      <a class="footer-phone" href={sisterLocation.phoneHref} data-analytics-event="click_call"
         >{sisterLocation.phone}</a
       >
       <a
         class="footer-card-link"
         href={sisterLocation.url}
         target="_blank"
-        rel="noreferrer">Visit {sisterLocation.shortName} <ArrowUpRight size={18} /></a
+        rel="noopener noreferrer"
+        data-analytics-event="click_sister_location">Visit {sisterLocation.shortName} <ArrowUpRight size={18} /><ExternalLinkLabel /></a
       >
     </aside>
   </div>
   <div class="footer-bottom container">
     <span>© {year} {brand.name}</span>
-    <span>{address.city}, {address.region}</span>
+    <span>{address.city}, {address.region} · <a href="/privacy">Privacy</a></span>
   </div>
 </footer>

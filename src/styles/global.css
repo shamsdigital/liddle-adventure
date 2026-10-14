@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root { --navy:#3d0b78; --navy-2:#501395; --cream:#f7f5fb; --paper:#ffffff; --yellow:#5ec4b8; --yellow-soft:#c8efe8; --coral:#0f6e6f; --coral-soft:#b7e4e2; --blue:#8b6cc2; --ink:#2c2140; --muted:#3f3750; --line:#d4cce3; --white:#ffffff; --display:'Playfair Display', Georgia, serif; --sans:'Raleway', Arial, sans-serif; --mono:'Raleway', Arial, sans-serif; --ease:cubic-bezier(.23,1,.32,1); --ratio:1.618; --step-0:18px; --step-1:29px; --step-2:47px; --space-1:18px; --space-2:29px; --space-3:47px; }
+:root { --navy:#3d0b78; --navy-2:#501395; --cream:#f7f5fb; --paper:#ffffff; --yellow:#5ec4b8; --yellow-soft:#c8efe8; --coral:#0f6e6f; --coral-soft:#b7e4e2; --blue:#8b6cc2; --ink:#2c2140; --muted:#3f3750; --line:#d4cce3; --white:#ffffff; --display:'Playfair Display Variable', 'Playfair Display Fallback', Georgia, serif; --sans:'Raleway Variable', 'Raleway Fallback', Arial, sans-serif; --mono:'Raleway Variable', 'Raleway Fallback', Arial, sans-serif; --ease:cubic-bezier(.23,1,.32,1); --ratio:1.618; --step-0:18px; --step-1:29px; --step-2:47px; --space-1:18px; --space-2:29px; --space-3:47px; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:var(--step-0); line-height:1.618; }
@@ -359,4 +358,39 @@ main { padding-top:100px; }
   .age-group-card h2 { font-size:var(--step-1); }
   .footer-bottom { display:block; }
   .footer-bottom a { display:block; margin-top:12px; }
+  .mobile-nav a { min-height:44px; }
+  .menu-toggle { min-width:44px; min-height:44px; }
 }
+
+.skip-link {
+  position:absolute;
+  left:12px;
+  top:-48px;
+  z-index:9999;
+  padding:10px 16px;
+  background:var(--navy);
+  color:var(--white);
+  font-weight:700;
+  border-radius:4px;
+}
+.skip-link:focus-visible { top:12px; }
+
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+:focus-visible {
+  outline:3px solid var(--navy);
+  outline-offset:2px;
+}
+
+.eyebrow { color:#2a1454; }
+.hero-kicker { color:#0a5859; }

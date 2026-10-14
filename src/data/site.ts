@@ -1,3 +1,5 @@
+import { siteImages, teamImages } from "./images";
+
 export const siteUrl = "https://www.liddleadventures.com";
 
 export const brand = {
@@ -7,10 +9,12 @@ export const brand = {
   phoneHref: "tel:+12767285793",
   email: "liddleadventures@gmail.com",
   emailHref: "mailto:liddleadventures@gmail.com",
+  tourEmailHref:
+    "mailto:liddleadventures@gmail.com?subject=Tour%20request&body=Child%27s%20age%3A%0APreferred%20days%2Ftimes%3A%0APhone%3A",
   registrationUrl:
     "https://www.myprocare.com/Default/Index?aWtuPTQ4MDM2NzE3MzQmc2NoSWQ9MQ==",
   placesUrl: "https://maps.google.com/?cid=12069737325898087632",
-  facebookUrl: "http://www.facebook.com/liddleadventures",
+  facebookUrl: "https://www.facebook.com/liddleadventures",
   curriculumLinks: {
     frogStreet: "https://www.frogstreet.com",
     streamin3: "https://streamin3.org",
@@ -42,33 +46,22 @@ export const sisterLocation = {
   },
 };
 
+/** Public URLs for schema/OG references (optimized assets also live under /_astro). */
 export const imageUrls = {
-  logo: "/images/logo.jpg",
-  hero: "/images/hero.jpg",
-  playroom: "/images/playroom.jpg",
-  indoorPlay: "/images/indoor-play.jpg",
-  sleepingBaby: "/images/sleeping-baby.jpg",
-  carousel1: "/images/carousel-1.jpg",
-  carousel2: "/images/carousel-2.jpg",
-  carousel3: "/images/carousel-3.jpg",
-  carousel4: "/images/carousel-4.jpg",
-  statement: "/images/statement.jpg",
-  rhythm: "/images/rhythm.jpg",
-  programPreK: "/images/program-pre-k.jpg",
-  programSchoolAge: "/images/program-school-age.jpg",
-  programToddler: "/images/program-toddler.jpg",
-  programInfant: "/images/program-infant.jpg",
+  logo: `${siteUrl}/icon.png`,
+  hero: `${siteUrl}/images/og-default.jpg`,
+  heroPhoto: `${siteUrl}/images/og-default.jpg`,
 };
 
 export const programs = [
   {
     slug: "infant",
-    age: "Birth–15 months",
+    age: "6 weeks–15 months",
     title: "Infant Care",
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
-    image: imageUrls.programInfant,
-    href: "/general-6#infant",
+    image: siteImages.programInfant,
+    href: "/programs#infant",
     showOnHome: true,
     tagline: "A gentle, joyful start for your baby",
     summary:
@@ -82,8 +75,8 @@ export const programs = [
     title: "Wobbler Care",
     shortTitle: "Wobbler",
     curriculum: "Frog Street Toddler (Early Stages)",
-    image: imageUrls.indoorPlay,
-    href: "/general-6#wobbler",
+    image: siteImages.indoorPlay,
+    href: "/programs#wobbler",
     showOnHome: true,
     tagline: "Encouraging independence and discovery",
     summary:
@@ -97,8 +90,8 @@ export const programs = [
     title: "Toddler Care",
     shortTitle: "Toddler",
     curriculum: "Frog Street Toddler",
-    image: imageUrls.programToddler,
-    href: "/general-6#toddler",
+    image: siteImages.programToddler,
+    href: "/programs#toddler",
     showOnHome: true,
     tagline: "Building confidence and social skills",
     summary:
@@ -112,8 +105,8 @@ export const programs = [
     title: "Preschool",
     shortTitle: "Preschool",
     curriculum: "Frog Street Threes",
-    image: imageUrls.playroom,
-    href: "/general-6#preschool",
+    image: siteImages.playroom,
+    href: "/programs#preschool",
     showOnHome: true,
     tagline: "Growing curiosity and a love of learning",
     summary:
@@ -127,8 +120,8 @@ export const programs = [
     title: "Pre-K",
     shortTitle: "Pre-K",
     curriculum: "Frog Street Pre-K, VKRP",
-    image: imageUrls.programPreK,
-    href: "/general-6#prek",
+    image: siteImages.hero,
+    href: "/programs#prek",
     showOnHome: true,
     tagline: "Preparing for kindergarten and beyond",
     summary:
@@ -142,8 +135,8 @@ export const programs = [
     title: "Before & After School",
     shortTitle: "Before & After",
     curriculum: "Frog Street AIM",
-    image: imageUrls.programSchoolAge,
-    href: "/general-6#before-after",
+    image: siteImages.programSchoolAge,
+    href: "/programs#before-after",
     showOnHome: true,
     tagline: "A safe, supportive space before and after school",
     summary:
@@ -157,8 +150,8 @@ export const programs = [
     title: "Summer Camp",
     shortTitle: "Summer Camp",
     curriculum: "Frog Street Summer Excellence",
-    image: imageUrls.rhythm,
-    href: "/general-6#summer",
+    image: siteImages.rhythm,
+    href: "/programs#summer",
     showOnHome: true,
     tagline: "Adventure, exploration, and fun all summer long",
     summary:
@@ -173,7 +166,7 @@ export const volunteerProgram = {
   age: "Ages 13–15",
   title: "Teen Volunteers",
   shortTitle: "Volunteers",
-  href: "/general-6#volunteers",
+  href: "/programs#volunteers",
   tagline: "A great way for teens to learn, lead, and give back",
   summary:
     "Supervised volunteer hours helping teachers, reading with children, and modeling teamwork.",
@@ -248,31 +241,31 @@ export const team = [
   {
     name: "Tammy Utt",
     role: "Owner",
-    image: "/images/team/tammy-utt.jpg",
+    image: teamImages["tammy-utt.jpg"],
     bio: "Tammy owns and operates licensed early childhood centers and a licensed non-profit before, after, and summer camp program. As a mother of four daughters and a therapeutic foster parent, she is passionate about teaching, guiding, and working with children.",
   },
   {
     name: "Brooke Tipton",
     role: "Director",
-    image: "/images/team/brooke-tipton.jpg",
+    image: teamImages["brooke-tipton.jpg"],
     bio: "Brooke brings a fresh perspective, boundless energy, and a genuine passion for early childhood education, with a vision for transparent communication and creative learning.",
   },
   {
     name: "Candice Newman",
     role: "Program Director",
-    image: "/images/team/candice-newman.jpg",
+    image: teamImages["candice-newman.jpg"],
     bio: "With over a decade of experience in early childhood education, Candice is dedicated to nurturing young minds and fostering an environment where children can flourish. Her expertise in curriculum development keeps every program educational, engaging, and fun.",
   },
   {
     name: "Christian Quintero",
     role: "School Age Lead / Bilingual Teacher / Assistant Director",
-    image: "/images/team/christian-quintero.jpg",
+    image: teamImages["christian-quintero.jpg"],
     bio: "Christian blends administrative oversight with hands-on teaching, helping create enriching learning environments where children can thrive with structure and support.",
   },
   {
     name: "Hope Quintero",
     role: "Assistant Director / Executive Chef",
-    image: "/images/team/hope-quintero.jpg",
+    image: teamImages["hope-quintero.jpg"],
     bio: "Hope supports operations and brings certifications in CPR, MAT, and Serve Safe to her role, along with a dedication to continuous learning and professional development.",
   },
 ];
@@ -280,41 +273,47 @@ export const team = [
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Our team", href: "/our-team" },
-  { label: "Curriculums", href: "/services-1" },
-  { label: "Programs", href: "/general-6" },
-  { label: "Registration", href: "/student-registration" },
+  { label: "Curriculums", href: "/curriculum" },
+  { label: "Programs", href: "/programs" },
+  { label: "Registration", href: "/enroll" },
 ];
 
 export const pages = {
   home: {
     path: "/",
-    title: "Liddle Adventures Learning Academy | Unlocking Curiosity",
+    title: "Daycare in Hillsville VA | Liddle Adventures",
     description:
-      "Liddle Adventures Learning Academy in Hillsville, VA provides caring early learning and childcare programs for children from birth to 12 years.",
+      "Child care and early learning in Hillsville, Carroll County VA. Infant through school-age programs. Call (276) 728-5793.",
   },
   team: {
     path: "/our-team",
-    title: "Meet Our Team | Liddle Adventures Learning Academy",
+    title: "Childcare Staff Hillsville VA | Liddle Adventures",
     description:
-      "Meet the leadership team at Liddle Adventures Learning Academy in Hillsville, VA, a licensed childcare center serving children from birth to 12 years.",
+      "Meet licensed childcare leaders at Liddle Adventures Learning Academy in Hillsville, Virginia.",
   },
   curriculums: {
-    path: "/services-1",
-    title: "Curriculums | Liddle Adventures Learning Academy",
+    path: "/curriculum",
+    title: "Frog Street & VKRP Curriculum | Hillsville VA",
     description:
-      "Explore Frog Street, STREAMin3, VKRP, and PALS-K curriculums at Liddle Adventures Learning Academy in Hillsville, Virginia.",
+      "Frog Street, STREAMin3, VKRP, and PALS-K at Liddle Adventures Learning Academy in Hillsville, Carroll County, VA.",
   },
   programs: {
-    path: "/general-6",
-    title: "Programs | Liddle Adventures Learning Academy",
+    path: "/programs",
+    title: "Infant & Pre-K Programs | Hillsville VA",
     description:
-      "Explore infant through school-age programs, teen volunteers, and nutrition offerings at Liddle Adventures Learning Academy in Hillsville, VA.",
+      "Infant, toddler, preschool, Pre-K, and school-age care in Hillsville, VA. Frog Street curriculum. Enroll today.",
   },
   registration: {
-    path: "/student-registration",
-    title: "Student Registration | Liddle Adventures Learning Academy",
+    path: "/enroll",
+    title: "Enroll in Daycare | Hillsville VA",
     description:
-      "Register a child for Liddle Adventures Learning Academy in Hillsville, VA. Licensed childcare for ages birth to 12 years. Call (276) 728-5793.",
+      "Register for childcare at Liddle Adventures in Hillsville, VA. 6 weeks–12 years. Book a tour or call (276) 728-5793.",
+  },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy Policy | Liddle Adventures Learning Academy",
+    description:
+      "How the Liddle Adventures Learning Academy website handles visitor information, analytics, and links to Procare and Facebook.",
   },
   notFound: {
     path: "/404",
@@ -325,15 +324,10 @@ export const pages = {
 } as const;
 
 export function canonicalUrl(path: string) {
-  return path === "/" ? siteUrl : `${siteUrl}${path}`;
+  return path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
 }
 
-export function assetUrl(path: string) {
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
-}
+export const ogImageUrl = `${siteUrl}/images/og-default.jpg`;
 
 export function localBusinessJsonLd() {
   return {
@@ -341,7 +335,7 @@ export function localBusinessJsonLd() {
     "@type": ["ChildCare", "LocalBusiness", "EducationalOrganization"],
     "@id": `${siteUrl}/#business`,
     name: brand.name,
-    image: [assetUrl(imageUrls.logo), assetUrl(imageUrls.hero)],
+    image: [imageUrls.logo, imageUrls.heroPhoto],
     telephone: brand.phone,
     email: brand.email,
     url: siteUrl,
@@ -370,7 +364,6 @@ export function localBusinessJsonLd() {
     },
     areaServed: [
       { "@type": "City", name: "Hillsville" },
-      { "@type": "City", name: "Galax" },
       { "@type": "AdministrativeArea", name: "Carroll County" },
       { "@type": "State", name: "Virginia" },
     ],

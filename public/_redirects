@@ -1,5 +1,5 @@
 # Force 301s for trailing-slash variants (html_handling alone issues 307s).
 /our-team/ /our-team 301
-/services-1/ /services-1 301
-/general-6/ /general-6 301
-/student-registration/ /student-registration 301
+/programs/ /programs 301
+/curriculum/ /curriculum 301
+/enroll/ /enroll 301

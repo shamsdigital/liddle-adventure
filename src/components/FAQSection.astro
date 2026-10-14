@@ -1,0 +1,34 @@
+---
+import type { FaqItem } from "../data/faqs";
+
+interface Props {
+  heading?: string;
+  items: FaqItem[];
+}
+
+const { heading = "Frequently asked questions", items } = Astro.props;
+---
+
+<section class="faq-section container" aria-labelledby="faq-heading">
+  <span class="eyebrow">Questions families ask</span>
+  <h2 id="faq-heading">{heading}</h2>
+  <div class="faq-list">
+    {
+      items.map(item => (
+        <article class="faq-item">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq-section { padding: 48px 0 64px; }
+  .faq-section h2 { margin: 12px 0 24px; font-size: clamp(32px, 4vw, 48px); }
+  .faq-list { display: grid; gap: 20px; }
+  .faq-item { padding: 20px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+  .faq-item h3 { margin: 0 0 10px; font-size: 22px; font-family: var(--sans); font-weight: 700; color: var(--navy); }
+  .faq-item p { margin: 0; color: var(--ink); line-height: 1.6; }
+</style>

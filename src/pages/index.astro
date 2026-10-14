@@ -1,6 +1,5 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
+import { getImage } from "astro:assets";
 import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import BookOpen from "@lucide/astro/icons/book-open";
@@ -10,63 +9,83 @@ import Leaf from "@lucide/astro/icons/leaf";
 import PencilRuler from "@lucide/astro/icons/pencil-ruler";
 import Puzzle from "@lucide/astro/icons/puzzle";
 import Sprout from "@lucide/astro/icons/sprout";
+import AtAGlance from "../components/AtAGlance.astro";
 import CTASection from "../components/CTASection.astro";
+import FAQSection from "../components/FAQSection.astro";
+import LastUpdated from "../components/LastUpdated.astro";
+import TrustSection from "../components/TrustSection.astro";
+import { homeFaqs } from "../data/faqs";
 import HeroCarousel from "../components/HeroCarousel.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { curriculums, homePrograms, imageUrls, pages } from "../data/site";
+import { siteImages } from "../data/images";
+import { curriculums, homePrograms, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  heroCarouselGetImageOptions,
+  heroCarouselImage,
+} from "../lib/responsiveImage";
 
 const page = pages.home;
 const curriculumIcons = [Sprout, FlaskConical, BookOpen, PencilRuler];
-const imagesDir = path.join(process.cwd(), "public/images");
 const heroSlides = [
   {
-    src: imageUrls.carousel1,
-    file: "carousel-1.jpg",
+    src: siteImages.hero,
     alt: "A teacher sharing a storybook with a child at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel2,
-    file: "carousel-2.jpg",
+    src: siteImages.carousel2,
     alt: "Children playing and learning in a classroom at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel3,
-    file: "carousel-3.jpg",
+    src: siteImages.carousel3,
     alt: "Children exploring and discovering together at Liddle Adventures Learning Academy",
   },
   {
-    src: imageUrls.carousel4,
-    file: "carousel-4.jpg",
+    src: siteImages.carousel4,
     alt: "Children playing indoors at Liddle Adventures Learning Academy",
   },
-].filter(slide => fs.existsSync(path.join(imagesDir, slide.file)));
+];
+const heroImageOptions = heroCarouselGetImageOptions(siteImages.hero);
+const heroLcpAvif = await getImage({ ...heroImageOptions, format: "avif" });
+const heroLcpWebp = await getImage({ ...heroImageOptions, format: "webp" });
 ---
 
 <BaseLayout
   title={page.title}
   description={page.description}
   path={page.path}
+  faq={homeFaqs}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    href={heroLcpAvif.src}
+    imagesrcset={heroLcpAvif.srcSet.attribute}
+    imagesizes={heroCarouselImage.sizes}
+  />
   <section class="home-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="hero-kicker">
-          <span class="kicker-dot"></span> Early learning, thoughtfully grown
+          <span class="kicker-dot"></span> Child care in Hillsville, VA
         </div>
         <h1>
           <span class="hero-title-line">Unlocking <em>curiosity</em></span>
           every day.
         </h1>
         <p class="hero-lede">
-          A supportive place where children can thrive, explore, and build a
-          strong foundation for future happiness and success.
+          A supportive place where children from 6 weeks to 12 years thrive,
+          explore, and build a strong foundation, serving families in
+          Hillsville and across Carroll County, Virginia.
         </p>
         <div class="hero-actions">
-          <a class="button button-dark" href="/student-registration"
-            >Explore registration <ArrowUpRight size={17} /></a
+          <a class="button button-dark" href="/enroll#tour"
+            >Book a tour <ArrowUpRight size={17} /></a
           >
-          <a class="text-link" href="/services-1"
+          <a class="text-link" href="/curriculum"
             >See our curriculums <ArrowDownRight size={16} /></a
           >
         </div>
@@ -76,7 +95,10 @@ const heroSlides = [
         </div>
       </div>
       <div class="hero-visual">
-        <HeroCarousel slides={heroSlides} />
+        <HeroCarousel
+          slides={heroSlides}
+          firstSlidePicture={{ avif: heroLcpAvif, webp: heroLcpWebp }}
+        />
       </div>
     </div>
   </section>
@@ -88,9 +110,11 @@ const heroSlides = [
           <span class="blob blob-a"></span>
           <span class="blob blob-b"></span>
           <span class="blob blob-c"></span>
-          <img
-            src={imageUrls.statement}
+          <OptimizedImage
+            src={siteImages.statement}
             alt="Children learning in a caring classroom at Liddle Adventures Learning Academy"
+            width={640}
+            height={640}
             loading="lazy"
           />
           <span class="statement-sticker">Everyday play</span>
@@ -128,10 +152,13 @@ const heroSlides = [
                   <span class="blob blob-a"></span>
                   <span class="blob blob-b"></span>
                   <span class="blob blob-c"></span>
-                  <img
+                  <OptimizedImage
                     src={program.image}
-                    alt={`${program.title} at Liddle Adventures Learning Academy`}
+                    alt={`${program.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                    width={480}
+                    height={360}
                     loading="lazy"
+                    sizes="(max-width: 720px) 92vw, 280px"
                   />
                   <span class="program-age">{program.age}</span>
                 </div>
@@ -149,7 +176,7 @@ const heroSlides = [
         }
       </div>
       <p class="programs-volunteer-link">
-        <a class="text-link" href="/general-6#volunteers"
+        <a class="text-link" href="/programs#volunteers"
           >Teen volunteer opportunities, ages 13–15 <ArrowUpRight size={16} /></a
         >
       </p>
@@ -163,9 +190,11 @@ const heroSlides = [
           <span class="blob blob-a"></span>
           <span class="blob blob-b"></span>
           <span class="blob blob-c"></span>
-          <img
-            src={imageUrls.rhythm}
-            alt="Children exploring a playful learning space"
+          <OptimizedImage
+            src={siteImages.rhythm}
+            alt="Children exploring a playful learning space at Liddle Adventures Learning Academy"
+            width={640}
+            height={640}
             loading="lazy"
           />
           <span class="statement-sticker">Play is serious work</span>
@@ -217,7 +246,7 @@ const heroSlides = [
             literacy, math, arts, and social-emotional learning in ways that
             make every day feel meaningful.
           </p>
-          <a class="button button-dark" href="/services-1"
+          <a class="button button-dark" href="/curriculum"
             >Explore curriculums <ArrowUpRight size={17} /></a
           >
         </div>
@@ -229,7 +258,7 @@ const heroSlides = [
             return (
               <a
                 class={`participating-card tone-${index} curriculum-teaser-card`}
-                href="/services-1"
+                href="/curriculum"
               >
                 <div class="participating-visual" aria-hidden="true">
                   <span class="blob blob-a"></span>
@@ -250,5 +279,9 @@ const heroSlides = [
       </div>
     </div>
   </section>
+  <AtAGlance />
+  <FAQSection items={homeFaqs} />
+  <TrustSection />
+  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>

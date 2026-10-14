@@ -1,22 +1,30 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { canonicalUrl, localBusinessJsonLd } from "../data/site";
+import Header from "../components/Header.astro";
+import type { FaqItem } from "../data/faqs";
+import { buildPageGraph } from "../lib/schema";
+import { canonicalUrl } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
   path: string;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbName?: string;
+  faq?: FaqItem[];
   noIndex?: boolean;
 }
 
-const { title, description, path, jsonLd = [], noIndex = false } = Astro.props;
-const schemas = [
-  localBusinessJsonLd(),
-  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
-];
+const { title, description, path, breadcrumbName, faq, noIndex = false } =
+  Astro.props;
+const graph = await buildPageGraph({
+  path,
+  title,
+  description,
+  breadcrumbName,
+  faq: faq?.map(({ question, answer }) => ({ question, answer })),
+});
 ---
 
 <!doctype html>
@@ -28,16 +36,15 @@ const schemas = [
       canonical={canonicalUrl(path)}
       noIndex={noIndex}
     />
-    {
-      schemas.map(schema => (
-        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-      ))
-    }
+    <Analytics />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="site-frame">
       <Header />
-      <main>
+      <main id="main-content">
         <slot />
       </main>
       <Footer />

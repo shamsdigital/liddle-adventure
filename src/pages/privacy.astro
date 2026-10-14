@@ -1,0 +1,81 @@
+---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import LastUpdated from "../components/LastUpdated.astro";
+import { brand, pages } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pages.privacy;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  breadcrumbName="Privacy"
+>
+  <Breadcrumbs current="Privacy" />
+  <article class="privacy container">
+    <span class="eyebrow">Privacy policy</span>
+    <h1>Your privacy on our website</h1>
+    <p>
+      This policy explains how the {brand.name} website
+      (www.liddleadventures.com) handles information about visitors. It covers
+      this website only. Enrollment records and information you share with the
+      center in person are handled under the center's own policies.
+    </p>
+
+    <h2>Information you share with us</h2>
+    <p>
+      This website has no forms and does not ask you to create an account. If you
+      call us or email us, we receive the details you choose to share and use them
+      only to answer you, arrange a tour, or help with enrollment.
+    </p>
+
+    <h2>Analytics</h2>
+    <p>
+      We measure how the website is used (for example, which pages are visited
+      and which buttons are clicked) so we can improve it. We may use Cloudflare
+      Web Analytics, which does not use cookies, and Google Analytics, which uses
+      cookies and collects information such as pages viewed, approximate
+      location, device and browser type, and how you arrived at the site. This
+      information is reported to us in aggregate. It is not used to identify you,
+      and we do not sell it.
+    </p>
+    <p>
+      You can block analytics cookies in your browser settings, or opt out of
+      Google Analytics with the
+      <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer"
+        >Google Analytics opt-out browser add-on</a
+      >.
+    </p>
+
+    <h2>Links to other websites</h2>
+    <p>
+      Our registration link opens Procare, our enrollment provider, and other
+      links lead to sites such as Facebook, Google Maps, and curriculum partners.
+      Those sites have their own privacy policies, which apply when you use them.
+    </p>
+
+    <h2>Children's privacy</h2>
+    <p>
+      This website is written for parents and guardians. We do not knowingly
+      collect personal information from children through it.
+    </p>
+
+    <h2>Changes and contact</h2>
+    <p>
+      We may update this policy from time to time; the date below shows the
+      latest version. Questions? Call <a href={brand.phoneHref}>{brand.phone}</a>
+      or email <a href={brand.emailHref}>{brand.email}</a>.
+    </p>
+  </article>
+  <LastUpdated path={page.path} />
+</BaseLayout>
+
+<style>
+  .privacy { max-width: 760px; padding: 48px 0 32px; }
+  .privacy h1 { margin: 12px 0 20px; font-size: clamp(36px, 5vw, 56px); }
+  .privacy h2 { margin: 36px 0 10px; font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: 0; }
+  .privacy p { line-height: 1.7; }
+  .privacy a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+</style>

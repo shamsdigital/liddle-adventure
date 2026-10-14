@@ -1,0 +1,33 @@
+---
+import { brand } from "../data/site";
+import { clientFacts, isTodo } from "../data/clientFacts";
+import ExternalLinkLabel from "./ExternalLinkLabel.astro";
+
+const showLicense = !isTodo(clientFacts.licenseNumber);
+---
+
+<aside class="at-a-glance" aria-label="At a glance">
+  <span class="eyebrow">At a glance</span>
+  <ul>
+    <li><strong>Address:</strong> {brand.address.street}, {brand.address.city}, {brand.address.region} {brand.address.postalCode}</li>
+    <li><strong>Phone:</strong> <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a></li>
+    <li><strong>Ages:</strong> 6 weeks through 12 years</li>
+    <li><strong>Hours:</strong> Monday–Friday, 6:00 AM – 6:00 PM</li>
+    <li><strong>Closures:</strong> Holiday and weather closures generally follow local school vacation days. For weather updates, see <a href={clientFacts.weatherClosingsUrl} target="_blank" rel="noopener noreferrer">WDBJ7 Closings &amp; Delays<ExternalLinkLabel /></a> or call us.</li>
+    <li><strong>Tours:</strong> <a href={brand.phoneHref} data-analytics-event="click_tour">Call</a> or <a href={brand.tourEmailHref} data-analytics-event="click_tour">email us</a> to book a visit</li>
+    {
+      showLicense ? (
+        <li>
+          <strong>License:</strong> {clientFacts.licenseNumber}
+        </li>
+      ) : null
+    }
+    <li><strong>Area served:</strong> Hillsville and Carroll County, Virginia</li>
+  </ul>
+</aside>
+
+<style>
+  .at-a-glance { padding: 24px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+  .at-a-glance ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink); }
+  .at-a-glance li { margin-bottom: 8px; }
+</style>

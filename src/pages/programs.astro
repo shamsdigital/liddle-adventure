@@ -8,10 +8,11 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
+import LastUpdated from "../components/LastUpdated.astro";
+import OptimizedImage from "../components/OptimizedImage.astro";
+import { siteImages } from "../data/images";
 import {
   brand,
-  breadcrumbJsonLd,
-  imageUrls,
   pages,
   participatingPrograms,
   programs,
@@ -34,12 +35,12 @@ function programId(title: string) {
   title={page.title}
   description={page.description}
   path={page.path}
-  jsonLd={breadcrumbJsonLd("Programs", page.path)}
+  breadcrumbName="Programs"
 >
   <PageHero
     eyebrow="Infant through school-age, plus teen volunteers"
-    title="Programs for every stage"
-    body="Seven age groups with matching Frog Street curricula, a supervised teen volunteer path, and nutrition programs that fuel the day."
+    title="Childcare programs in Hillsville"
+    body="Seven age groups with matching Frog Street curricula, a supervised teen volunteer path, and nutrition programs that fuel the day, for families across Carroll County, Virginia."
     accent="blue"
   />
   <Breadcrumbs current="Programs" />
@@ -61,9 +62,11 @@ function programId(title: string) {
                 <span class="blob blob-a"></span>
                 <span class="blob blob-b"></span>
                 <span class="blob blob-c"></span>
-                <img
+                <OptimizedImage
                   src={program.image}
-                  alt={`${program.title} at Liddle Adventures Learning Academy`}
+                  alt={`${program.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                  width={520}
+                  height={390}
                   loading="lazy"
                 />
               </div>
@@ -71,7 +74,7 @@ function programId(title: string) {
                 <span class="eyebrow">{program.age}</span>
                 <h2>{program.title}</h2>
                 <p class="age-group-tagline">{program.tagline}</p>
-                <p>{program.description}</p>
+                <p><strong>{program.summary}</strong> {program.description}</p>
                 <div class="programs-intro-pills">
                   <span>{program.curriculum}</span>
                 </div>
@@ -111,9 +114,11 @@ function programId(title: string) {
         <span class="blob blob-a"></span>
         <span class="blob blob-b"></span>
         <span class="blob blob-c"></span>
-        <img
-          src={imageUrls.playroom}
-          alt="A child playing and learning at Liddle Adventures Learning Academy"
+        <OptimizedImage
+          src={siteImages.playroom}
+          alt="A child playing and learning at Liddle Adventures Learning Academy in Hillsville, VA"
+          width={520}
+          height={390}
           loading="lazy"
         />
       </div>
@@ -180,9 +185,10 @@ function programId(title: string) {
       <span class="callout-symbol">✳</span>
       <p>
         Questions about classrooms, volunteers, or meals?{" "}
-        <a href={brand.phoneHref}>Give us a call at {brand.phone}.</a>
+        <a href={brand.phoneHref} data-analytics-event="click_call">Give us a call at {brand.phone}.</a>
       </p>
     </div>
   </section>
+  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>
