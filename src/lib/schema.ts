@@ -85,7 +85,6 @@ function childCareEntity(
     base.sameAs = [brand.facebookUrl, brand.placesUrl];
     base.areaServed = [
       { "@type": "City", name: "Hillsville" },
-      { "@type": "City", name: "Galax" },
       { "@type": "AdministrativeArea", name: "Carroll County" },
     ];
     if (!isTodo(clientFacts.geoLatitude) && !isTodo(clientFacts.geoLongitude)) {

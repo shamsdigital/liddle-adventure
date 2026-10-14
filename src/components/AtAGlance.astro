@@ -1,5 +1,5 @@
 ---
-import { brand, sisterLocation } from "../data/site";
+import { brand } from "../data/site";
 import { clientFacts, isTodo } from "../data/clientFacts";
 import ExternalLinkLabel from "./ExternalLinkLabel.astro";
 
@@ -22,7 +22,7 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
         </li>
       ) : null
     }
-    <li><strong>Sister center:</strong> <a href={sisterLocation.url} data-analytics-event="click_sister_location">{sisterLocation.shortName}</a>, Galax</li>
+    <li><strong>Area served:</strong> Hillsville and Carroll County, Virginia</li>
   </ul>
 </aside>
 

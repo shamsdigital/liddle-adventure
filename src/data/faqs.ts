@@ -13,7 +13,7 @@ export const homeFaqs: FaqItem[] = [
   {
     id: "location",
     question: "Where is Liddle Adventures located?",
-    answer: `${brand.name} is at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Call ${brand.phone} for directions.`,
+    answer: `${brand.name} is at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. We serve families in Hillsville and across Carroll County, Virginia. Call ${brand.phone} for directions.`,
   },
   {
     id: "hours",

@@ -14,7 +14,7 @@ export const brand = {
   registrationUrl:
     "https://www.myprocare.com/Default/Index?aWtuPTQ4MDM2NzE3MzQmc2NoSWQ9MQ==",
   placesUrl: "https://maps.google.com/?cid=12069737325898087632",
-  facebookUrl: "http://www.facebook.com/liddleadventures",
+  facebookUrl: "https://www.facebook.com/liddleadventures",
   curriculumLinks: {
     frogStreet: "https://www.frogstreet.com",
     streamin3: "https://streamin3.org",
@@ -309,6 +309,12 @@ export const pages = {
     description:
       "Register for childcare at Liddle Adventures in Hillsville, VA. 6 weeks–12 years. Book a tour or call (276) 728-5793.",
   },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy Policy | Liddle Adventures Learning Academy",
+    description:
+      "How the Liddle Adventures Learning Academy website handles visitor information, analytics, and links to Procare and Facebook.",
+  },
   notFound: {
     path: "/404",
     title: "Page not found | Liddle Adventures Learning Academy",
@@ -358,7 +364,6 @@ export function localBusinessJsonLd() {
     },
     areaServed: [
       { "@type": "City", name: "Hillsville" },
-      { "@type": "City", name: "Galax" },
       { "@type": "AdministrativeArea", name: "Carroll County" },
       { "@type": "State", name: "Virginia" },
     ],

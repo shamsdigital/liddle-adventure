@@ -43,16 +43,29 @@ const canCycle = slides.length > 1;
               decoding="sync"
               sizes="(max-width: 720px) 92vw, 560px"
             />
-          ) : (
+          ) : index === 0 ? (
             <OptimizedImage
               src={slide.src}
               alt={slide.alt}
               width={560}
               height={560}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : undefined}
-              decoding={index === 0 ? "sync" : "async"}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
             />
+          ) : (
+            /* Later slides sit inside the visible stage, so `loading="lazy"` still
+               fetches them alongside the LCP image. Keep them inert until after load. */
+            <template data-hero-deferred>
+              <OptimizedImage
+                src={slide.src}
+                alt={slide.alt}
+                width={560}
+                height={560}
+                loading="lazy"
+                decoding="async"
+              />
+            </template>
           )}
         </figure>
       ))
@@ -111,6 +124,17 @@ const canCycle = slides.length > 1;
     const pages = [...root.querySelectorAll<HTMLElement>("[data-hero-page]")];
     if (pages.length < 2) return;
 
+    let slidesAttached = false;
+    function attachDeferredSlides() {
+      if (slidesAttached) return;
+      slidesAttached = true;
+      root!.querySelectorAll<HTMLTemplateElement>("template[data-hero-deferred]").forEach(tpl => {
+        tpl.replaceWith(tpl.content.cloneNode(true));
+      });
+    }
+    if (document.readyState === "complete") attachDeferredSlides();
+    else window.addEventListener("load", attachDeferredSlides, { once: true });
+
     const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-hero-dot]")];
     const prev = root.querySelector<HTMLButtonElement>("[data-hero-prev]");
     const next = root.querySelector<HTMLButtonElement>("[data-hero-next]");
@@ -121,6 +145,7 @@ const canCycle = slides.length > 1;
     let paused = reduced;
 
     function show(nextIndex: number) {
+      attachDeferredSlides();
       index = (nextIndex + pages.length) % pages.length;
       pages.forEach((page, i) => page.classList.toggle("is-active", i === index));
       dots.forEach((dot, i) => {

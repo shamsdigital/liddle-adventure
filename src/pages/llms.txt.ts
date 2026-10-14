@@ -1,42 +1,72 @@
 import type { APIRoute } from "astro";
-import { brand, programs, sisterLocation, siteUrl } from "../data/site";
+import { clientFacts } from "../data/clientFacts";
+import {
+  brand,
+  participatingPrograms,
+  programs,
+  sisterLocation,
+  siteUrl,
+  team,
+  volunteerProgram,
+} from "../data/site";
 
 export const GET: APIRoute = () => {
   const programLines = programs
     .map(p => `- **${p.title}** (${p.age}): ${p.summary}`)
     .join("\n");
+  const mealLines = participatingPrograms
+    .map(p => `- **${p.title}**: ${p.description}`)
+    .join("\n");
+  const leadershipLines = team.map(m => `- ${m.name}: ${m.role}`).join("\n");
 
   const body = `# ${brand.name}
 
-> Licensed childcare in Hillsville, Virginia (separate from ${sisterLocation.shortName} in Galax).
+> Licensed child care and early learning in Hillsville, Virginia, for children from 6 weeks through 12 years. Serving families in Hillsville and across Carroll County.
 
 ## Summary
 ${brand.name} provides early learning and childcare for children from 6 weeks through 12 years at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
 
+## Area served
+Hillsville and Carroll County, Virginia.
+
 ## Hours
 Monday–Friday, 6:00 AM – 6:00 PM.
 
+## Closures
+Holiday and weather closures generally follow local school vacation days. Weather closings and delays: ${clientFacts.weatherClosingsUrl}. Families can also call ${brand.phone}.
+
 ## Programs
 ${programLines}
+
+## Teen Volunteers (${volunteerProgram.age})
+${volunteerProgram.description}
+
+## Meals and nutrition
+${mealLines}
+
+## How to enroll
+1. Book a tour: call ${brand.phone} or email ${brand.email}. Details: ${siteUrl}/enroll#tour
+2. Register online through Procare: ${brand.registrationUrl}
+3. Prepare: birth certificate copy, immunization / well-child visit copy, school entrance health form, medication consent form, registration fee.
+
+## Leadership
+${leadershipLines}
 
 ## Key URLs
 - Home: ${siteUrl}/
 - Programs: ${siteUrl}/programs
 - Curriculum: ${siteUrl}/curriculum
-- Enroll: ${siteUrl}/enroll
+- Enroll and tours: ${siteUrl}/enroll
 - Team: ${siteUrl}/our-team
-
-## Sister location (separate business)
-**${sisterLocation.name}** — ${sisterLocation.address.street}, ${sisterLocation.address.city}, ${sisterLocation.address.region} ${sisterLocation.address.postalCode}. ${sisterLocation.url}
 
 ## Contact
 - Phone: ${brand.phone}
-- Registration: ${brand.registrationUrl}
+- Email: ${brand.email}
 - Google Maps: ${brand.placesUrl}
 - Facebook: ${brand.facebookUrl}
 
-## Founder
-Tammy Utt (owner).
+## Sister center (separate business)
+${sisterLocation.name}, ${sisterLocation.address.street}, ${sisterLocation.address.city}, ${sisterLocation.address.region} ${sisterLocation.address.postalCode}. ${sisterLocation.url}
 `;
 
   return new Response(body.trim() + "\n", {

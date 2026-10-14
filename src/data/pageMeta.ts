@@ -7,6 +7,7 @@ export const pageLastModified: Record<string, string> = {
   [`${siteUrl}/curriculum`]: "2026-10-14",
   [`${siteUrl}/programs`]: "2026-10-14",
   [`${siteUrl}/enroll`]: "2026-10-14",
+  [`${siteUrl}/privacy`]: "2026-10-14",
 };
 
 export function lastModifiedForPath(path: string): string {
