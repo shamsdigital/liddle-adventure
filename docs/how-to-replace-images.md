@@ -18,7 +18,23 @@ Do not drop files into `public/images/` except the shared OG JPEG (see below).
 | `carousel-3.jpg` | Slide 3 |
 | `carousel-4.jpg` | Slide 4 |
 
-Other home sections: `statement.jpg`, `rhythm.jpg`, program cards (`program-infant.jpg`, etc.).
+Other home sections: `statement.jpg` ("Every child brings a world of possibility"), `rhythm.jpg` ("Growing futures…").
+
+## Program cards (home + Programs page)
+
+Set per program in `src/data/site.ts` (`programs[].image`). Each card uses a different photo:
+
+| Program | File |
+|---------|------|
+| Infant | `program-infant.jpg` |
+| Wobbler | `carousel-2.jpg` |
+| Toddler | `program-toddler.jpg` |
+| Preschool | `rhythm.jpg` |
+| Pre-K | `hero.jpg` |
+| Before & After School | `program-school-age.jpg` |
+| Summer Camp | `statement.jpg` |
+
+When the client sends dedicated photos, add e.g. `program-wobbler.jpg`, import it in `images.ts` and point that program at it.
 
 ## Team photos
 
@@ -31,7 +47,7 @@ Unused team files can stay on disk until Phase 2 (C7).
 |------|-----|
 | `logo.jpg` | Header/footer (via `OptimizedImage`) |
 | `playroom.jpg` | Programs intro |
-| `indoor-play.jpg`, `sleeping-baby.jpg` | Registration and reuse |
+| `program-infant.jpg` | Also the Enroll page photo |
 
 ## Social / OG image
 

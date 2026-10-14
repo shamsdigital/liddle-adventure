@@ -75,7 +75,7 @@ export const programs = [
     title: "Wobbler Care",
     shortTitle: "Wobbler",
     curriculum: "Frog Street Toddler (Early Stages)",
-    image: siteImages.indoorPlay,
+    image: siteImages.carousel2, // child on the playground swing
     href: "/programs#wobbler",
     showOnHome: true,
     tagline: "Encouraging independence and discovery",
@@ -105,7 +105,7 @@ export const programs = [
     title: "Preschool",
     shortTitle: "Preschool",
     curriculum: "Frog Street Threes",
-    image: siteImages.playroom,
+    image: siteImages.rhythm, // painting class
     href: "/programs#preschool",
     showOnHome: true,
     tagline: "Growing curiosity and a love of learning",
@@ -150,7 +150,7 @@ export const programs = [
     title: "Summer Camp",
     shortTitle: "Summer Camp",
     curriculum: "Frog Street Summer Excellence",
-    image: siteImages.rhythm,
+    image: siteImages.statement, // group field trip
     href: "/programs#summer",
     showOnHome: true,
     tagline: "Adventure, exploration, and fun all summer long",
