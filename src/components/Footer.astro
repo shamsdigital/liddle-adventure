@@ -102,7 +102,7 @@ const { address } = brand;
         </div>
       </div>
     </div>
-    <AtAGlance />
+    {Astro.url.pathname !== "/" && <AtAGlance variant="footer" />}
     <aside class="sister-location" aria-labelledby="sister-location-heading">
       <span class="eyebrow" id="sister-location-heading">Sister location</span>
       <p>
