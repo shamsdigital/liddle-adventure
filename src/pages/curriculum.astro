@@ -36,7 +36,7 @@ function curriculumId(title: string) {
     body="At our Hillsville, VA center, curriculum choices foster development at every stage, with a focus on nurturing curiosity and a love for learning."
     accent="yellow"
   />
-  <Breadcrumbs current="Curriculums" />
+  <Breadcrumbs current="Curriculum" />
   <section class="curriculum-intro container">
     <div class="curriculum-intro-copy tone-2">
       <div class="curriculum-intro-visual">
@@ -48,14 +48,15 @@ function curriculumId(title: string) {
           alt="A teacher sharing a storybook with a child at Liddle Adventures Learning Academy in Hillsville, VA"
           width={520}
           height={390}
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
         />
       </div>
       <div class="curriculum-intro-text">
         <span class="eyebrow">Learning with purpose</span>
         <h2>A partnership around your child's growth.</h2>
         <p>
-          Introducing our curriculums to families is all about clear communication
+          Introducing our curriculum to families is all about clear communication
           and excitement for their child's growth. Consistency in our updates and
           feedback ensures parents feel involved and reassured that their child is
           in a supportive and enriching environment.

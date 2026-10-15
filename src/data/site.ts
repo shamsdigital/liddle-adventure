@@ -273,9 +273,9 @@ export const team = [
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Our team", href: "/our-team" },
-  { label: "Curriculums", href: "/curriculum" },
+  { label: "Curriculum", href: "/curriculum" },
   { label: "Programs", href: "/programs" },
-  { label: "Registration", href: "/enroll" },
+  { label: "Enroll", href: "/enroll" },
 ];
 
 export const pages = {
