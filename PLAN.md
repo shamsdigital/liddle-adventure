@@ -4,7 +4,7 @@
 
 Source: *Liddle Adv. Task: 21-10-26* (PDF). Codebase: branch `Rupesh-21-10-26` at `c5c0a58`.
 
-Work order: **D6 → D2 → D5 → D8 → D7**. D7 is blocked on D1 (see Open questions).
+Work order: **D6 → D2 (BLOCKED) → D5 → D8 → D7**. D7 is blocked on D1 (see Open questions).
 
 Goal and “Done when” text below is copied from the task sheet. “Where” is copied too.
 
@@ -24,7 +24,7 @@ Goal and “Done when” text below is copied from the task sheet. “Where” i
 
 | Path | Status |
 |------|--------|
-| `public/_redirects` | exists — trailing-slash 301s only; no `/sitemap.xml` rule |
+| `public/_redirects` | exists — trailing-slash 301s + `/sitemap.xml` → `/sitemap-index.xml` 301 |
 | `scripts/check-wrangler-routes.mjs` | exists — asserts `/sitemap-index.xml` → 200; does not check `/sitemap.xml` |
 | `public/_headers` | exists — `/sitemap*` already has cache headers |
 | `src/pages/robots.txt.ts` | exists — `Sitemap: …/sitemap-index.xml` |
@@ -47,9 +47,9 @@ Note: “Both URLs return 200” conflicts with a 301 from `/sitemap.xml`. Direc
 - [ ] Extend `scripts/check-wrangler-routes.mjs` to assert `/sitemap.xml` redirects (status TBD: 301 vs 200-after-follow)
 - [x] `pnpm build` and confirm `dist/sitemap-index.xml` + `dist/sitemap-0.xml` exist
 - [x] Local wrangler: `/sitemap-index.xml` → 200, `/sitemap.xml` → 301 → `/sitemap-index.xml`
-- [ ] Re-measure **production** mobile LCP for `/` and `/our-team` (3-run median). Preview baselines: home 2.27 s, team 2.04 s; target 2.0 s
-- [ ] If production LCP is still over 2.0 s, either a small code fix (preload / hero) or record the measured numbers and stop for a decision — do not start a large perf rewrite unasked
-- [ ] Record LCP numbers (local + production) for the KB execution report
+- [ ] Re-measure **production** mobile LCP for `/` and `/our-team` (3-run median). Preview baselines: home 2.27 s, team 2.04 s; target 2.0 s — **waiting on D2** (`www` cutover; Shams handling Cloudflare/Wix)
+- [ ] If production LCP is still over 2.0 s, either a small code fix (preload / hero) or record the measured numbers and stop for a decision — do not start a large perf rewrite unasked — **waiting on D2**
+- [ ] Record LCP numbers (local + production) for the KB execution report — **waiting on D2**
 
 ### Commands to verify
 
@@ -80,6 +80,10 @@ npx lighthouse https://www.liddleadventures.com/our-team --form-factor=mobile --
 ---
 
 ## D2 — Post-cutover QA
+
+**Status: BLOCKED**
+
+**Reason:** `www.liddleadventures.com` still returns **404 from Wix**. Shams is handling the Cloudflare/Wix changes (custom domain on the worker, `www` DNS, apex → `www` 301, disconnect Wix). Re-run the **Phase 3–5** checks below after Shams confirms cutover.
 
 **Priority:** red
 
@@ -114,17 +118,27 @@ Likely **no app code** unless the production crawl finds a real bug.
 
 ### Checklist
 
-- [ ] Confirm production HTML/deploy matches `main` at `c5c0a58` (Cloudflare build SHA / published commit)
-- [ ] Crawl `https://www.liddleadventures.com` (Screaming Frog or equivalent): 0 broken internal links, exactly one H1 per HTML page, canonical = final URL
-- [ ] Trailing-slash URLs (`/programs/`, `/our-team/`, `/curriculum/`, `/enroll/`, `/privacy/`) are single-hop **301** (not 307)
-- [ ] `pnpm check:routes` against `https://www.liddleadventures.com` (or `node scripts/check-wrangler-routes.mjs https://www.liddleadventures.com`)
+- [x] Confirm production HTML/deploy matches `main` at `c5c0a58` (Cloudflare build SHA / published commit) — **git `origin/main` = `c5c0a58` (2026-10-21); Workers dashboard SHA not verified**
+- [x] Initial probe + report (2026-10-21) — [`docs/execution-report-D2.md`](docs/execution-report-D2.md) documents Wix on `www`; not a sign-off
+
+**Phase 3 — D2 checks on `www` (re-run after Shams confirms cutover):**
+
+- [ ] Crawl `https://www.liddleadventures.com`: 0 broken internal links, exactly one H1 per HTML page, canonical = final URL
+- [ ] Trailing-slash URLs (`/programs/`, `/our-team/`, `/curriculum/`, `/enroll/`, `/privacy/`) are single-hop **301** (not 307) on `www`
+- [ ] `pnpm check:routes` against `https://www.liddleadventures.com`
 - [ ] `https://www.liddleadventures.com/sitemap-index.xml` → 200
 - [ ] `https://www.liddleadventures.com/robots.txt` → 200 and lists `sitemap-index.xml`
 - [ ] `https://www.liddleadventures.com/llms.txt` → 200
 - [ ] Apex `liddleadventures.com` 301s to `www`
+
+**Phase 4 — Netlify preview removal (after cutover):**
+
 - [ ] Remove the Netlify preview (`liddle-adventures-preview.netlify.app`)
+
+**Phase 5 — Checklist sign-off (after cutover):**
+
 - [ ] Tick 1.6 and 1.7 in `docs/cloudflare-checklist.md`
-- [ ] Write results in the KB execution report (not this git repo)
+- [ ] Write/update results in the KB execution report
 
 ### Commands to verify
 
