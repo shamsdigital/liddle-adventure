@@ -2,7 +2,11 @@
 
 Audit date: 2026-10-12
 Target: `https://www.liddleadventures.com` on Cloudflare (Workers Static Assets)
-Current state: the domain's DNS is still on **Wix** nameservers (`ns2/ns3.wixdns.net`); the redesign preview is on Netlify (`liddle-adventures-preview.netlify.app`).
+
+**Current state (2026-10-22):** nameservers are on Cloudflare, the apex serves the new site, www is still pending, the Netlify preview still exists.
+
+**Audit snapshot (2026-10-12):** the domain's DNS was still on **Wix** nameservers (`ns2/ns3.wixdns.net`); the redesign preview was on Netlify (`liddle-adventures-preview.netlify.app`).
+
 Approach: **fresh start on Cloudflare** — no URLs, redirects or sitemaps are carried over from the old Wix site.
 
 ## 1. Framework check

@@ -1,6 +1,8 @@
 # Cloudflare launch checklist (Steps 1.1–1.7)
 
-- [ ] **1.1 DNS cutover (C1, C2):** Point nameservers to Cloudflare; apex → www 301; SSL Full (strict); confirm email/DNS dependencies.
+**Current state (2026-10-22):** nameservers are on Cloudflare, the apex serves the new site, www is still pending, the Netlify preview still exists.
+
+- [x] **1.1 DNS cutover (C1, C2):** Point nameservers to Cloudflare (`dig NS liddleadventures.com` → `brodie.ns.cloudflare.com`, `kelly.ns.cloudflare.com`, 2026-10-22). Remaining: `www` on Workers, apex → www 301 on production, SSL Full (strict), confirm email/DNS dependencies — **D2**.
 - [ ] **1.2 Performance defaults:** Brotli/HTTP/3 on; **Early Hints on**; **Rocket Loader off**; no Polish/Mirage required once build-time images are optimized.
 - [ ] **1.3 AI crawlers (C12):** AI Crawl Control must not block search/answer bots; decide training bots (`TODO_CLIENT_AI_TRAINING_POLICY`). Site `robots.txt` + `/llms.txt` align with policy.
 - [ ] **1.4 Crawler Hints:** Enable IndexNow pings on publish.

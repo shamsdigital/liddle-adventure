@@ -1,5 +1,7 @@
 # Open questions — client / owner input
 
+**Current state (2026-10-22):** nameservers are on Cloudflare, the apex serves the new site, www is still pending, the Netlify preview still exists.
+
 | ID | Question | Where used (file/step) | Placeholder | Client item |
 |----|----------|------------------------|-------------|-------------|
 | OQ-C1 | Registrar access and Cloudflare account ownership for DNS cutover | docs/cloudflare-checklist.md §1.1 | — | C1 |
@@ -37,7 +39,7 @@
 - No @liddleadventures.com email addresses (C2). The domain is safe to move.
 - Team: leadership only, current bios approved, photo consent given (C7). Unused photos deleted.
 - Socials: Facebook only. Other listings: none. Review quotes: allowed (approved ones only). GBP review QR card: yes.
-- Wix/domain access was shared with Shams directly (C1).
+- Wix/domain access was shared with Shams directly (C1). Nameservers moved to Cloudflare (`brodie.ns.cloudflare.com`, `kelly.ns.cloudflare.com`); **`www` still on Wix**, apex on Workers — finish in D2.
 
 **Still pending from the client:**
 | Item | Placeholder |

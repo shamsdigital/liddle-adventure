@@ -2,6 +2,8 @@
 
 Branch: `rupesh` · Site: https://www.liddleadventures.com
 
+**Current state (2026-10-22):** nameservers are on Cloudflare, the apex serves the new site, www is still pending, the Netlify preview still exists.
+
 `rupesh` is pushed. Confirmed remote update `038e922..0c1c29e`.
 
 ## Phase 0 — Recon & setup

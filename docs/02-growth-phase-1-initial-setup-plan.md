@@ -12,6 +12,8 @@ Steps are ordered by dependency, not by date. `[CLIENT]` marks steps blocked on 
 - **Phase 2: go-live.** Collect the client information in §10, plus the owner setup tasks (Cloudflare DNS cutover and zone settings in Step 1, GBP and listings in Step 7, GSC/GA4/Bing in 9.2–9.4 and 9.7). Then fill the client-dependent content (5.3, 5.7, 6.2) and launch.
 - **Phase 3: ongoing.** Audit, then the 6-month plan (backlinks, CMS, content, GBP posts, monthly GEO reporting).
 
+**Current state (2026-10-22):** nameservers are on Cloudflare, the apex serves the new site, www is still pending, the Netlify preview still exists.
+
 ---
 
 ## Baseline audit (pre-Phase 1 findings)
@@ -152,7 +154,7 @@ Integration is left for the owner. This step only makes the code ready, so addin
 
 | # | Needed | Used in |
 | --- | --- | --- |
-| C1 | Registrar access (to move nameservers off Wix) and Cloudflare account ownership decision | 1.1 |
+| C1 | Registrar access (nameservers on Cloudflare; `www` cutover pending) and Cloudflare account ownership decision | 1.1 |
 | C2 | Confirm nothing else depends on the domain's current DNS (e.g. email forwarding) | 1.1 |
 | C3 | Approval of URL renames (`/programs`, `/curriculum`, `/enroll`) | 2.1 |
 | C4 | Official hours (currently assumed Mon–Fri 06:00–18:00), holidays/closures | 5.5, 6.2, 7.2 |
@@ -169,7 +171,7 @@ Integration is left for the owner. This step only makes the code ready, so addin
 
 ## Exit criteria for Phase 1
 
-- Site live on `www` via Cloudflare, with no indexable duplicates (workers.dev, Netlify, apex).
+- Site live on `www` via Cloudflare, with no indexable duplicates (workers.dev, Netlify, apex). *(Not fully met as of 2026-10-22 — see current state note above.)*
 - Lighthouse targets met on all pages (mobile), and Lighthouse CI enforcing budgets.
 - Schema validates with 0 errors. FAQ, program and fact content published.
 - GBP and core listings NAP-consistent. Review flow live.
