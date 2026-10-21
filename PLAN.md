@@ -1,12 +1,40 @@
 # Liddle Adventures — tasks D6, D2, D5, D8, D7
 
-**Do not start implementation until this plan is confirmed.**
-
 Source: *Liddle Adv. Task: 21-10-26* (PDF). Codebase: branch `Rupesh-21-10-26` at `c5c0a58`.
 
-Work order: **D6 → D2 (BLOCKED) → D5 → D8 → D7**. D7 is blocked on D1 (see Open questions).
+Work order: **D6 → D2 (BLOCKED) → D5 → D8 → D7**. D7 is blocked on D1 (see [Decisions — D7](#decisions)).
 
 Goal and “Done when” text below is copied from the task sheet. “Where” is copied too.
+
+---
+
+## Decisions
+
+### D6
+
+- `/sitemap.xml` returns a **301** to `/sitemap-index.xml` (see [`public/_redirects`](public/_redirects)).
+- Task sheet “Both URLs return 200” means the **final URL returns 200 after following the redirect** (`/sitemap-index.xml`), not that `/sitemap.xml` itself must respond 200.
+
+### D5
+
+- **“All live URLs”** = `/`, `/programs`, `/curriculum`, `/enroll`, `/our-team`, `/privacy`.
+- Validate from the **local build** (`dist/`) while `www` is still on Wix. **Re-run on `www` after cutover** (D2).
+- Save results under **`docs/`** in this repo; copy to the KB **`files/`** folder manually.
+
+### D8
+
+- **Cloudflare nameservers confirmed** via `dig` on 2026-10-21: `brodie.ns.cloudflare.com`, `kelly.ns.cloudflare.com`.
+- **`www` still points at Wix** and the **Netlify preview still exists** until D2 is finished.
+- Docs must describe **exactly that state** (zone on Cloudflare, cutover incomplete on `www` / preview), not “still on Wix nameservers” only.
+
+### D7
+
+- Program slugs:
+  - `/programs/infant-care`
+  - `/programs/preschool-pre-k` (preschool and Pre-K **share one page**)
+  - `/programs/before-after-school`
+  - `/programs/summer-camp`
+- **Blocked until D1 is confirmed** (D1 is not defined in this repo; see Open questions §4).
 
 ---
 
@@ -39,7 +67,7 @@ Goal and “Done when” text below is copied from the task sheet. “Where” i
 
 This repo’s real sitemap URL is **`/sitemap-index.xml`** (Astro `@astrojs/sitemap`), plus child `/sitemap-0.xml`. There is no `sitemapindex.xml`.
 
-Note: “Both URLs return 200” conflicts with a 301 from `/sitemap.xml`. Direct `/sitemap.xml` would be 301; follow-redirects would be 200 on `/sitemap-index.xml`. Confirm expected status before coding (Open questions).
+Redirect and “Done when” interpretation: see [Decisions — D6](#decisions).
 
 ### Checklist
 
@@ -179,9 +207,9 @@ curl -s https://www.liddleadventures.com/our-team | grep -i canonical
 
 **Done when (copied):** 0 errors. Results saved in the KB `files/`.
 
-Live HTML URLs today (from the built sitemap): `/`, `/programs`, `/curriculum`, `/enroll`, `/our-team`, `/privacy`.
+URL scope and validation approach: see [Decisions — D5](#decisions).
 
-`docs/PHASES.md` Phase 5 still says “Rich Results Test not run”. `Plan2.md` Task 2 marks it done. **Treat as not done**, per this task sheet.
+`docs/PHASES.md` Phase 5 still says “Rich Results Test not run”. **Treat as not done**, per this task sheet.
 
 ### Files likely to be touched
 
@@ -203,7 +231,7 @@ Live HTML URLs today (from the built sitemap): `/`, `/programs`, `/curriculum`, 
 - [ ] schema.org validator on the same payloads — 0 errors
 - [ ] Fix code if either tool reports errors (typical: missing required properties, invalid types, TODO values leaking)
 - [ ] Re-run `pnpm build` (includes `scripts/lint-jsonld.mjs`)
-- [ ] Save screenshots / JSON exports in KB `files/`
+- [ ] Save screenshots / JSON exports in `docs/` (copy to KB `files/` manually)
 - [ ] Do not invent client-pending facts (`TODO_CLIENT_*` in `src/data/clientFacts.ts`) to “complete” schema
 
 ### Commands to verify
@@ -231,7 +259,7 @@ Manual validators (production):
 
 **Agent can do:** local JSON-LD lint; read/fix `schema.ts` / layout; optionally drive validators in the browser on live URLs and apply code fixes.
 
-**You must do:** confirm which URLs count as “all live URLs” (include `/privacy`?); save validator results in KB `files/` (this repo has no `files/` directory); GSC access if a login wall blocks the agent.
+**You must do:** copy validator exports from `docs/` to KB `files/`; GSC access if a login wall blocks the agent. URL list: [Decisions — D5](#decisions).
 
 ---
 
@@ -239,7 +267,7 @@ Manual validators (production):
 
 **Priority:** green
 
-**Goal (copied):** Repo docs. `docs/01-cloudflare-hosting-audit.md` still says Wix nameservers (they are on Cloudflare now). Update `PHASES.md` and the checklists to match.
+**Goal (copied):** Repo docs. `docs/01-cloudflare-hosting-audit.md` still says Wix nameservers. Update `PHASES.md` and the checklists to match **current** hosting (see [Decisions — D8](#decisions)).
 
 **Where (copied):** `docs/`
 
@@ -261,7 +289,7 @@ Do not rewrite history of the 2026-10-12 audit; add a dated “current state” 
 
 ### Checklist
 
-- [ ] Confirm live DNS nameservers are Cloudflare (whois / Cloudflare dashboard) — **required before rewriting**
+- [ ] Align docs with [Decisions — D8](#decisions) (nameservers on Cloudflare; `www` still Wix; Netlify preview until D2)
 - [ ] Update `docs/01-cloudflare-hosting-audit.md` current-state paragraph (Wix → Cloudflare; Netlify status per D2)
 - [ ] Update `docs/PHASES.md` so it does not contradict live hosting
 - [ ] Update `docs/cloudflare-checklist.md` (tick 1.1 if nameservers really moved; leave 1.6/1.7 to D2)
@@ -280,7 +308,7 @@ Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should no
 
 **Agent can do:** rewrite the docs once live DNS/hosting is confirmed; grep for stale Wix/Netlify claims.
 
-**You must do:** confirm nameservers and whether Netlify still exists (D2); approve which historical audit sentences stay vs get a “updated 2026-10-21” note.
+**You must do:** approve which historical audit sentences stay vs get an “updated YYYY-MM-DD” note. Target state: [Decisions — D8](#decisions).
 
 ---
 
@@ -294,7 +322,7 @@ Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should no
 
 **Done when (copied):** 4 pages live. Do this after D1.
 
-**Do not start D7 until D1 is identified and marked done.** D1 is not in this repo or in the attached task table (Open questions).
+**Do not start D7 until D1 is confirmed.** Slugs: [Decisions — D7](#decisions). D1: [Open questions §4](#4-does-d7-depend-on-d1-and-is-d1-in-the-repo).
 
 ### Files likely to be touched
 
@@ -321,7 +349,7 @@ Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should no
 
 Confirmed copy already on the hub (reuse, do not invent): Infant Care, Preschool, Pre-K, Before & After School, Summer Camp in `src/data/site.ts`.
 
-Four pages (task count) vs seven rooms on the hub: the four named topics are infant; preschool/Pre-K; before & after; summer camp. Slug spelling is an open question (`infant` vs `infant-care`, combined preschool/Pre-K vs two URLs).
+Four pages on the hub topics infant; preschool/Pre-K (one page); before & after; summer camp. Slugs: [Decisions — D7](#decisions).
 
 ### Confirmed facts that may appear on those pages
 
@@ -343,7 +371,7 @@ From `docs/OPEN_QUESTIONS.md` (client 2026-10-14) and `src/data/site.ts`:
 ### Checklist (after D1 is done)
 
 - [ ] Confirm D1 is complete and record what it was
-- [ ] Confirm the four slugs/URLs
+- [ ] Implement slugs from [Decisions — D7](#decisions)
 - [ ] Add four pages under `src/pages/programs/` with answer-first intro, FAQ, schema, internal links
 - [ ] Update hub, home cards, `llms.txt`, breadcrumbs, `pages` meta, `pageLastModified`
 - [ ] Add rows to `docs/keyword-map.md`
@@ -362,11 +390,11 @@ node scripts/check-wrangler-routes.mjs http://127.0.0.1:8787
 grep -n "programs/" dist/sitemap-0.xml
 ```
 
-Local pages (slugs TBD):
+Local pages (after build):
 
 ```bash
 curl -sI http://127.0.0.1:4321/programs/infant-care
-curl -sI http://127.0.0.1:4321/programs/preschool
+curl -sI http://127.0.0.1:4321/programs/preschool-pre-k
 curl -sI http://127.0.0.1:4321/programs/before-after-school
 curl -sI http://127.0.0.1:4321/programs/summer-camp
 ```
@@ -375,47 +403,31 @@ curl -sI http://127.0.0.1:4321/programs/summer-camp
 
 **Agent can do:** build the four pages from confirmed facts only; wire sitemap, keyword-map, schema, FAQs, internal links; run local checks.
 
-**You must do:** unblock D1; choose slugs (especially preschool vs Pre-K as one page or two); review copy so no TBD facts leak; production check after deploy.
+**You must do:** confirm D1; review copy so no TBD facts leak; production check after deploy.
 
 ---
 
 ## Open questions
 
+Resolved items point to [Decisions](#decisions) above.
+
 ### 1. Is the sitemap named `sitemap-index.xml` or `sitemapindex.xml`?
 
-**`sitemap-index.xml`.** That is what this repo generates and what D2 and D6 both name.
-
-`sitemapindex.xml` (no hyphen) does not exist and is not referenced. Child file: `sitemap-0.xml`.
-
-D2 and D6 do **not** disagree on the index filename. D6 additionally wants **`/sitemap.xml`** (no “index”) to redirect to **`/sitemap-index.xml`**, because `/sitemap.xml` 404s today.
-
-Related: D6 “Done when: Both URLs return 200” vs a 301. Should `/sitemap.xml` be 301, or 200 after following redirects?
+**Resolved — [Decisions — D6](#decisions).** Index file is **`/sitemap-index.xml`** (child `/sitemap-0.xml`). No `sitemapindex.xml`. `/sitemap.xml` → 301 → `/sitemap-index.xml`.
 
 ### 2. Do the program pages already exist in `src/pages/programs/`?
 
-**No.** There is no `src/pages/programs/` directory. Only `src/pages/programs.astro` (hub + hash sections). Child URLs are documented as follow-up / out of scope in `docs/keyword-map.md`, `docs/PHASES.md`, and `Plan2.md`.
+**No change.** There is no `src/pages/programs/` directory. Only `src/pages/programs.astro` (hub + hash sections). Planned child URLs: [Decisions — D7](#decisions).
 
 ### 3. Confirmed facts for infant care, preschool/Pre-K, before & after school, and summer camp?
 
-See D7 “Confirmed facts” above. Short version: all four programs exist in hub copy with ages and Frog Street curricula; hours Mon–Fri 06:00–18:00; summer **camp hours are TBD** (`TODO_CLIENT_SUMMER_HOURS`); ratios/tuition/meals/waitlist are TBD. Keyword-map today targets the hub only (`infant care Hillsville`, `preschool Carroll County VA`).
+**No change.** See D7 “Confirmed facts” above. Do not use `TODO_CLIENT_*` placeholders on public pages.
 
 ### 4. Does D7 depend on D1, and is D1 in the repo?
 
-**Yes, D7 depends on D1** — task sheet Done when: “4 pages live. Do this after D1.”
+**Yes, D7 depends on D1** (task sheet: after D1). **D1 is not in this repository** (not in the attached PDF table; may live in KB / ClickUp). Slugs decided: [Decisions — D7](#decisions). **D7 stays blocked until D1 is confirmed.**
 
-**D1 is not in this repository** (no D1–D8 IDs in docs or code). It is also **not in the attached PDF table** (only D2, D5, D6, D7, D8). The PDF footer says “I’d start with D1, D2 and D3” — those live in the KB / ClickUp, not here.
+### Other notes
 
-**D7 stays blocked** until you say what D1 is and that it is done.
-
-### Other blockers found while exploring
-
-- **Four pages vs two rooms:** “preschool/Pre-K” is one task line but two programs in `src/data/site.ts` (Preschool 3 years vs Pre-K 4–5). Combined URL or two URLs? Task says **4 pages**, so likely one combined page plus infant, before & after, summer.
-- **Slugs:** growth plan suggests `/programs/infant-care`, `/programs/pre-k`, `/programs/before-after-school`, `/programs/summer-camp`. Code slugs are `infant`, `prek`, `before-after`, `summer`.
-- **D5 result location:** KB `files/` is not in this git repo (`Plan2.md`: reports live only in `Liddle-adv-KB`).
 - **D2 Netlify removal** is a dashboard action, not a code delete of `netlify.toml`.
-- **D8** must not claim Cloudflare DNS until whois/dashboard confirms it; the audit file is still written as if Wix is current.
-- **Branching (task sheet, not for this repo’s code work):** each developer branches from latest KB `main` as `<name>/liddle-adventures-<task>` for the report; code PRs go to `liddle-adventure` `main`. This file is only the code-repo plan.
-
----
-
-Confirm this PLAN.md before any D6–D7 implementation.
+- **Branching (task sheet):** KB branches `<name>/liddle-adventures-<task>`; code PRs to `liddle-adventure` `main`.
