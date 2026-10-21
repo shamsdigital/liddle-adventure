@@ -1,0 +1,260 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.liddleadventures.com/#website",
+      "url": "https://www.liddleadventures.com/",
+      "name": "Liddle Adventures Learning Academy",
+      "publisher": {
+        "@id": "https://www.liddleadventures.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.liddleadventures.com/#organization",
+      "name": "Liddle Adventures Learning Academy",
+      "url": "https://www.liddleadventures.com",
+      "logo": "https://www.liddleadventures.com/icon.png",
+      "sameAs": [
+        "https://www.facebook.com/liddleadventures",
+        "https://maps.google.com/?cid=12069737325898087632"
+      ]
+    },
+    {
+      "@type": [
+        "ChildCare",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.liddleadventures.com/#business",
+      "name": "Liddle Adventures Learning Academy",
+      "url": "https://www.liddleadventures.com",
+      "telephone": "(276) 728-5793",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "564 Industrial Park Drive",
+        "addressLocality": "Hillsville",
+        "addressRegion": "VA",
+        "postalCode": "24343",
+        "addressCountry": "US"
+      },
+      "parentOrganization": {
+        "@id": "https://www.liddleadventures.com/#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "06:00",
+        "closes": "18:00"
+      },
+      "email": "liddleadventures@gmail.com",
+      "image": "https://www.liddleadventures.com/images/og-default.jpg",
+      "logo": "https://www.liddleadventures.com/icon.png",
+      "hasMap": "https://maps.google.com/?cid=12069737325898087632",
+      "founder": {
+        "@type": "Person",
+        "name": "Tammy Utt"
+      },
+      "sameAs": [
+        "https://www.facebook.com/liddleadventures",
+        "https://maps.google.com/?cid=12069737325898087632"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hillsville"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Carroll County"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Childcare programs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Infant Care",
+              "description": "Our infant program focuses on building strong, secure relationships while supporting early development through play and care. Using the Frog Street Infant curriculum, teachers guide babies through sensory-rich experiences like tummy time, mirror play, and baby sign language. We nurture growth across physical, cognitive, language, and social-emotional development.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "6 weeks–15 months",
+                "suggestedMinAge": 0.12,
+                "suggestedMaxAge": 1.25
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Wobbler Care",
+              "description": "This stage is all about movement, curiosity, and early communication. With Frog Street Toddler (Early Stages), children explore their world through hands-on activities that build motor skills and expand vocabulary. We gently introduce routines and transitions to help children feel confident in a classroom setting.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "16–23 months",
+                "suggestedMinAge": 1.33,
+                "suggestedMaxAge": 1.92
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Toddler Care",
+              "description": "Two-year-olds are learning how to connect, communicate, and express themselves. Our program uses Frog Street Toddler and The Letter People to make learning fun and interactive. We also use the Brain Smart Start approach to help children manage big emotions and develop positive social behaviors.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "2 years",
+                "suggestedMinAge": 2,
+                "suggestedMaxAge": 2.99
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Preschool",
+              "description": "At this stage, children begin more structured learning while still exploring through play. Using Frog Street Threes, we introduce early math, science, and vocabulary in both group and individual settings. Our goal is to help children follow directions, stay engaged, and build confidence as learners.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "3 years",
+                "suggestedMinAge": 3,
+                "suggestedMaxAge": 3.99
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pre-K",
+              "description": "Our Pre-K program helps children transition smoothly into school. With Frog Street Pre-K, we focus on literacy, STEAM, social studies, and social development. Aligned with Virginia’s Early Learning and Development Standards, this program includes readiness assessments such as VKRP and emphasizes phonological awareness so children feel ready for kindergarten.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "4–5 years",
+                "suggestedMinAge": 4,
+                "suggestedMaxAge": 5
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Before & After School",
+              "description": "Our school-age program balances homework help, physical activity, and fun group experiences. Using Frog Street AIM (Activities in Motion) and school-age learning modules, children can join clubs like art, STEM, and sports while building friendships and independence.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "Ages 5–12",
+                "suggestedMinAge": 5,
+                "suggestedMaxAge": 12
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Summer Camp",
+              "description": "Our summer program uses the Frog Street Summer Excellence curriculum and weekly themes such as Deep Sea Discovery and Space Explorers. Children enjoy hands-on activities, group projects, Brain Smart morning meetings, and field trips that bring learning to life.",
+              "audience": {
+                "@type": "PeopleAudience",
+                "name": "Ages 5–12",
+                "suggestedMinAge": 5,
+                "suggestedMaxAge": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": [
+        "ChildCare",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.liddletykes.com/#business",
+      "name": "Liddle Tykes Child Development Center",
+      "url": "https://www.liddletykes.com",
+      "telephone": "(276) 236-3421",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "59 Melrose Ln",
+        "addressLocality": "Galax",
+        "addressRegion": "VA",
+        "postalCode": "24333",
+        "addressCountry": "US"
+      },
+      "parentOrganization": {
+        "@id": "https://www.liddleadventures.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.liddleadventures.com/enroll#webpage",
+      "url": "https://www.liddleadventures.com/enroll",
+      "name": "Enroll in Daycare | Hillsville VA",
+      "description": "Register for childcare at Liddle Adventures in Hillsville, VA. 6 weeks–12 years. Book a tour or call (276) 728-5793.",
+      "isPartOf": {
+        "@id": "https://www.liddleadventures.com/#website"
+      },
+      "about": {
+        "@id": "https://www.liddleadventures.com/#business"
+      },
+      "dateModified": "2026-10-14",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.liddleadventures.com/enroll#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.liddleadventures.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Enroll",
+          "item": "https://www.liddleadventures.com/enroll"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.liddleadventures.com/enroll#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I enroll my child?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start by booking a tour: call (276) 728-5793 or email liddleadventures@gmail.com. When you are ready, register through the secure Procare link on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What ages can I register?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registration is open for programs from 6 weeks through age 12, depending on current classroom availability."
+          }
+        }
+      ]
+    }
+  ]
+}
