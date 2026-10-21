@@ -53,7 +53,7 @@ Goal and “Done when” text below is copied from the task sheet. “Where” i
 | Path | Status |
 |------|--------|
 | `public/_redirects` | exists — trailing-slash 301s + `/sitemap.xml` → `/sitemap-index.xml` 301 |
-| `scripts/check-wrangler-routes.mjs` | exists — asserts `/sitemap-index.xml` → 200; does not check `/sitemap.xml` |
+| `scripts/check-wrangler-routes.mjs` | exists — asserts `/sitemap-index.xml` → 200 and `/sitemap.xml` → 301 → `/sitemap-index.xml` |
 | `public/_headers` | exists — `/sitemap*` already has cache headers |
 | `src/pages/robots.txt.ts` | exists — `Sitemap: …/sitemap-index.xml` |
 | `src/components/BaseHead.astro` | exists — sitemap link + font/image preloads |
@@ -72,12 +72,13 @@ Redirect and “Done when” interpretation: see [Decisions — D6](#decisions).
 ### Checklist
 
 - [x] Add `/sitemap.xml /sitemap-index.xml 301` to `public/_redirects`
-- [ ] Extend `scripts/check-wrangler-routes.mjs` to assert `/sitemap.xml` redirects (status TBD: 301 vs 200-after-follow)
+- [x] Extend `scripts/check-wrangler-routes.mjs` to assert `/sitemap.xml` → 301 with `Location: /sitemap-index.xml` (and `/sitemap-index.xml` → 200)
 - [x] `pnpm build` and confirm `dist/sitemap-index.xml` + `dist/sitemap-0.xml` exist
-- [x] Local wrangler: `/sitemap-index.xml` → 200, `/sitemap.xml` → 301 → `/sitemap-index.xml`
+- [x] Local wrangler: `/sitemap-index.xml` → 200, `/sitemap.xml` → 301 → `/sitemap-index.xml` (verified via `pnpm check:routes`)
+- [x] Re-measure **local** mobile LCP for `/` and `/our-team` (3-run median) → [`docs/lighthouse/d6-local-lcp.md`](docs/lighthouse/d6-local-lcp.md) (**LOCAL**, not production)
 - [ ] Re-measure **production** mobile LCP for `/` and `/our-team` (3-run median). Preview baselines: home 2.27 s, team 2.04 s; target 2.0 s — **waiting on D2** (`www` cutover; Shams handling Cloudflare/Wix)
 - [ ] If production LCP is still over 2.0 s, either a small code fix (preload / hero) or record the measured numbers and stop for a decision — do not start a large perf rewrite unasked — **waiting on D2**
-- [ ] Record LCP numbers (local + production) for the KB execution report — **waiting on D2**
+- [ ] Record **production** LCP numbers for the KB execution report — **waiting on D2** (local numbers in `d6-local-lcp.md`)
 
 ### Commands to verify
 

@@ -39,6 +39,20 @@ async function main() {
     record(`${path} → 200`, res.status === 200, `status ${res.status}`);
   }
 
+  {
+    const res = await fetchStatus("/sitemap.xml");
+    const dest = res.headers.get("location") || "";
+    const normalizedDest = dest.startsWith("http")
+      ? new URL(dest).pathname
+      : dest;
+    const ok = res.status === 301 && normalizedDest === "/sitemap-index.xml";
+    record(
+      "/sitemap.xml → 301 → /sitemap-index.xml",
+      ok,
+      `status ${res.status} location ${dest || "(none)"}`,
+    );
+  }
+
   for (const path of ["/our-team/", "/programs/", "/curriculum/", "/enroll/"]) {
     const res = await fetchStatus(path);
     const dest = res.headers.get("location") || "";
