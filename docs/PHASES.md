@@ -62,7 +62,7 @@ Branch: `rupesh` · Site: https://www.liddleadventures.com
 - [x] Follow-up: each Person includes the built WebP `image` URL
 - [x] `scripts/lint-jsonld.mjs` wired to build — passed on the latest build
 - [x] C9 logged in OPEN_QUESTIONS (CID not auto-verified)
-- [x] Rich Results Test not run
+- [x] Local schema validation + payload exports (2026-10-22) → `docs/schema-results.md`, `docs/schema-payloads/`; Google Rich Results / schema.org on **`www`** pending D2 cutover
 - [x] Commit `phase-5` (`a410b74`) — Person `image` follow-up is uncommitted
 
 ## Phase 6 — GEO / AEO

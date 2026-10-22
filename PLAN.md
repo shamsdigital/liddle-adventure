@@ -131,7 +131,9 @@ Checklist 1.6 / 1.7 live in `docs/cloudflare-checklist.md`:
 
 | Path | Status |
 |------|--------|
-| `docs/cloudflare-checklist.md` | exists — 1.6 and 1.7 still `[ ]` |
+| `docs/cloudflare-checklist.md` | exists — **1.6 and 1.7 still `[ ]`** (D2) |
+| `scripts/crawl-production.mjs` | exists — production crawl (H1, links, canonical); use on `www` after cutover |
+| `docs/execution-report-D2.md` | exists — D2 probe report (2026-10-21 + 2026-10-22 re-probe); **not a sign-off** |
 | `scripts/crawl-dist.mjs` | exists — local `dist/` H1 + internal href check (not production) |
 | `scripts/check-wrangler-routes.mjs` | exists — 200s, trailing-slash 301s, 404 page, headers |
 | `src/data/site.ts` | exists — `canonicalUrl()` |
@@ -141,7 +143,7 @@ Checklist 1.6 / 1.7 live in `docs/cloudflare-checklist.md`:
 | `src/pages/404.astro` | exists |
 | `public/_redirects` | exists |
 | `netlify.toml` | exists — preview is noindexed; deleting the site is a dashboard action |
-| KB execution report | **not in this repo** — reports live in `Liddle-adv-KB` (`Plan2.md`) |
+| KB execution report | **not in this repo** — use **`Liddle-adv-KB`** (execution reports and `files/`) |
 
 Likely **no app code** unless the production crawl finds a real bug.
 
@@ -210,7 +212,7 @@ curl -s https://www.liddleadventures.com/our-team | grep -i canonical
 
 URL scope and validation approach: see [Decisions — D5](#decisions).
 
-`docs/PHASES.md` Phase 5 still says “Rich Results Test not run”. **Treat as not done**, per this task sheet.
+Local D5 exports live in this repo: **`docs/schema-results.md`** and **`docs/schema-payloads/`** (root `Plan2.md` was removed on purpose — not part of this codebase). `docs/PHASES.md` Phase 5 still says “Rich Results Test not run” for production; update after manual validators and/or www re-run.
 
 ### Files likely to be touched
 
@@ -227,13 +229,13 @@ URL scope and validation approach: see [Decisions — D5](#decisions).
 
 ### Checklist
 
-- [ ] Inventory JSON-LD on each live URL (`view-source` or `curl` + extract `<script type="application/ld+json">`)
-- [ ] Google Rich Results Test on every live HTML URL — 0 errors (warnings documented, not ignored if they fail the “0 errors” bar)
-- [ ] schema.org validator on the same payloads — 0 errors
-- [ ] Fix code if either tool reports errors (typical: missing required properties, invalid types, TODO values leaking)
-- [ ] Re-run `pnpm build` (includes `scripts/lint-jsonld.mjs`)
-- [ ] Save screenshots / JSON exports in `docs/` (copy to KB `files/` manually)
-- [ ] Do not invent client-pending facts (`TODO_CLIENT_*` in `src/data/clientFacts.ts`) to “complete” schema
+- [x] Inventory JSON-LD on each live URL — six pages from `dist/` → [`docs/schema-payloads/`](docs/schema-payloads/)
+- [ ] Google Rich Results Test on every live HTML URL — 0 errors — **manual / `www` after D2** (paste payloads or URLs)
+- [ ] schema.org validator on the same payloads — 0 errors — **manual / `www` after D2**
+- [x] Fix code if either tool reports errors — none required for local validation (2026-10-22)
+- [x] Re-run `pnpm build` (includes `scripts/lint-jsonld.mjs`)
+- [x] Save JSON exports in `docs/` → [`docs/schema-results.md`](docs/schema-results.md) (copy to KB `files/` manually)
+- [x] Do not invent client-pending facts (`TODO_CLIENT_*` in `src/data/clientFacts.ts`) to “complete” schema
 
 ### Commands to verify
 
@@ -278,11 +280,11 @@ Manual validators (production):
 
 | Path | Status |
 |------|--------|
-| `docs/01-cloudflare-hosting-audit.md` | exists — line 5 still: DNS on **Wix** nameservers (`ns2/ns3.wixdns.net`); Netlify preview described as current |
-| `docs/PHASES.md` | exists — Week 1 phase log; home/team LCP still above 2.0 s locally; Rich Results “not run” |
-| `docs/cloudflare-checklist.md` | exists — 1.1–1.7 all still `[ ]`, including “Point nameservers to Cloudflare” |
-| `docs/02-growth-phase-1-initial-setup-plan.md` | exists — C1 still “move nameservers off Wix” |
-| `docs/OPEN_QUESTIONS.md` | exists — C1 answered as Wix/domain access shared; DNS cutover not marked done |
+| `docs/01-cloudflare-hosting-audit.md` | updated 2026-10-22 — current state + 2026-10-12 audit snapshot |
+| `docs/PHASES.md` | updated 2026-10-22 — hosting note + D5 local schema exports |
+| `docs/cloudflare-checklist.md` | updated 2026-10-22 — **1.1** ticked; **1.6 / 1.7** open (D2) |
+| `docs/02-growth-phase-1-initial-setup-plan.md` | updated 2026-10-22 — current state note |
+| `docs/OPEN_QUESTIONS.md` | updated 2026-10-22 — NS on Cloudflare; `www` pending |
 | `docs/measurement-owner-checklist.md` | exists — GSC/GA4 still `[ ]` |
 | `netlify.toml` | exists — only if docs should say the preview is gone (code change only if D2 already removed it) |
 
@@ -290,17 +292,17 @@ Do not rewrite history of the 2026-10-12 audit; add a dated “current state” 
 
 ### Checklist
 
-- [ ] Align docs with [Decisions — D8](#decisions) (nameservers on Cloudflare; `www` still Wix; Netlify preview until D2)
-- [ ] Update `docs/01-cloudflare-hosting-audit.md` current-state paragraph (Wix → Cloudflare; Netlify status per D2)
-- [ ] Update `docs/PHASES.md` so it does not contradict live hosting
-- [ ] Update `docs/cloudflare-checklist.md` (tick 1.1 if nameservers really moved; leave 1.6/1.7 to D2)
-- [ ] Scan other `docs/*.md` for leftover “still on Wix” / “preview is the live site” wording (`02-growth-phase-1-initial-setup-plan.md`, `OPEN_QUESTIONS.md`)
-- [ ] Keep client-pending items (`TODO_CLIENT_*`) as pending — D8 is hosting/docs accuracy, not filling C5–C14
+- [x] Align docs with [Decisions — D8](#decisions) (nameservers on Cloudflare; `www` still Wix; Netlify preview until D2)
+- [x] Update `docs/01-cloudflare-hosting-audit.md` current-state paragraph (Wix → Cloudflare; Netlify status per D2)
+- [x] Update `docs/PHASES.md` so it does not contradict live hosting
+- [x] Update `docs/cloudflare-checklist.md` (tick 1.1 if nameservers really moved; leave 1.6/1.7 to D2)
+- [x] Scan other `docs/*.md` for leftover “still on Wix” / “preview is the live site” wording (`02-growth-phase-1-initial-setup-plan.md`, `OPEN_QUESTIONS.md`)
+- [x] Keep client-pending items (`TODO_CLIENT_*`) as pending — D8 is hosting/docs accuracy, not filling C5–C14
 
 ### Commands to verify
 
 ```bash
-rg -n "Wix|wixdns|nameserver|Netlify|netlify.app" docs/ Plan2.md netlify.toml
+rg -n "Wix|wixdns|nameserver|Netlify|netlify.app" docs/ netlify.toml
 ```
 
 Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should not be `ns2/ns3.wixdns.net`.
@@ -430,5 +432,6 @@ Resolved items point to [Decisions](#decisions) above.
 
 ### Other notes
 
+- **`Plan2.md`:** removed from this code repo on purpose (legacy Week 1 KB checklist duplicate). KB handoff and execution reports stay in **`Liddle-adv-KB`** only.
 - **D2 Netlify removal** is a dashboard action, not a code delete of `netlify.toml`.
 - **Branching (task sheet):** KB branches `<name>/liddle-adventures-<task>`; code PRs to `liddle-adventure` `main`.
