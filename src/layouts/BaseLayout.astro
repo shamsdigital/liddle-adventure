@@ -12,17 +12,19 @@ interface Props {
   description: string;
   path: string;
   breadcrumbName?: string;
+  breadcrumbParent?: { name: string; path: string };
   faq?: FaqItem[];
   noIndex?: boolean;
 }
 
-const { title, description, path, breadcrumbName, faq, noIndex = false } =
+const { title, description, path, breadcrumbName, breadcrumbParent, faq, noIndex = false } =
   Astro.props;
 const graph = await buildPageGraph({
   path,
   title,
   description,
   breadcrumbName,
+  breadcrumbParent,
   faq: faq?.map(({ question, answer }) => ({ question, answer })),
 });
 ---

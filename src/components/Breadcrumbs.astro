@@ -3,11 +3,21 @@ import ChevronDown from "@lucide/astro/icons/chevron-down";
 
 interface Props {
   current: string;
+  parent?: { label: string; href: string };
 }
 
-const { current } = Astro.props;
+const { current, parent } = Astro.props;
 ---
 
 <nav class="breadcrumbs container" aria-label="Breadcrumb">
-  <a href="/">Home</a><ChevronDown size={13} /><span>{current}</span>
+  <a href="/">Home</a>
+  {
+    parent && (
+      <>
+        <ChevronDown size={13} />
+        <a href={parent.href}>{parent.label}</a>
+      </>
+    )
+  }
+  <ChevronDown size={13} /><span aria-current="page">{current}</span>
 </nav>

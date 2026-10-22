@@ -1,0 +1,138 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import CTASection from "./CTASection.astro";
+import FAQSection from "./FAQSection.astro";
+import LastUpdated from "./LastUpdated.astro";
+import OptimizedImage from "./OptimizedImage.astro";
+import PageHero from "./PageHero.astro";
+import SectionIntro from "./SectionIntro.astro";
+import type { ProgramPageDef } from "../data/programPages";
+import { getProgramPage } from "../data/programPages";
+import { brand, pages, programs } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  page: ProgramPageDef;
+}
+
+const { page } = Astro.props;
+const programBlocks = page.programSlugs
+  .map(slug => programs.find(p => p.slug === slug))
+  .filter(Boolean);
+const relatedPages = page.relatedSlugs
+  .map(slug => getProgramPage(slug))
+  .filter(Boolean);
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  breadcrumbName={page.breadcrumbName}
+  breadcrumbParent={{ name: "Programs", path: pages.programs.path }}
+  faq={page.faqs}
+>
+  <PageHero
+    eyebrow={page.heroEyebrow}
+    title={page.heroTitle}
+    body={page.heroBody}
+    accent="blue"
+  />
+  <Breadcrumbs current={page.breadcrumbName} parent={{ label: "Programs", href: pages.programs.path }} />
+  <section class="age-groups-section">
+    <div class="container">
+      <SectionIntro
+        eyebrow="Program details"
+        title="What families can expect."
+        body="The overview below matches our classroom goals and Frog Street curriculum for this age group at Liddle Adventures Learning Academy."
+      />
+      <div class="age-groups-stack">
+        {
+          programBlocks.map((program, index) => (
+            <article class={`programs-intro-copy age-group-card tone-${index % 4}`} id={program!.slug}>
+              <div class="programs-intro-visual">
+                <span class="blob blob-a"></span>
+                <span class="blob blob-b"></span>
+                <span class="blob blob-c"></span>
+                <OptimizedImage
+                  src={program!.image}
+                  alt={`${program!.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                  width={520}
+                  height={390}
+                  loading="lazy"
+                />
+              </div>
+              <div class="programs-intro-text">
+                <span class="eyebrow">{program!.age}</span>
+                <h2>{program!.title}</h2>
+                <p class="age-group-tagline">{program!.tagline}</p>
+                <p>
+                  <strong>{program!.summary}</strong> {program!.description}
+                </p>
+                <div class="programs-intro-pills">
+                  <span>{program!.curriculum}</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="container program-landing-links">
+    <h2>Explore more</h2>
+    <ul class="program-landing-link-list">
+      <li><a href={pages.programs.path}>All programs</a></li>
+      <li><a href={pages.curriculums.path}>Curriculum &amp; readiness</a></li>
+      <li><a href={pages.registration.path}>Enroll or book a tour</a></li>
+      {
+        relatedPages.map(related => (
+          <li>
+            <a href={related!.path}>
+              {related!.breadcrumbName}
+              <ArrowUpRight size={16} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="program-landing-nap">
+      {brand.name} · {brand.address.street}, {brand.address.city},{" "}
+      {brand.address.region} {brand.address.postalCode} ·{" "}
+      <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
+    </p>
+  </section>
+  <FAQSection items={page.faqs} />
+  <LastUpdated path={page.path} />
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .program-landing-links {
+    padding-block: 2rem 1rem;
+  }
+  .program-landing-links h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .program-landing-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+  .program-landing-link-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+  .program-landing-nap {
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted, #4a5568);
+    max-width: 42rem;
+  }
+</style>

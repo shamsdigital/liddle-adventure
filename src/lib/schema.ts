@@ -120,9 +120,10 @@ export async function buildPageGraph(options: {
   title: string;
   description: string;
   breadcrumbName?: string;
+  breadcrumbParent?: { name: string; path: string };
   faq?: { question: string; answer: string }[];
 }) {
-  const { path, title, description, breadcrumbName, faq } = options;
+  const { path, title, description, breadcrumbName, breadcrumbParent, faq } = options;
   const pageUrl = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
   const pageId = `${pageUrl}#webpage`;
   const modified = lastModifiedForPath(path);
@@ -159,13 +160,34 @@ export async function buildPageGraph(options: {
   ];
 
   if (breadcrumbName) {
+    const crumbs: Record<string, unknown>[] = [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+    ];
+    if (breadcrumbParent) {
+      crumbs.push({
+        "@type": "ListItem",
+        position: 2,
+        name: breadcrumbParent.name,
+        item: `${siteUrl}${breadcrumbParent.path}`,
+      });
+      crumbs.push({
+        "@type": "ListItem",
+        position: 3,
+        name: breadcrumbName,
+        item: pageUrl,
+      });
+    } else {
+      crumbs.push({
+        "@type": "ListItem",
+        position: 2,
+        name: breadcrumbName,
+        item: pageUrl,
+      });
+    }
     graph.push({
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-        { "@type": "ListItem", position: 2, name: breadcrumbName, item: pageUrl },
-      ],
+      itemListElement: crumbs,
     });
   }
 

@@ -61,7 +61,7 @@ export const programs = [
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
     image: siteImages.programInfant,
-    href: "/programs#infant",
+    href: "/programs/infant-care",
     showOnHome: true,
     tagline: "A gentle, joyful start for your baby",
     summary:
@@ -106,7 +106,7 @@ export const programs = [
     shortTitle: "Preschool",
     curriculum: "Frog Street Threes",
     image: siteImages.rhythm, // painting class
-    href: "/programs#preschool",
+    href: "/programs/preschool-pre-k",
     showOnHome: true,
     tagline: "Growing curiosity and a love of learning",
     summary:
@@ -121,7 +121,7 @@ export const programs = [
     shortTitle: "Pre-K",
     curriculum: "Frog Street Pre-K, VKRP",
     image: siteImages.hero,
-    href: "/programs#prek",
+    href: "/programs/preschool-pre-k",
     showOnHome: true,
     tagline: "Preparing for kindergarten and beyond",
     summary:
@@ -136,7 +136,7 @@ export const programs = [
     shortTitle: "Before & After",
     curriculum: "Frog Street AIM",
     image: siteImages.programSchoolAge,
-    href: "/programs#before-after",
+    href: "/programs/before-after-school",
     showOnHome: true,
     tagline: "A safe, supportive space before and after school",
     summary:
@@ -151,7 +151,7 @@ export const programs = [
     shortTitle: "Summer Camp",
     curriculum: "Frog Street Summer Excellence",
     image: siteImages.statement, // group field trip
-    href: "/programs#summer",
+    href: "/programs/summer-camp",
     showOnHome: true,
     tagline: "Adventure, exploration, and fun all summer long",
     summary:

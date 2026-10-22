@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { clientFacts } from "../data/clientFacts";
+import { programPages } from "../data/programPages";
 import {
   brand,
   participatingPrograms,
@@ -55,6 +56,7 @@ ${leadershipLines}
 ## Key URLs
 - Home: ${siteUrl}/
 - Programs: ${siteUrl}/programs
+${programPages.map(p => `- ${p.breadcrumbName}: ${siteUrl}${p.path}`).join("\n")}
 - Curriculum: ${siteUrl}/curriculum
 - Enroll and tours: ${siteUrl}/enroll
 - Team: ${siteUrl}/our-team

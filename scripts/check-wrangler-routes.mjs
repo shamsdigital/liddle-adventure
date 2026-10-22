@@ -27,6 +27,10 @@ async function main() {
   const ok200 = [
     "/",
     "/programs",
+    "/programs/infant-care",
+    "/programs/preschool-pre-k",
+    "/programs/before-after-school",
+    "/programs/summer-camp",
     "/curriculum",
     "/enroll",
     "/our-team",
@@ -53,7 +57,17 @@ async function main() {
     );
   }
 
-  for (const path of ["/our-team/", "/programs/", "/curriculum/", "/enroll/"]) {
+  const slash301 = [
+    "/our-team/",
+    "/programs/",
+    "/curriculum/",
+    "/enroll/",
+    "/programs/infant-care/",
+    "/programs/preschool-pre-k/",
+    "/programs/before-after-school/",
+    "/programs/summer-camp/",
+  ];
+  for (const path of slash301) {
     const res = await fetchStatus(path);
     const dest = res.headers.get("location") || "";
     const normalizedDest = dest.startsWith("http")

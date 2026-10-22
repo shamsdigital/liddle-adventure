@@ -1,0 +1,16 @@
+---
+import ProgramLandingPage from "../../components/ProgramLandingPage.astro";
+import { getProgramPage, programPageSlugs } from "../../data/programPages";
+
+export function getStaticPaths() {
+  return programPageSlugs.map(slug => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug!;
+const page = getProgramPage(slug);
+if (!page) {
+  return Astro.redirect("/404");
+}
+---
+
+<ProgramLandingPage page={page} />

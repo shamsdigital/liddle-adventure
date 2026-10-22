@@ -315,7 +315,7 @@ Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should no
 
 ---
 
-## D7 — Per-program pages (blocked on D1)
+## D7 — Per-program pages
 
 **Priority:** green
 
@@ -325,13 +325,15 @@ Manual: `whois liddleadventures.com` or Cloudflare DNS → nameservers should no
 
 **Done when (copied):** 4 pages live. Do this after D1.
 
-**Do not start D7 until D1 is confirmed.** Slugs: [Decisions — D7](#decisions). D1: [Open questions §4](#4-does-d7-depend-on-d1-and-is-d1-in-the-repo).
+Slugs: [Decisions — D7](#decisions). Implemented 2026-10-22 on branch (D1 still not documented in repo — owner confirmed via task execution).
 
 ### Files likely to be touched
 
 | Path | Status |
 |------|--------|
-| `src/pages/programs/` | **missing** — no directory; no child routes |
+| `src/pages/programs/[slug].astro` | exists — four static routes via `getStaticPaths` |
+| `src/data/programPages.ts` | exists — copy, meta, FAQs, slugs |
+| `src/components/ProgramLandingPage.astro` | exists — shared layout |
 | `src/pages/programs.astro` | exists — single hub with `id={program.slug}` sections |
 | `src/data/site.ts` | exists — `programs[]` with `href: "/programs#…"` |
 | `src/data/pageMeta.ts` | exists — hub `/programs` only |
@@ -371,17 +373,18 @@ From `docs/OPEN_QUESTIONS.md` (client 2026-10-14) and `src/data/site.ts`:
 
 **Do not use on the new pages:** `TODO_CLIENT_SUMMER_HOURS`, part-time/drop-in, ratios, class sizes, tuition, meals detail, waitlist process, DSS license number, founding year, extra service-area towns beyond Hillsville / Carroll County.
 
-### Checklist (after D1 is done)
+### Checklist
 
-- [ ] Confirm D1 is complete and record what it was
-- [ ] Implement slugs from [Decisions — D7](#decisions)
-- [ ] Add four pages under `src/pages/programs/` with answer-first intro, FAQ, schema, internal links
-- [ ] Update hub, home cards, `llms.txt`, breadcrumbs, `pages` meta, `pageLastModified`
-- [ ] Add rows to `docs/keyword-map.md`
-- [ ] Trailing-slash 301s + `check:routes` entries
-- [ ] `pnpm build` — new URLs in `dist/sitemap-0.xml`
-- [ ] `node scripts/crawl-dist.mjs` — one H1, internal links resolve
-- [ ] `pnpm check` / `check:meta` — title ≤ 60, description ≤ 155
+- [x] Implement slugs from [Decisions — D7](#decisions)
+- [x] Four program landing pages — answer-first hero, FAQ, 3-level breadcrumbs + JSON-LD, internal links
+- [x] Update hub (`programs.astro`), home card `href`s in `site.ts`, `llms.txt`, `pageLastModified`
+- [x] Add rows to `docs/keyword-map.md`
+- [x] Trailing-slash 301s in `_redirects` + `check:routes` entries
+- [x] `pnpm build` — four URLs in `dist/sitemap-0.xml` (2026-10-22)
+- [x] `node scripts/crawl-dist.mjs` — 11 HTML files, links OK
+- [x] `pnpm check` / `check:meta` — passed
+- [ ] Confirm D1 in KB / ClickUp and record what it was (not in this repo)
+- [ ] Production check on `www` after D2 cutover
 
 ### Commands to verify
 

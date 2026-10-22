@@ -2,15 +2,16 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const sitePath = join(new URL("..", import.meta.url).pathname, "src/data/site.ts");
-const source = readFileSync(sitePath, "utf8");
-const pagesBlock = source.match(/export const pages = \{[\s\S]*?\} as const;/);
+const root = join(new URL("..", import.meta.url).pathname);
+const siteSource = readFileSync(join(root, "src/data/site.ts"), "utf8");
+const programSource = readFileSync(join(root, "src/data/programPages.ts"), "utf8");
+const pagesBlock = siteSource.match(/export const pages = \{[\s\S]*?\} as const;/);
 if (!pagesBlock) {
   console.error("Could not find pages metadata block");
   process.exit(1);
 }
 
-const block = pagesBlock[0];
+const block = pagesBlock[0] + programSource;
 const titleRe = /title:\s*"([^"]+)"/g;
 const descRe = /description:\s*\n?\s*"([^"]+)"/g;
 
