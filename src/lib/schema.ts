@@ -83,9 +83,12 @@ function childCareEntity(
     base.hasMap = brand.placesUrl;
     base.founder = { "@type": "Person", name: "Tammy Utt" };
     base.sameAs = [brand.facebookUrl, brand.placesUrl];
+    base.description =
+      "Licensed child day center in Hillsville, Carroll County, Virginia: daycare, preschool, Pre-K, before and after school care and summer camp for children 6 weeks through 12 years, open Monday–Friday 6 AM–6 PM.";
     base.areaServed = [
-      { "@type": "City", name: "Hillsville" },
-      { "@type": "AdministrativeArea", name: "Carroll County" },
+      { "@type": "City", name: "Hillsville", containedInPlace: { "@type": "State", name: "Virginia" } },
+      { "@type": "AdministrativeArea", name: "Carroll County, Virginia" },
+      { "@type": "State", name: "Virginia" },
     ];
     if (!isTodo(clientFacts.geoLatitude) && !isTodo(clientFacts.geoLongitude)) {
       base.geo = {
@@ -107,7 +110,7 @@ function childCareEntity(
       base.paymentAccepted = clientFacts.paymentAccepted;
     base.hasOfferCatalog = {
       "@type": "OfferCatalog",
-      name: "Childcare programs",
+      name: "Child care programs in Hillsville, Virginia",
       itemListElement: programs.map(programService),
     };
   }
