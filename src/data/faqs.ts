@@ -8,17 +8,17 @@ export const homeFaqs: FaqItem[] = [
     id: "ages",
     question: "What ages does Liddle Adventures accept?",
     answer:
-      "Liddle Adventures Learning Academy serves children from 6 weeks through age 12, including infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer programs in Hillsville, Virginia.",
+      "Liddle Adventures Learning Academy cares for children from 6 weeks through 12 years in Hillsville, Virginia, with infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer camp programs.",
   },
   {
     id: "location",
     question: "Where is Liddle Adventures located?",
-    answer: `${brand.name} is at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. We serve families in Hillsville and across Carroll County, Virginia. Call ${brand.phone} for directions.`,
+    answer: `${brand.name} is a day care at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. We serve families in Hillsville and across Carroll County, Virginia. Call ${brand.phone} for directions.`,
   },
   {
     id: "hours",
-    question: "What are your hours?",
-    answer: "Monday–Friday, 6:00 AM – 6:00 PM.",
+    question: "When are you open?",
+    answer: "Open 6 AM to 6 PM, Monday–Friday.",
   },
   {
     id: "tours",
@@ -35,7 +35,7 @@ export const homeFaqs: FaqItem[] = [
     id: "curriculum",
     question: "What curriculum do you use?",
     answer:
-      "Programs use Frog Street curricula by age, along with STREAMin3, Virginia Kindergarten Readiness Program (VKRP), and PALS-K literacy screening where applicable.",
+      "Each age group follows a Frog Street curriculum, along with STREAMin3, the Virginia Kindergarten Readiness Program (VKRP) and PALS-K literacy screening.",
   },
 ];
 

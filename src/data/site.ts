@@ -281,9 +281,9 @@ export const navItems = [
 export const pages = {
   home: {
     path: "/",
-    title: "Daycare in Hillsville VA | Liddle Adventures",
+    title: "Daycare & Preschool in Hillsville, VA | Liddle Adventures",
     description:
-      "Child care and early learning in Hillsville, Carroll County VA. Infant through school-age programs. Call (276) 728-5793.",
+      "Licensed daycare and preschool in Hillsville, Carroll County, Virginia. Ages 6 weeks–12 years, open Mon–Fri 6 AM–6 PM. Book a tour: (276) 728-5793.",
   },
   team: {
     path: "/our-team",
