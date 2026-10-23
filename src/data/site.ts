@@ -188,21 +188,21 @@ export const curriculums = [
     eyebrow: "Playful, research-based learning",
     href: brand.curriculumLinks.frogStreet,
     description:
-      "Our Frog Street curriculum is all about diving into a world of fun and learning! It's especially designed for little explorers, with interactive and engaging activities that cover all the essential early learning domains. From math and science to literacy and arts, Frog Street sparks curiosity and encourages those 'aha!' moments.",
+      "Frog Street is the research-based curriculum behind every age group at our center, from Frog Street Infant to Frog Street Pre-K. Its interactive, engaging activities cover all the essential early learning domains, from math and science to literacy and arts, sparking curiosity and those 'aha!' moments.",
   },
   {
     title: "STREAMin3",
     eyebrow: "Explore, ask, discover",
     href: brand.curriculumLinks.streamin3,
     description:
-      "The STREAMin3 curriculum is a game-changer for our childcare center. It engages children with reading and math as well as science, technology, reading, engineering, arts, and math skills, while nurturing social and emotional growth through hands-on activities.",
+      "STREAMin3 brings science, technology, reading, engineering, arts and math into everyday play at our child care center. Hands-on activities build early reading and math skills while nurturing each child's social and emotional growth through play.",
   },
   {
     title: "VKRP",
     eyebrow: "Virginia Kindergarten Readiness Program",
     href: brand.curriculumLinks.vkrp,
     description:
-      "VKRP sets our little learners up for success as they transition into kindergarten. It focuses on language, literacy, math, social skills, and self-regulation through fun and engaging activities that help children thrive.",
+      "VKRP helps our Pre-K learners get ready for kindergarten. Teachers look at language, literacy, math, social skills and self-regulation through fun, engaging activities, so each child starts school with confidence.",
   },
   {
     title: "PALS-K",
@@ -295,7 +295,7 @@ export const pages = {
     path: "/curriculum",
     title: "Frog Street & VKRP Curriculum | Hillsville VA",
     description:
-      "Frog Street, STREAMin3, VKRP, and PALS-K at Liddle Adventures Learning Academy in Hillsville, Carroll County, VA.",
+      "Frog Street, STREAMin3, VKRP and PALS-K at Liddle Adventures Learning Academy, a licensed child day center in Hillsville, Carroll County, Virginia.",
   },
   programs: {
     path: "/programs",
