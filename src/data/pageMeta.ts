@@ -2,15 +2,15 @@ import { siteUrl } from "./site";
 
 /** ISO date (YYYY-MM-DD) per canonical URL; shared by sitemap, schema dateModified, and “Last updated” UI. */
 export const pageLastModified: Record<string, string> = {
-  [`${siteUrl}/`]: "2026-10-14",
-  [`${siteUrl}/our-team`]: "2026-10-14",
-  [`${siteUrl}/curriculum`]: "2026-10-14",
-  [`${siteUrl}/programs`]: "2026-10-14",
-  [`${siteUrl}/programs/infant-care`]: "2026-10-22",
-  [`${siteUrl}/programs/preschool-pre-k`]: "2026-10-22",
-  [`${siteUrl}/programs/before-after-school`]: "2026-10-22",
-  [`${siteUrl}/programs/summer-camp`]: "2026-10-22",
-  [`${siteUrl}/enroll`]: "2026-10-14",
+  [`${siteUrl}/`]: "2026-10-23",
+  [`${siteUrl}/our-team`]: "2026-10-23",
+  [`${siteUrl}/curriculum`]: "2026-10-23",
+  [`${siteUrl}/programs`]: "2026-10-23",
+  [`${siteUrl}/programs/infant-care`]: "2026-10-23",
+  [`${siteUrl}/programs/preschool-pre-k`]: "2026-10-23",
+  [`${siteUrl}/programs/before-after-school`]: "2026-10-23",
+  [`${siteUrl}/programs/summer-camp`]: "2026-10-23",
+  [`${siteUrl}/enroll`]: "2026-10-23",
   [`${siteUrl}/privacy`]: "2026-10-14",
 };
 
