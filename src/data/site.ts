@@ -289,7 +289,7 @@ export const pages = {
     path: "/our-team",
     title: "Childcare Staff Hillsville VA | Liddle Adventures",
     description:
-      "Meet licensed childcare leaders at Liddle Adventures Learning Academy in Hillsville, Virginia.",
+      "Meet the leadership team of Liddle Adventures Learning Academy, a licensed child day center in Hillsville, Carroll County, Virginia.",
   },
   curriculums: {
     path: "/curriculum",
