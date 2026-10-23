@@ -3,6 +3,7 @@ import Apple from "@lucide/astro/icons/apple";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Droplets from "@lucide/astro/icons/droplets";
 import HeartHandshake from "@lucide/astro/icons/heart-handshake";
+import Phone from "@lucide/astro/icons/phone";
 import Sprout from "@lucide/astro/icons/sprout";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
@@ -193,13 +194,24 @@ function programId(title: string) {
       }
     </div>
   </section>
-  <section class="callout-strip">
-    <div class="container callout-inner">
-      <span class="callout-symbol">✳</span>
-      <p>
-        Questions about classrooms, volunteers, or meals?{" "}
-        <a href={brand.phoneHref} data-analytics-event="click_call">Give us a call at {brand.phone}.</a>
-      </p>
+  <section class="programs-help-callout" aria-labelledby="programs-help-heading">
+    <div class="container">
+      <div class="programs-help-card">
+        <div class="programs-help-copy">
+          <h2 id="programs-help-heading">
+            Questions about classrooms, volunteers, or meals?
+          </h2>
+        </div>
+        <div class="programs-help-actions">
+          <a
+            class="button button-dark"
+            href={brand.phoneHref}
+            data-analytics-event="click_call"
+          >
+            <Phone size={16} /> Give us a call at {brand.phone}
+          </a>
+        </div>
+      </div>
     </div>
   </section>
   <LastUpdated path={page.path} />
@@ -241,5 +253,51 @@ function programId(title: string) {
   }
   .programs-hub-more {
     margin-top: 0.75rem;
+  }
+  .programs-help-callout {
+    padding: var(--space-2) 0 var(--space-3);
+  }
+  .programs-help-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+    background: var(--yellow-soft);
+    border: 2px solid var(--navy);
+    border-radius: 28px;
+  }
+  .programs-help-copy h2 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, var(--step-1));
+    line-height: 1.15;
+    max-width: 28ch;
+  }
+  .programs-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .programs-help-actions .button {
+    min-height: 52px;
+  }
+  @media (max-width: 720px) {
+    .programs-help-card {
+      grid-template-columns: 1fr;
+      padding: var(--space-2);
+    }
+    .programs-help-copy h2 {
+      max-width: none;
+      font-size: clamp(24px, 7vw, 32px);
+    }
+    .programs-help-actions {
+      justify-content: stretch;
+    }
+    .programs-help-actions .button {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
   }
 </style>
