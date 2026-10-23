@@ -63,11 +63,11 @@ export const programs = [
     image: siteImages.programInfant,
     href: "/programs/infant-care",
     showOnHome: true,
-    tagline: "A gentle, joyful start for your baby",
+    tagline: "Infant care from 6\u00a0weeks in Hillsville",
     summary:
-      "Frog Street Infant with sensory play, tummy time, and loving daily routines.",
+      "Infant daycare with Frog Street Infant, sensory play, tummy time and routines.",
     description:
-      "Our infant program focuses on building strong, secure relationships while supporting early development through play and care. Using the Frog Street Infant curriculum, teachers guide babies through sensory-rich experiences like tummy time, mirror play, and baby sign language. We nurture growth across physical, cognitive, language, and social-emotional development.",
+      "Our infant daycare program welcomes babies from 6\u00a0weeks and builds strong, secure relationships while supporting early development through play and care. With Frog Street Infant, teachers guide babies through tummy time, mirror play and baby sign language, nurturing physical, cognitive, language and social-emotional growth every day.",
   },
   {
     slug: "wobbler",
@@ -78,7 +78,7 @@ export const programs = [
     image: siteImages.carousel2, // child on the playground swing
     href: "/programs#wobbler",
     showOnHome: true,
-    tagline: "Encouraging independence and discovery",
+    tagline: "Wobbler care in Hillsville, 16–23 months",
     summary:
       "Frog Street Toddler (Early Stages) for first steps, early words, and classroom routines.",
     description:
@@ -93,7 +93,7 @@ export const programs = [
     image: siteImages.programToddler,
     href: "/programs#toddler",
     showOnHome: true,
-    tagline: "Building confidence and social skills",
+    tagline: "Daycare for 2-year-olds in Hillsville",
     summary:
       "Frog Street Toddler, Letter People, and Brain Smart Start for two-year-olds.",
     description:
@@ -108,11 +108,11 @@ export const programs = [
     image: siteImages.rhythm, // painting class
     href: "/programs/preschool-pre-k",
     showOnHome: true,
-    tagline: "Growing curiosity and a love of learning",
+    tagline: "Preschool in Hillsville for 3-year-olds",
     summary:
       "Frog Street Threes with early math, science, vocabulary, and playful structure.",
     description:
-      "At this stage, children begin more structured learning while still exploring through play. Using Frog Street Threes, we introduce early math, science, and vocabulary in both group and individual settings. Our goal is to help children follow directions, stay engaged, and build confidence as learners.",
+      "In our private preschool, 3-year-olds begin more structured learning while still exploring through play. Using Frog Street Threes, we introduce early math, science and vocabulary in group and individual settings, helping children follow directions, stay engaged and build confidence.",
   },
   {
     slug: "prek",
@@ -123,11 +123,11 @@ export const programs = [
     image: siteImages.hero,
     href: "/programs/preschool-pre-k",
     showOnHome: true,
-    tagline: "Preparing for kindergarten and beyond",
+    tagline: "Hillsville Pre-K for 4- and 5-year-olds",
     summary:
       "Frog Street Pre-K with literacy, STEAM, and Virginia kindergarten readiness.",
     description:
-      "Our Pre-K program helps children transition smoothly into school. With Frog Street Pre-K, we focus on literacy, STEAM, social studies, and social development. Aligned with Virginia’s Early Learning and Development Standards, this program includes readiness assessments such as VKRP and emphasizes phonological awareness so children feel ready for kindergarten.",
+      "Our Pre-K program helps 4- and 5-year-olds move smoothly into school. With Frog Street Pre-K, we focus on literacy, STEAM, social studies and social development. Aligned with Virginia’s Early Learning and Development Standards, it includes kindergarten readiness checks such as VKRP and builds phonological awareness for a confident start.",
   },
   {
     slug: "before-after",
@@ -138,11 +138,11 @@ export const programs = [
     image: siteImages.programSchoolAge,
     href: "/programs/before-after-school",
     showOnHome: true,
-    tagline: "A safe, supportive space before and after school",
+    tagline: "After school program in Hillsville, ages 5–12",
     summary:
-      "Frog Street AIM with homework help, clubs, and after-school friendships.",
+      "After school care with Frog Street AIM, homework help, clubs and friends.",
     description:
-      "Our school-age program balances homework help, physical activity, and fun group experiences. Using Frog Street AIM (Activities in Motion) and school-age learning modules, children can join clubs like art, STEM, and sports while building friendships and independence.",
+      "Our before and after school program for ages 5–12 balances homework help, physical activity and fun group time. Using Frog Street AIM (Activities in Motion), children join clubs like art, STEM and sports while building friendships and independence.",
   },
   {
     slug: "summer",
@@ -153,11 +153,11 @@ export const programs = [
     image: siteImages.statement, // group field trip
     href: "/programs/summer-camp",
     showOnHome: true,
-    tagline: "Adventure, exploration, and fun all summer long",
+    tagline: "Summer day camp in Hillsville for ages 5–12",
     summary:
-      "Frog Street Summer Excellence with weekly themes, projects, and field trips.",
+      "Summer daycare with Frog Street Summer Excellence, themes and field trips.",
     description:
-      "Our summer program uses the Frog Street Summer Excellence curriculum and weekly themes such as Deep Sea Discovery and Space Explorers. Children enjoy hands-on activities, group projects, Brain Smart morning meetings, and field trips that bring learning to life.",
+      "Our summer day camp uses the Frog Street Summer Excellence curriculum and weekly themes such as Deep Sea Discovery and Space Explorers. Children ages 5–12 enjoy hands-on activities, group projects, Brain Smart morning meetings and field trips.",
   },
 ];
 
@@ -226,7 +226,7 @@ export const participatingPrograms = [
     eyebrow: "Well-balanced meals",
     href: "https://www.fns.usda.gov/cacfp",
     description:
-      "Participating in the CACFP and USDA programs supports our commitment to nutritious meals and snacks that contribute to the health and well-being of children in our care.",
+      "As a CACFP/USDA participant, we serve nutritious meals and snacks that support the health and well-being of every child in our care, from infants to school-age.",
   },
   {
     title: "Farm To Table",
@@ -299,9 +299,9 @@ export const pages = {
   },
   programs: {
     path: "/programs",
-    title: "Infant & Pre-K Programs | Hillsville VA",
+    title: "Infant Care, Preschool & Pre-K in Hillsville, VA",
     description:
-      "Infant, toddler, preschool, Pre-K, and school-age care in Hillsville, VA. Frog Street curriculum. Enroll today.",
+      "Infant care from 6 weeks, toddler, preschool and Pre-K, plus before and after school and summer camp for ages 5–12 in Hillsville, Carroll County, Virginia.",
   },
   registration: {
     path: "/enroll",

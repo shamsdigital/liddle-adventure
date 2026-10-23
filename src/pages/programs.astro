@@ -39,9 +39,9 @@ function programId(title: string) {
   breadcrumbName="Programs"
 >
   <PageHero
-    eyebrow="Infant through school-age, plus teen volunteers"
+    eyebrow="Infant care, preschool, Pre-K and school-age care"
     title="Childcare programs in Hillsville"
-    body="Seven age groups with matching Frog Street curricula, a supervised teen volunteer path, and nutrition programs that fuel the day, for families across Carroll County, Virginia."
+    body="Seven age groups from 6 weeks to 12 years, each with its own Frog Street curriculum, plus teen volunteers and healthy meals, for families across Carroll County, Virginia."
     accent="blue"
   />
   <Breadcrumbs current="Programs" />
@@ -50,7 +50,7 @@ function programId(title: string) {
       <SectionIntro
         eyebrow="Classrooms by age"
         title="A place for every little learner."
-        body="Each group has its own rhythm, curriculum, and daily goals, from first tummy time through after-school clubs and summer camp. Dedicated guides: infant care, preschool & Pre-K, before & after school, and summer camp."
+        body="At Liddle Adventures Learning Academy, each group has its own rhythm, curriculum and daily goals, from first tummy time to after-school clubs. Dedicated guides: infant care, preschool & Pre-K, before & after school, and summer camp."
       />
       <nav class="program-hub-shortcuts container" aria-label="Program guides">
         <ul>
@@ -84,7 +84,7 @@ function programId(title: string) {
               </div>
               <div class="programs-intro-text">
                 <span class="eyebrow">{program.age}</span>
-                <h2>{program.title}</h2>
+                <h2 id={program.slug === "prek" ? "pre-k" : undefined}>{program.title}</h2>
                 <p class="age-group-tagline">{program.tagline}</p>
                 <p><strong>{program.summary}</strong> {program.description}</p>
                 <div class="programs-intro-pills">
@@ -144,12 +144,10 @@ function programId(title: string) {
         />
       </div>
       <div class="programs-intro-text">
-        <span class="eyebrow">Nourishment is part of care</span>
-        <h2>Fuel for play, learning, and growth.</h2>
+        <span class="eyebrow">Daycare with healthy meals</span>
+        <h2 id="meals">Fuel for play, learning, and growth.</h2>
         <p>
-          We believe kids should have access to fresh fruit and nutritious meals
-          that fuel their play, learning, and growth. These programs help us make
-          healthy choices part of the everyday experience.
+          Our Executive Chef prepares nutritious meals and snacks through the CACFP/USDA food program, with fresh fruit to fuel play, learning and growth. These programs make healthy choices part of every day.
         </p>
         <div class="programs-intro-pills">
           <span>Fresh fruit</span>
