@@ -52,7 +52,7 @@ function programId(title: string) {
         title="A place for every little learner."
         body="At Liddle Adventures Learning Academy, each group has its own rhythm, curriculum and daily goals, from first tummy time to after-school clubs. Dedicated guides: infant care, preschool & Pre-K, before & after school, and summer camp."
       />
-      <nav class="program-hub-shortcuts container" aria-label="Program guides">
+      <nav class="program-hub-shortcuts" aria-label="Program guides">
         <ul>
           {
             programPages.map(p => (
@@ -208,18 +208,36 @@ function programId(title: string) {
 
 <style>
   .program-hub-shortcuts {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-2);
   }
   .program-hub-shortcuts ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
+    gap: 10px 12px;
     list-style: none;
     padding: 0;
     margin: 0;
   }
   .program-hub-shortcuts a {
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease), box-shadow 180ms var(--ease), gap 180ms var(--ease);
+  }
+  .program-hub-shortcuts a:hover {
+    background: var(--navy);
+    color: var(--white);
+    gap: 10px;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #3d0b7820;
   }
   .programs-hub-more {
     margin-top: 0.75rem;
