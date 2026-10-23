@@ -43,7 +43,7 @@ export const enrollFaqs: FaqItem[] = [
   {
     id: "enroll-how",
     question: "How do I enroll my child?",
-    answer: `Start by booking a tour: call ${brand.phone} or email ${brand.email}. When you are ready, register through the secure Procare link on this page.`,
+    answer: `Book a tour first: call ${brand.phone} or email ${brand.email}. When you're ready, register through the secure Procare link on this page.`,
   },
   {
     id: "enroll-ages",

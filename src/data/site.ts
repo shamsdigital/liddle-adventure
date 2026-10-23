@@ -305,9 +305,9 @@ export const pages = {
   },
   registration: {
     path: "/enroll",
-    title: "Enroll in Daycare | Hillsville VA",
+    title: "Book a Daycare Tour & Enroll | Hillsville, VA",
     description:
-      "Register for childcare at Liddle Adventures in Hillsville, VA. 6 weeks–12 years. Book a tour or call (276) 728-5793.",
+      "Book a tour of Liddle Adventures Learning Academy in Hillsville, VA, then register online. Ages 6 weeks–12 years. See what to prepare before you enroll.",
   },
   privacy: {
     path: "/privacy",
