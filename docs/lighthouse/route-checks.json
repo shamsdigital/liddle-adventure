@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:8787",
-  "at": "2026-10-21T18:40:45.713Z",
+  "base": "http://localhost:8788",
+  "at": "2026-12-11T16:00:58.148Z",
   "pass": true,
   "results": [
     {
@@ -10,6 +10,26 @@
     },
     {
       "check": "/programs → 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "/programs/infant-care → 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "/programs/preschool-pre-k → 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "/programs/before-after-school → 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "/programs/summer-camp → 200",
       "ok": true,
       "detail": "status 200"
     },
@@ -25,6 +45,11 @@
     },
     {
       "check": "/our-team → 200",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "/contact → 200",
       "ok": true,
       "detail": "status 200"
     },
@@ -49,6 +74,26 @@
       "detail": "status 301 location /sitemap-index.xml"
     },
     {
+      "check": "/book-online → 301 → /enroll",
+      "ok": true,
+      "detail": "status 301 location /enroll"
+    },
+    {
+      "check": "/student-registration → 301 → /enroll",
+      "ok": true,
+      "detail": "status 301 location /enroll"
+    },
+    {
+      "check": "/general-6 → 301 → /programs",
+      "ok": true,
+      "detail": "status 301 location /programs"
+    },
+    {
+      "check": "/services-1 → 301 → /curriculum",
+      "ok": true,
+      "detail": "status 301 location /curriculum"
+    },
+    {
       "check": "/our-team/ → 301 (not 307)",
       "ok": true,
       "detail": "status 301 location /our-team"
@@ -69,9 +114,29 @@
       "detail": "status 301 location /enroll"
     },
     {
-      "check": "/general-6 → 404 custom page",
+      "check": "/contact/ → 301 (not 307)",
       "ok": true,
-      "detail": "status 404"
+      "detail": "status 301 location /contact"
+    },
+    {
+      "check": "/programs/infant-care/ → 301 (not 307)",
+      "ok": true,
+      "detail": "status 301 location /programs/infant-care"
+    },
+    {
+      "check": "/programs/preschool-pre-k/ → 301 (not 307)",
+      "ok": true,
+      "detail": "status 301 location /programs/preschool-pre-k"
+    },
+    {
+      "check": "/programs/before-after-school/ → 301 (not 307)",
+      "ok": true,
+      "detail": "status 301 location /programs/before-after-school"
+    },
+    {
+      "check": "/programs/summer-camp/ → 301 (not 307)",
+      "ok": true,
+      "detail": "status 301 location /programs/summer-camp"
     },
     {
       "check": "/nope → 404 custom page",
@@ -96,7 +161,7 @@
     {
       "check": "/_astro/* immutable",
       "ok": true,
-      "detail": "/_astro/curriculum.Ip9TTpHp.css cache-control=public, max-age=31536000, immutable"
+      "detail": "/_astro/_slug_.CKGih61U.css cache-control=public, max-age=31536000, immutable"
     }
   ]
 }

@@ -1,8 +1,15 @@
+# Old Wix addresses (specific lines first; mapping from docs/02 and the approved URL renames).
+/book-online /enroll 301
+/student-registration /enroll 301
+/general-6 /programs 301
+/services-1 /curriculum 301
+
 # Force 301s for trailing-slash variants (html_handling alone issues 307s).
 /our-team/ /our-team 301
 /programs/ /programs 301
 /curriculum/ /curriculum 301
 /enroll/ /enroll 301
+/contact/ /contact 301
 /privacy/ /privacy 301
 /programs/infant-care/ /programs/infant-care 301
 /programs/preschool-pre-k/ /programs/preschool-pre-k 301

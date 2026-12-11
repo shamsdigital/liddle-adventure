@@ -34,6 +34,7 @@ async function main() {
     "/curriculum",
     "/enroll",
     "/our-team",
+    "/contact",
     "/robots.txt",
     "/llms.txt",
     "/sitemap-index.xml",
@@ -43,16 +44,20 @@ async function main() {
     record(`${path} → 200`, res.status === 200, `status ${res.status}`);
   }
 
-  {
-    const res = await fetchStatus("/sitemap.xml");
+  const moved301 = {
+    "/sitemap.xml": "/sitemap-index.xml",
+    "/book-online": "/enroll",
+    "/student-registration": "/enroll",
+    "/general-6": "/programs",
+    "/services-1": "/curriculum",
+  };
+  for (const [from, to] of Object.entries(moved301)) {
+    const res = await fetchStatus(from);
     const dest = res.headers.get("location") || "";
-    const normalizedDest = dest.startsWith("http")
-      ? new URL(dest).pathname
-      : dest;
-    const ok = res.status === 301 && normalizedDest === "/sitemap-index.xml";
+    const normalizedDest = dest.startsWith("http") ? new URL(dest).pathname : dest;
     record(
-      "/sitemap.xml → 301 → /sitemap-index.xml",
-      ok,
+      `${from} → 301 → ${to}`,
+      res.status === 301 && normalizedDest === to,
       `status ${res.status} location ${dest || "(none)"}`,
     );
   }
@@ -62,6 +67,7 @@ async function main() {
     "/programs/",
     "/curriculum/",
     "/enroll/",
+    "/contact/",
     "/programs/infant-care/",
     "/programs/preschool-pre-k/",
     "/programs/before-after-school/",
@@ -78,7 +84,7 @@ async function main() {
     record(`${path} → 301 (not 307)`, ok, `status ${res.status} location ${dest || "(none)"}`);
   }
 
-  for (const path of ["/general-6", "/nope"]) {
+  for (const path of ["/nope"]) {
     const res = await fetchStatus(path);
     const body = await res.text();
     const custom =
