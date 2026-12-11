@@ -16,7 +16,7 @@ export const clientFacts = {
   weatherClosingsUrl: "https://www.wdbj7.com/weather/closings/",
   schoolCalendarUrl: "TODO_CLIENT_SCHOOL_CALENDAR_URL",
   primaryContactAction: "tour" as const, // client: parents should book a tour first
-  tourRequestEmail: "liddleadventures@gmail.com",
+  tourRequestEmail: "liddleadventuresla@gmail.com",
   teacherChildRatios: "TODO_CLIENT_RATIOS",
   classSizes: "TODO_CLIENT_CLASS_SIZES",
   tuition: "TODO_CLIENT_TUITION",

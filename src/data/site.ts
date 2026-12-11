@@ -7,10 +7,10 @@ export const brand = {
   shortName: "Liddle Adventures",
   phone: "(276) 728-5793",
   phoneHref: "tel:+12767285793",
-  email: "liddleadventures@gmail.com",
-  emailHref: "mailto:liddleadventures@gmail.com",
+  email: "liddleadventuresla@gmail.com",
+  emailHref: "mailto:liddleadventuresla@gmail.com",
   tourEmailHref:
-    "mailto:liddleadventures@gmail.com?subject=Tour%20request&body=Child%27s%20age%3A%0APreferred%20days%2Ftimes%3A%0APhone%3A",
+    "mailto:liddleadventuresla@gmail.com?subject=Tour%20request&body=Child%27s%20age%3A%0APreferred%20days%2Ftimes%3A%0APhone%3A",
   registrationUrl:
     "https://www.myprocare.com/Default/Index?aWtuPTQ4MDM2NzE3MzQmc2NoSWQ9MQ==",
   placesUrl: "https://maps.google.com/?cid=12069737325898087632",

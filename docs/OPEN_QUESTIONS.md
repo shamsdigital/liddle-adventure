@@ -27,14 +27,14 @@
 ## Client answers — 2026-10-14
 
 **Confirmed and applied in code:**
-- Name "Liddle Adventures Learning Academy", address "564 Industrial Park Drive, Hillsville, VA 24343" ("Drive"), phone (276) 728-5793, email liddleadventures@gmail.com.
+- Name "Liddle Adventures Learning Academy", address "564 Industrial Park Drive, Hillsville, VA 24343" ("Drive"), phone (276) 728-5793, email liddleadventuresla@gmail.com.
 - Hours: Monday–Friday, 6:00 AM – 6:00 PM (C4). "Unconfirmed" flags removed.
 - Ages: 6 weeks – 12 years. Room age ranges unchanged. Teen Volunteers (13–15) continue.
 - Closures: the site points to local news and school vacation days. Implemented with a "Closures" line linking to WDBJ7 Closings & Delays.
 - Virginia Quality: no. Child care subsidy: no. Neither is mentioned on the site.
 - CACFP/USDA, Rev Your Bev and Farm to Table: still active.
 - Liddle Tykes: link it, but don't refer families to it. The footer and at-a-glance copy are now neutral ("our sister center in Galax").
-- First contact: a tour. "Book a tour" is now the primary CTA (hero, CTA section, `/enroll#tour`). Tour requests go to liddleadventures@gmail.com (phone or a mailto with a prefilled subject).
+- First contact: a tour. "Book a tour" is now the primary CTA (hero, CTA section, `/enroll#tour`). Tour requests go to liddleadventuresla@gmail.com (phone or a mailto with a prefilled subject).
 - Procare registration link is correct.
 - No @liddleadventures.com email addresses (C2). The domain is safe to move.
 - Team: leadership only, current bios approved, photo consent given (C7). Unused photos deleted.
