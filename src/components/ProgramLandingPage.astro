@@ -2,7 +2,6 @@
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import CTASection from "./CTASection.astro";
 import FAQSection from "./FAQSection.astro";
-import LastUpdated from "./LastUpdated.astro";
 import OptimizedImage from "./OptimizedImage.astro";
 import PageHero from "./PageHero.astro";
 import SectionIntro from "./SectionIntro.astro";
@@ -105,7 +104,6 @@ const relatedPages = page.relatedSlugs
     </p>
   </section>
   <FAQSection items={page.faqs} />
-  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>
 

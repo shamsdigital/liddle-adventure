@@ -1,6 +1,6 @@
 import { siteUrl } from "./site";
 
-/** ISO date (YYYY-MM-DD) per canonical URL; shared by sitemap, schema dateModified, and “Last updated” UI. */
+/** ISO date (YYYY-MM-DD) per canonical URL; shared by the sitemap lastmod and schema dateModified (no visible stamp since 2026-12-11). */
 export const pageLastModified: Record<string, string> = {
   [`${siteUrl}/`]: "2026-10-23",
   [`${siteUrl}/our-team`]: "2026-10-23",

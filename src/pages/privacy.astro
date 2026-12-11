@@ -1,5 +1,4 @@
 ---
-import LastUpdated from "../components/LastUpdated.astro";
 import { brand, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -67,7 +66,6 @@ const page = pages.privacy;
       or email <a href={brand.emailHref}>{brand.email}</a>.
     </p>
   </article>
-  <LastUpdated path={page.path} />
 </BaseLayout>
 
 <style>

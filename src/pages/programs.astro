@@ -8,7 +8,6 @@ import Sprout from "@lucide/astro/icons/sprout";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import LastUpdated from "../components/LastUpdated.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import { siteImages } from "../data/images";
 import { programPages } from "../data/programPages";
@@ -214,7 +213,6 @@ function programId(title: string) {
       </div>
     </div>
   </section>
-  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>
 

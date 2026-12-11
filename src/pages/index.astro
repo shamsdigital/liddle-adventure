@@ -12,7 +12,6 @@ import Sprout from "@lucide/astro/icons/sprout";
 import AtAGlance from "../components/AtAGlance.astro";
 import CTASection from "../components/CTASection.astro";
 import FAQSection from "../components/FAQSection.astro";
-import LastUpdated from "../components/LastUpdated.astro";
 import TrustSection from "../components/TrustSection.astro";
 import { homeFaqs } from "../data/faqs";
 import HeroCarousel from "../components/HeroCarousel.astro";
@@ -272,6 +271,5 @@ const heroLcpWebp = await getImage({ ...heroImageOptions, format: "webp" });
   <AtAGlance />
   <FAQSection items={homeFaqs} />
   <TrustSection />
-  <LastUpdated path={page.path} />
   <CTASection />
 </BaseLayout>
