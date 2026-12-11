@@ -13,7 +13,7 @@ export const clientFacts = {
   hoursNote: "Mon–Fri 06:00–18:00 (confirmed by client 2026-10-14)",
   summerCampHours: "TODO_CLIENT_SUMMER_HOURS",
   partTimeOrDropIn: "TODO_CLIENT_PART_TIME",
-  weatherClosingsUrl: "https://www.wdbj7.com/weather/closings/",
+  weatherClosingsUrl: "https://www.wdbj7.com/weather/closings/", // also in site.ts weatherClosings (with WSLS 10)
   schoolCalendarUrl: "TODO_CLIENT_SCHOOL_CALENDAR_URL",
   primaryContactAction: "tour" as const, // client: parents should book a tour first
   tourRequestEmail: "liddleadventuresla@gmail.com",

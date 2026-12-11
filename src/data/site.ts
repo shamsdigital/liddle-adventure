@@ -50,6 +50,31 @@ export const sisterLocation = {
   },
 };
 
+/** Holiday closures (client 2026-12-11: same 10 holidays as Liddle Tykes). */
+export const holidayClosures = [
+  "New Year’s Day",
+  "Good Friday",
+  "Memorial Day",
+  "Juneteenth",
+  "Independence Day",
+  "Labor Day",
+  "Thanksgiving Day",
+  "Black Friday",
+  "Christmas Eve",
+  "Christmas Day",
+];
+
+/** "A, B, and C" for the holiday list in running text. */
+export const holidayClosuresText = `${holidayClosures.slice(0, -1).join(", ")}, and ${holidayClosures.at(-1)}`;
+
+export const weatherClosings = [
+  { label: "WDBJ7 Closings & Delays", url: "https://www.wdbj7.com/weather/closings/" },
+  { label: "WSLS 10 School Closings", url: "https://www.wsls.com/school-closings/" },
+];
+
+export const weatherClosingsLine =
+  "For weather closings, check our Facebook page, WDBJ7 or WSLS 10, or call the office.";
+
 /** Public URLs for schema/OG references (optimized assets also live under /_astro). */
 export const imageUrls = {
   logo: `${siteUrl}/icon.png`,

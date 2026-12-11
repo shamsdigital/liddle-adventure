@@ -7,7 +7,7 @@ import CloudSnow from "@lucide/astro/icons/cloud-snow";
 import MapIcon from "@lucide/astro/icons/map";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Phone from "@lucide/astro/icons/phone";
-import { brand } from "../data/site";
+import { brand, holidayClosuresText, weatherClosings, weatherClosingsLine } from "../data/site";
 import { clientFacts, isTodo } from "../data/clientFacts";
 import ExternalLinkLabel from "./ExternalLinkLabel.astro";
 
@@ -81,14 +81,16 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
     <li class="glance-item glance-wide tone-0">
       <span class="glance-icon"><CloudSnow size={22} stroke-width={1.9} /></span>
       <span class="glance-label">Closures</span>
-      <span class="glance-value"
-        >Holiday and weather closures generally follow local school vacation days.
-        For weather updates, see <a
-          href={clientFacts.weatherClosingsUrl}
-          target="_blank"
-          rel="noopener noreferrer">WDBJ7 Closings &amp; Delays<ExternalLinkLabel /></a
-        > or call us.</span
-      >
+      <span class="glance-value">Closed on 10 holidays: {holidayClosuresText}. {weatherClosingsLine}</span>
+      <span class="glance-buttons">
+        {
+          weatherClosings.map((w) => (
+            <a class="glance-btn" href={w.url} target="_blank" rel="noopener noreferrer"
+              >{w.label}<ExternalLinkLabel /></a
+            >
+          ))
+        }
+      </span>
     </li>
     {
       showLicense && (
@@ -121,6 +123,9 @@ const showLicense = !isTodo(clientFacts.licenseNumber);
   .glance-value { color: var(--navy); font-size: 17px; font-weight: 600; line-height: 1.5; }
   .glance-value a, a.glance-value { color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .glance-value a:hover, a.glance-value:hover { color: var(--coral); }
+  .glance-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .glance-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--navy); border-radius: 999px; background: var(--white); color: var(--navy); font-size: 15px; font-weight: 700; }
+  .glance-btn:hover { background: var(--navy); color: var(--white); }
 
   @media (max-width: 980px) {
     .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

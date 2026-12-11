@@ -11,7 +11,8 @@ import FAQSection from "../components/FAQSection.astro";
 import LastUpdated from "../components/LastUpdated.astro";
 import ExternalLinkLabel from "../components/ExternalLinkLabel.astro";
 import { enrollFaqs } from "../data/faqs";
-import { brand, pages } from "../data/site";
+import { brand, holidayClosures, pages, weatherClosings, weatherClosingsLine } from "../data/site";
+import CalendarX from "@lucide/astro/icons/calendar-x";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.registration;
@@ -136,6 +137,26 @@ const page = pages.registration;
       </div>
     </div>
   </section>
+  <section class="closures-section container" aria-labelledby="closures-heading">
+    <div class="closures-card">
+      <span class="eyebrow"><CalendarX size={18} aria-hidden="true" /> Plan ahead</span>
+      <h2 id="closures-heading">Holiday closures</h2>
+      <p>We are closed on these 10 holidays each year:</p>
+      <ul class="closures-list">
+        {holidayClosures.map((h) => <li>{h}</li>)}
+      </ul>
+      <p>{weatherClosingsLine}</p>
+      <div class="closures-buttons">
+        {
+          weatherClosings.map((w) => (
+            <a class="closures-btn" href={w.url} target="_blank" rel="noopener noreferrer"
+              >{w.label}<ExternalLinkLabel /></a
+            >
+          ))
+        }
+      </div>
+    </div>
+  </section>
   <FAQSection items={enrollFaqs} />
   <LastUpdated path={page.path} />
 </BaseLayout>
@@ -145,4 +166,13 @@ const page = pages.registration;
   .tour-section h2 { margin:10px 0 8px; }
   .tour-section p { max-width:520px; margin:0; }
   .tour-actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
+  .closures-section { padding:24px 0 8px; }
+  .closures-card { padding:32px; border:2px solid var(--navy); border-radius:28px; background:var(--white); }
+  .closures-card h2 { margin:10px 0 12px; font-size:clamp(32px, 4vw, 48px); }
+  .closures-card p { margin:0 0 12px; }
+  .closures-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px 24px; margin:0 0 20px; padding-left:22px; list-style:disc; color:var(--navy); font-weight:600; }
+  .closures-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+  .closures-btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:2px solid var(--navy); border-radius:999px; color:var(--navy); font-size:16px; font-weight:700; }
+  .closures-btn:hover { background:var(--navy); color:var(--white); }
+  @media (max-width: 600px) { .closures-card { padding:24px; } }
 </style>

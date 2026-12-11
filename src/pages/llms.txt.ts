@@ -1,14 +1,15 @@
 import type { APIRoute } from "astro";
-import { clientFacts } from "../data/clientFacts";
 import { programPages } from "../data/programPages";
 import {
   brand,
+  holidayClosuresText,
   participatingPrograms,
   programs,
   sisterLocation,
   siteUrl,
   team,
   volunteerProgram,
+  weatherClosings,
 } from "../data/site";
 
 export const GET: APIRoute = () => {
@@ -34,7 +35,7 @@ Hillsville and Carroll County, Virginia.
 Monday–Friday, 6:00 AM – 6:00 PM.
 
 ## Closures
-Holiday and weather closures generally follow local school vacation days. Weather closings and delays: ${clientFacts.weatherClosingsUrl}. Families can also call ${brand.phone}.
+Closed on 10 holidays: ${holidayClosuresText}. Weather closings: the center's Facebook page, WDBJ7 (${weatherClosings[0].url}) or WSLS 10 (${weatherClosings[1].url}), or call the office at ${brand.phone}.
 
 ## Programs
 ${programLines}

@@ -1,4 +1,4 @@
-import { brand } from "./site";
+import { brand, holidayClosuresText, weatherClosingsLine } from "./site";
 
 export type FaqItem = { id: string; question: string; answer: string };
 
@@ -29,7 +29,7 @@ export const homeFaqs: FaqItem[] = [
     id: "closures",
     question: "When is the center closed?",
     answer:
-      "Holiday and weather closures generally follow local school vacation days. For weather updates, check WDBJ7 Closings & Delays or call the center.",
+      `We are closed on 10 holidays: ${holidayClosuresText}. ${weatherClosingsLine}`,
   },
   {
     id: "curriculum",
