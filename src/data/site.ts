@@ -262,7 +262,7 @@ export const team = [
   },
   {
     name: "Christian Quintero",
-    role: "School Age Lead / Bilingual Teacher / Assistant Director",
+    role: "Assistant Director / Bilingual Lead Teacher",
     image: teamImages["christian-quintero.jpg"],
     bio: "Christian blends administrative oversight with hands-on teaching, helping create enriching learning environments where children can thrive with structure and support.",
   },
