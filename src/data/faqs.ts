@@ -13,7 +13,7 @@ export const homeFaqs: FaqItem[] = [
   {
     id: "location",
     question: "Where is Liddle Adventures located?",
-    answer: `${brand.name} is a day care at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. We serve families in Hillsville and across Carroll County, Virginia. Call ${brand.phone} for directions.`,
+    answer: `${brand.name} is a day care center at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. We serve families in Hillsville and across Carroll County, Virginia. Call ${brand.phone} for directions.`,
   },
   {
     id: "hours",
@@ -35,7 +35,7 @@ export const homeFaqs: FaqItem[] = [
     id: "curriculum",
     question: "What curriculum do you use?",
     answer:
-      "Each age group follows a Frog Street curriculum, along with STREAMin3, the Virginia Kindergarten Readiness Program (VKRP) and PALS-K literacy screening.",
+      "Each age group follows a Frog Street curriculum, along with STREAMin3, the Virginia Kindergarten Readiness Program (VKRP), and PALS-K literacy screening.",
   },
 ];
 
