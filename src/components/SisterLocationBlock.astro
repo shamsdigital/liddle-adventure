@@ -1,0 +1,45 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Phone from "@lucide/astro/icons/phone";
+import ExternalLinkLabel from "./ExternalLinkLabel.astro";
+import { brand, sisterLocation } from "../data/site";
+---
+
+<section class="lx-locations" aria-labelledby="locations-heading">
+  <div class="container">
+    <h2 id="locations-heading">Our locations</h2>
+    <div class="lx-locations-grid">
+      <div class="lx-location-card">
+        <h3>{brand.name}</h3>
+        <p class="lx-location-sub">Hillsville, Carroll County, Virginia</p>
+        <p class="lx-location-row">
+          <MapPin size={18} aria-hidden="true" />
+          <a href={brand.placesUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
+            >{brand.address.street}<br />{brand.address.city}, {brand.address.region} {brand.address.postalCode}<ExternalLinkLabel /></a
+          >
+        </p>
+        <p class="lx-location-row">
+          <Phone size={18} aria-hidden="true" />
+          <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
+        </p>
+      </div>
+      <div class="lx-location-card">
+        <h3>{sisterLocation.name}</h3>
+        <p class="lx-location-sub">Sister location, {sisterLocation.address.city}, VA</p>
+        <p class="lx-location-row">
+          <MapPin size={18} aria-hidden="true" />
+          <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
+            >{sisterLocation.address.street}<br />{sisterLocation.address.city}, {sisterLocation.address.region} {sisterLocation.address.postalCode}<ExternalLinkLabel /></a
+          >
+        </p>
+        <p class="lx-location-row">
+          <ArrowUpRight size={18} aria-hidden="true" />
+          <a href={sisterLocation.url} target="_blank" rel="noopener noreferrer" data-analytics-event="click_sister_location"
+            >Visit {sisterLocation.shortName}<ExternalLinkLabel /></a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

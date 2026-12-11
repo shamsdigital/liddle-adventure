@@ -11,6 +11,7 @@ export const pageLastModified: Record<string, string> = {
   [`${siteUrl}/programs/before-after-school`]: "2026-10-23",
   [`${siteUrl}/programs/summer-camp`]: "2026-10-23",
   [`${siteUrl}/enroll`]: "2026-10-23",
+  [`${siteUrl}/contact`]: "2026-12-11",
   [`${siteUrl}/privacy`]: "2026-10-14",
 };
 

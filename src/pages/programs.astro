@@ -5,7 +5,6 @@ import Droplets from "@lucide/astro/icons/droplets";
 import HeartHandshake from "@lucide/astro/icons/heart-handshake";
 import Phone from "@lucide/astro/icons/phone";
 import Sprout from "@lucide/astro/icons/sprout";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -44,8 +43,9 @@ function programId(title: string) {
     title="Childcare programs in Hillsville"
     body="Seven age groups from 6 weeks to 12 years, each with its own Frog Street curriculum, plus teen volunteers and healthy meals, for families across Carroll County, Virginia."
     accent="blue"
+    image={siteImages.carousel3}
+    cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
   />
-  <Breadcrumbs current="Programs" />
   <section class="age-groups-section">
     <div class="container">
       <SectionIntro

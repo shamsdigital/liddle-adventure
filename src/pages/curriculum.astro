@@ -4,7 +4,6 @@ import BookOpen from "@lucide/astro/icons/book-open";
 import FlaskConical from "@lucide/astro/icons/flask-conical";
 import PencilRuler from "@lucide/astro/icons/pencil-ruler";
 import Sprout from "@lucide/astro/icons/sprout";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
 import CTASection from "../components/CTASection.astro";
 import PageHero from "../components/PageHero.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
@@ -28,15 +27,16 @@ function curriculumId(title: string) {
   title={page.title}
   description={page.description}
   path={page.path}
-  breadcrumbName="Curriculum"
+  breadcrumbName="Curriculums"
 >
   <PageHero
     eyebrow="Frog Street, STREAMin3, VKRP and PALS-K in Hillsville"
     title="Frog Street & VKRP curriculum"
     body="Liddle Adventures Learning Academy pairs Frog Street with VKRP so children in Hillsville, VA grow at every stage, on the way to kindergarten readiness."
     accent="yellow"
+    image={siteImages.rhythm}
+    cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
   />
-  <Breadcrumbs current="Curriculum" />
   <section class="curriculum-intro container">
     <div class="curriculum-intro-copy tone-2">
       <div class="curriculum-intro-visual">

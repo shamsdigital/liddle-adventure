@@ -1,0 +1,13 @@
+---
+import Phone from "@lucide/astro/icons/phone";
+import { brand } from "../data/site";
+---
+
+<a
+  href={brand.phoneHref}
+  class="lx-sticky-call"
+  data-analytics-event="click_call"
+  aria-label={`Call ${brand.phone}, ${brand.name}`}
+>
+  <Phone size={20} aria-hidden="true" /> Call {brand.phone}
+</a>

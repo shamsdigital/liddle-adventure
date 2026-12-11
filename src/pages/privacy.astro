@@ -1,5 +1,4 @@
 ---
-import Breadcrumbs from "../components/Breadcrumbs.astro";
 import LastUpdated from "../components/LastUpdated.astro";
 import { brand, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -13,7 +12,6 @@ const page = pages.privacy;
   path={page.path}
   breadcrumbName="Privacy"
 >
-  <Breadcrumbs current="Privacy" />
   <article class="privacy container">
     <span class="eyebrow">Privacy policy</span>
     <h1>Your privacy on our website</h1>

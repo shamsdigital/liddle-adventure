@@ -1,135 +1,84 @@
 ---
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import Compass from "@lucide/astro/icons/compass";
+import Clock from "@lucide/astro/icons/clock";
+import Mail from "@lucide/astro/icons/mail";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Phone from "@lucide/astro/icons/phone";
-import AtAGlance from "./AtAGlance.astro";
 import ExternalLinkLabel from "./ExternalLinkLabel.astro";
 import LogoMark from "./LogoMark.astro";
-import { brand, navItems, sisterLocation } from "../data/site";
+import { brand, navItems } from "../data/site";
 
 const year = new Date().getFullYear();
 const { address } = brand;
 ---
 
-<footer class="site-footer">
-  <div class="footer-top container">
-    <div class="footer-brand">
-      <a href="/" class="footer-lockup">
+<footer class="lx-footer">
+  <div class="container lx-footer-grid">
+    <div class="lx-footer-brand">
+      <a href="/" class="brand-lockup lx-footer-lockup" aria-label={`${brand.name} home`}>
         <span class="brand-mark"><LogoMark /></span>
         <span class="brand-type"
-          ><strong>Liddle</strong><span>Adventures</span><small
-            >Learning Academy</small
-          ></span
+          ><strong>Liddle</strong><span>Adventures</span><small>Learning Academy</small></span
         >
       </a>
-      <span class="eyebrow">The Liddle Adventures promise</span>
-      <h2>A caring start for curious minds.</h2>
       <p>
         At Liddle Adventures Learning Academy, we create a nurturing,
         stimulating, and welcoming learning environment for all children.
       </p>
-    </div>
-    <div class="footer-cards">
-      <div class="participating-card tone-0">
-        <div class="participating-visual footer-visual" aria-hidden="true">
-          <span class="blob blob-a"></span>
-          <span class="blob blob-b"></span>
-          <span class="blob blob-c"></span>
-          <div class="participating-icon">
-            <Compass size={40} stroke-width={1.8} />
-          </div>
-        </div>
-        <div class="participating-card-body">
-          <span class="eyebrow">Explore</span>
-          <nav class="footer-links" aria-label="Footer">
-            {
-              navItems.slice(1).map((item) => (
-                <a href={item.href}>
-                  {item.label}
-                  <ArrowUpRight size={18} />
-                </a>
-              ))
-            }
-          </nav>
-        </div>
-      </div>
-      <div class="participating-card tone-1">
-        <div class="participating-visual footer-visual" aria-hidden="true">
-          <span class="blob blob-a"></span>
-          <span class="blob blob-b"></span>
-          <span class="blob blob-c"></span>
-          <div class="participating-icon">
-            <MapPin size={40} stroke-width={1.8} />
-          </div>
-        </div>
-        <div class="participating-card-body">
-          <span class="eyebrow">Visit us</span>
-          <p class="footer-address">
-            {address.street}<br />
-            {address.city}, {address.region} {address.postalCode}
-          </p>
-          <a
-            class="footer-card-link"
-            href={brand.placesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-analytics-event="click_directions"
-            >Find us on Google Places <ArrowUpRight size={18} /><ExternalLinkLabel /></a
-          >
-        </div>
-      </div>
-      <div class="participating-card tone-2">
-        <div class="participating-visual footer-visual" aria-hidden="true">
-          <span class="blob blob-a"></span>
-          <span class="blob blob-b"></span>
-          <span class="blob blob-c"></span>
-          <div class="participating-icon">
-            <Phone size={40} stroke-width={1.8} />
-          </div>
-        </div>
-        <div class="participating-card-body">
-          <span class="eyebrow">Talk with us</span>
-          <a href={brand.phoneHref} class="footer-phone" data-analytics-event="click_call">{brand.phone}</a>
-          <a class="footer-card-link" href={brand.emailHref} data-analytics-event="click_email">{brand.email}</a>
-          <a
-            class="footer-card-link"
-            href={brand.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-analytics-event="click_social">Facebook <ArrowUpRight size={18} /><ExternalLinkLabel /></a
-          >
-        </div>
-      </div>
-    </div>
-    {Astro.url.pathname !== "/" && <AtAGlance variant="footer" />}
-    <aside class="sister-location" aria-labelledby="sister-location-heading">
-      <span class="eyebrow" id="sister-location-heading">Sister location</span>
-      <p>
-        <a href={sisterLocation.url} rel="noopener noreferrer" data-analytics-event="click_sister_location">{sisterLocation.name}</a>{" "}
-        is our sister center in Galax.
-      </p>
-      <address>
-        <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions">
-          {sisterLocation.address.street}<br />
-          {sisterLocation.address.city}, {sisterLocation.address.region}{" "}
-          {sisterLocation.address.postalCode}
-        </a>
-      </address>
-      <a class="footer-phone" href={sisterLocation.phoneHref} data-analytics-event="click_call"
-        >{sisterLocation.phone}</a
-      >
       <a
-        class="footer-card-link"
-        href={sisterLocation.url}
+        class="lx-social"
+        href={brand.facebookUrl}
         target="_blank"
         rel="noopener noreferrer"
-        data-analytics-event="click_sister_location">Visit {sisterLocation.shortName} <ArrowUpRight size={18} /><ExternalLinkLabel /></a
+        data-analytics-event="click_social"
+        aria-label="Liddle Adventures on Facebook (opens in a new tab)"
       >
-    </aside>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+      </a>
+    </div>
+
+    <div>
+      <h2 class="lx-footer-heading">Quick links</h2>
+      <ul class="lx-footer-links">
+        {
+          navItems.slice(1).map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))
+        }
+        <li><a href="/enroll#tour" data-analytics-event="click_tour">Book a tour</a></li>
+      </ul>
+      <h2 class="lx-footer-heading">Contact information</h2>
+      <ul class="lx-footer-contact">
+        <li>
+          <MapPin size={20} aria-hidden="true" />
+          <a href={brand.placesUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
+            >{address.street}<br />{address.city}, {address.region} {address.postalCode}<ExternalLinkLabel /></a
+          >
+        </li>
+        <li>
+          <Phone size={20} aria-hidden="true" />
+          <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
+        </li>
+        <li>
+          <Mail size={20} aria-hidden="true" />
+          <a href={brand.emailHref} data-analytics-event="click_email">{brand.email}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="lx-footer-heading">Child care hours</h2>
+      <div class="lx-footer-hours">
+        <Clock size={20} aria-hidden="true" />
+        <div>
+          <p class="lx-strong">{brand.hoursDays}</p>
+          <p>{brand.hoursTime}</p>
+          <p class="lx-note">We look forward to meeting your family.</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="footer-bottom container">
-    <span>© {year} {brand.name}</span>
-    <span>{address.city}, {address.region} · <a href="/privacy">Privacy</a></span>
+  <div class="container lx-footer-bottom">
+    <span>&copy; {year} {brand.name}. All rights reserved.</span>
+    <a href="/privacy">Privacy</a>
   </div>
 </footer>

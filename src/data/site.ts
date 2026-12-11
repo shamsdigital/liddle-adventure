@@ -21,6 +21,10 @@ export const brand = {
     vkrp: "https://vkrponline.org",
     pals: "https://literacy.virginia.edu/pals-k-assessment",
   },
+  hoursShort: "Mon–Fri 6 AM–6 PM",
+  hoursDays: "Monday – Friday",
+  hoursTime: "6:00 AM – 6:00 PM",
+  areaLabel: "Hillsville, VA",
   address: {
     street: "564 Industrial Park Drive",
     city: "Hillsville",
@@ -272,10 +276,11 @@ export const team = [
 
 export const navItems = [
   { label: "Home", href: "/" },
-  { label: "Our team", href: "/our-team" },
-  { label: "Curriculum", href: "/curriculum" },
+  { label: "About Us", href: "/our-team" },
   { label: "Programs", href: "/programs" },
-  { label: "Enroll", href: "/enroll" },
+  { label: "Curriculums", href: "/curriculum" },
+  { label: "Enrollment", href: "/enroll" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const pages = {
@@ -308,6 +313,12 @@ export const pages = {
     title: "Book a Daycare Tour & Enroll | Hillsville, VA",
     description:
       "Book a tour of Liddle Adventures Learning Academy in Hillsville, VA, then register online. Ages 6 weeks–12 years. See what to prepare before you enroll.",
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact Us | Daycare in Hillsville, VA | Liddle Adventures",
+    description:
+      "Call (276) 728-5793 or email Liddle Adventures Learning Academy, 564 Industrial Park Drive, Hillsville, VA. Open Mon–Fri 6 AM–6 PM. Book a tour.",
   },
   privacy: {
     path: "/privacy",

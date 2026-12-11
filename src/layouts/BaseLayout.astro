@@ -1,5 +1,9 @@
 ---
 import Analytics from "../components/Analytics.astro";
+import AtAGlance from "../components/AtAGlance.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import SisterLocationBlock from "../components/SisterLocationBlock.astro";
+import StickyCallCTA from "../components/StickyCallCTA.astro";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -15,16 +19,29 @@ interface Props {
   breadcrumbParent?: { name: string; path: string };
   faq?: FaqItem[];
   noIndex?: boolean;
+  pageType?: "WebPage" | "ContactPage" | "AboutPage";
+  hideGlance?: boolean;
 }
 
-const { title, description, path, breadcrumbName, breadcrumbParent, faq, noIndex = false } =
-  Astro.props;
+const {
+  title,
+  description,
+  path,
+  breadcrumbName,
+  breadcrumbParent,
+  faq,
+  noIndex = false,
+  pageType = "WebPage",
+  hideGlance = false,
+} = Astro.props;
+const showGlance = path !== "/" && !hideGlance;
 const graph = await buildPageGraph({
   path,
   title,
   description,
   breadcrumbName,
   breadcrumbParent,
+  pageType,
   faq: faq?.map(({ question, answer }) => ({ question, answer })),
 });
 ---
@@ -46,10 +63,27 @@ const graph = await buildPageGraph({
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="site-frame">
       <Header />
+      {
+        breadcrumbName && (
+          <Breadcrumbs
+            current={breadcrumbName}
+            parent={breadcrumbParent && { label: breadcrumbParent.name, href: breadcrumbParent.path }}
+          />
+        )
+      }
       <main id="main-content">
         <slot />
       </main>
+      {
+        showGlance && (
+          <div class="container lx-glance-wrap">
+            <AtAGlance variant="footer" />
+          </div>
+        )
+      }
+      <SisterLocationBlock />
       <Footer />
+      <StickyCallCTA />
     </div>
   </body>
 </html>

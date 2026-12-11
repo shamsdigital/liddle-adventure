@@ -124,9 +124,10 @@ export async function buildPageGraph(options: {
   description: string;
   breadcrumbName?: string;
   breadcrumbParent?: { name: string; path: string };
+  pageType?: "WebPage" | "ContactPage" | "AboutPage";
   faq?: { question: string; answer: string }[];
 }) {
-  const { path, title, description, breadcrumbName, breadcrumbParent, faq } = options;
+  const { path, title, description, breadcrumbName, breadcrumbParent, faq, pageType = "WebPage" } = options;
   const pageUrl = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
   const pageId = `${pageUrl}#webpage`;
   const modified = lastModifiedForPath(path);
@@ -150,7 +151,7 @@ export async function buildPageGraph(options: {
     childCareEntity(businessId, brand, true),
     childCareEntity(sisterId, sisterLocation, false),
     omitTodo({
-      "@type": "WebPage",
+      "@type": pageType,
       "@id": pageId,
       url: pageUrl,
       name: title,

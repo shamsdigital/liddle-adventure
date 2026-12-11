@@ -1,6 +1,5 @@
 ---
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import Breadcrumbs from "./Breadcrumbs.astro";
 import CTASection from "./CTASection.astro";
 import FAQSection from "./FAQSection.astro";
 import LastUpdated from "./LastUpdated.astro";
@@ -20,6 +19,7 @@ const { page } = Astro.props;
 const programBlocks = page.programSlugs
   .map(slug => programs.find(p => p.slug === slug))
   .filter(Boolean);
+const heroImage = programBlocks[0]?.image;
 const relatedPages = page.relatedSlugs
   .map(slug => getProgramPage(slug))
   .filter(Boolean);
@@ -38,8 +38,9 @@ const relatedPages = page.relatedSlugs
     title={page.heroTitle}
     body={page.heroBody}
     accent="blue"
+    image={heroImage}
+    cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
   />
-  <Breadcrumbs current={page.breadcrumbName} parent={{ label: "Programs", href: pages.programs.path }} />
   <section class="age-groups-section">
     <div class="container">
       <SectionIntro

@@ -1,5 +1,6 @@
 ---
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Clock from "@lucide/astro/icons/clock";
+import Mail from "@lucide/astro/icons/mail";
 import Menu from "@lucide/astro/icons/menu";
 import Phone from "@lucide/astro/icons/phone";
 import X from "@lucide/astro/icons/x";
@@ -7,66 +8,93 @@ import LogoMark from "./LogoMark.astro";
 import { brand, navItems } from "../data/site";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isActive(href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 ---
 
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a href="/" class="brand-lockup">
-      <span class="brand-mark"><LogoMark /></span>
-      <span class="brand-type"
-        ><strong>Liddle</strong><span>Adventures</span><small
-          >Learning Academy</small
-        ></span
-      >
-    </a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
+<div class="lx-topbar">
+  <div class="container lx-topbar-inner">
+    <div class="lx-topbar-contact">
+      <a href={brand.phoneHref} data-analytics-event="click_call" aria-label={`Call ${brand.phone}`}>
+        <Phone size={16} aria-hidden="true" />
+        <span class="lx-hide-sm">{brand.phone}</span>
+        <span class="lx-show-sm">Call</span>
+      </a>
+      <a href={brand.emailHref} data-analytics-event="click_email" aria-label={`Email ${brand.email}`}>
+        <Mail size={16} aria-hidden="true" />
+        <span class="lx-hide-sm">{brand.email}</span>
+        <span class="lx-show-sm">Email</span>
+      </a>
+    </div>
+    <p class="lx-topbar-hours"><Clock size={16} aria-hidden="true" /> {brand.hoursShort}</p>
+  </div>
+</div>
+
+<header class="lx-header">
+  <div class="container lx-header-inner">
+    <div class="lx-brand">
+      <a href="/" class="brand-lockup" aria-label={`${brand.name} home`}>
+        <span class="brand-mark"><LogoMark /></span>
+        <span class="brand-type"
+          ><strong>Liddle</strong><span>Adventures</span><small>Learning Academy</small></span
+        >
+      </a>
+      <span class="lx-area-pill">{brand.areaLabel}</span>
+    </div>
+    <nav class="lx-nav" aria-label="Main">
       {
-        navItems.map(item => (
-          <a href={item.href} class:list={[{ active: pathname === item.href }]}>
-            {item.label}
-          </a>
-        ))
+        navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a href={item.href} class:list={[{ active }]} aria-current={active ? "page" : undefined}>
+              {item.label}
+            </a>
+          );
+        })
       }
-      <a href={brand.phoneHref} class="nav-call" data-analytics-event="click_call"><Phone size={16} /> Call us</a>
     </nav>
+    <a href={brand.phoneHref} class="lx-call" data-analytics-event="click_call"
+      ><Phone size={16} aria-hidden="true" /> Call us</a
+    >
     <button
-      class="menu-toggle"
+      class="lx-menu-toggle"
       type="button"
-      aria-label="Open menu"
+      aria-label="Open main menu"
       aria-expanded="false"
+      aria-controls="lx-mobile-menu"
       data-menu-toggle
     >
-      <span class="menu-icon-open"><Menu size={22} /></span>
-      <span class="menu-icon-close"><X size={22} /></span>
+      <span class="lx-icon-open"><Menu size={26} aria-hidden="true" /></span>
+      <span class="lx-icon-close"><X size={26} aria-hidden="true" /></span>
     </button>
   </div>
-  <div class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav>
+  <nav id="lx-mobile-menu" class="lx-mobile-menu" aria-label="Mobile">
     {
-      navItems.map(item => (
-        <a href={item.href} class:list={[{ active: pathname === item.href }]}>
-          {item.label}
-          <ArrowUpRight size={16} />
-        </a>
-      ))
+      navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a href={item.href} class:list={[{ active }]} aria-current={active ? "page" : undefined}>
+            {item.label}
+          </a>
+        );
+      })
     }
-    <a href={brand.phoneHref} class="mobile-call" data-analytics-event="click_call"
-      ><Phone size={16} /> {brand.phone}</a
-    >
-  </div>
+  </nav>
 </header>
 
 <script>
   function setupMenu() {
-    const header = document.querySelector(".site-header");
+    const header = document.querySelector(".lx-header");
     const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
     if (!header || !toggle) return;
-
     toggle.addEventListener("click", () => {
       const open = header.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? "Close main menu" : "Open main menu");
     });
   }
-
   setupMenu();
 </script>
