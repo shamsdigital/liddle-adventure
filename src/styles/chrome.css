@@ -134,3 +134,12 @@ main { padding-top:0 !important; }
   .lx-show-sm { display:inline; }
   .lx-topbar-contact { gap:18px; }
 }
+
+/* Even space between the page banner and the first section on every inner page (client 2026-12-11). */
+:root { --after-banner:88px; }
+main > .lx-banner + * { margin-top:var(--after-banner) !important; padding-top:0 !important; }
+main > .lx-banner + .tour-section { padding-top:32px !important; }
+@media (max-width: 767px) {
+  :root { --after-banner:56px; }
+  main > .lx-banner + .tour-section { padding-top:24px !important; }
+}
