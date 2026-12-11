@@ -71,7 +71,7 @@ const { address } = brand;
         <span class="contact-icon"><Clock size={24} aria-hidden="true" /></span>
         <h3>Hours</h3>
         <p class="contact-value">{brand.hoursDays}<br />{brand.hoursTime}</p>
-        <p>Closed weekends.</p>
+        <p>Closed weekends and on <a class="contact-inline" href="/enroll#holiday-closures">10 holidays</a>.</p>
       </li>
     </ul>
   </section>
@@ -102,6 +102,7 @@ const { address } = brand;
   .contact-icon { display:inline-grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--yellow-soft); color:var(--navy); }
   .contact-card .contact-value { margin:0; color:var(--navy); font-family:var(--display); font-size:24px; font-style:normal; font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
   .contact-card .contact-value.is-email { font-family:var(--sans); font-size:19px; font-weight:700; }
+  .contact-inline { color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
   a.contact-value:hover { text-decoration:underline; }
   .contact-tour { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; margin-top:24px; margin-bottom:8px; padding:32px; border:2px solid var(--navy); border-radius:28px; background:var(--white); }
   .contact-tour h2 { margin:10px 0 8px; }
