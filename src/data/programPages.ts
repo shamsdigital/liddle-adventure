@@ -23,12 +23,12 @@ export const programPages: ProgramPageDef[] = [
     path: "/programs/infant-care",
     title: "Infant Care Hillsville VA | Liddle Adventures",
     description:
-      "Infant care from 6 weeks–15 months in Hillsville, VA. Frog Street Infant, sensory play, and secure routines. Call (276) 728-5793.",
+      "Infant care from birth to 15 months in Hillsville, VA. Frog Street Infant, sensory play, and secure routines. Call (276) 728-5793.",
     breadcrumbName: "Infant care",
-    heroEyebrow: "6 weeks–15 months",
+    heroEyebrow: "Birth–15 months",
     heroTitle: "Infant care in Hillsville, Virginia",
     heroBody:
-      "Liddle Adventures Learning Academy provides licensed infant care for babies from 6 weeks through 15 months at 564 Industrial Park Drive in Hillsville, serving Carroll County families with Frog Street Infant, sensory play, tummy time, and consistent daily routines.",
+      "Liddle Adventures Learning Academy provides licensed infant care for babies from birth through 15 months at 564 Industrial Park Drive in Hillsville, serving Carroll County families with Frog Street Infant, sensory play, tummy time, and consistent daily routines.",
     programSlugs: ["infant"],
     relatedSlugs: ["preschool-pre-k", "before-after-school", "summer-camp"],
     faqs: [
@@ -36,7 +36,7 @@ export const programPages: ProgramPageDef[] = [
         id: "infant-ages",
         question: "What ages are in the infant program?",
         answer:
-          "Our infant classroom serves children from 6 weeks through 15 months, with care focused on secure relationships, sensory play, and early development.",
+          "Our infant classroom serves children from birth through 15 months, with care focused on secure relationships, sensory play, and early development.",
       },
       {
         id: "infant-curriculum",

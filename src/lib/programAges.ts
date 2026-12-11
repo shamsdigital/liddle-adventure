@@ -7,7 +7,7 @@ export function programAgeYears(program: Program): {
 } {
   switch (program.slug) {
     case "infant":
-      return { min: 0.12, max: 1.25 }; // 6 weeks
+      return { min: 0, max: 1.25 }; // from birth (client 2026-12-11)
     case "wobbler":
       return { min: 1.33, max: 1.92 };
     case "toddler":

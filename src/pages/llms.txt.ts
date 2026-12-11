@@ -22,10 +22,10 @@ export const GET: APIRoute = () => {
 
   const body = `# ${brand.name}
 
-> Licensed child day center (daycare, preschool, Pre-K, before and after school care, summer camp) in Hillsville, Carroll County, Virginia, for children 6 weeks through 12 years. Open Monday–Friday, 6 AM–6 PM, at 564 Industrial Park Drive.
+> Licensed child day center (daycare, preschool, Pre-K, before and after school care, summer camp) in Hillsville, Carroll County, Virginia, for children from birth through 12 years. Open Monday–Friday, 6 AM–6 PM, at 564 Industrial Park Drive.
 
 ## Summary
-${brand.name} provides early learning and childcare for children from 6 weeks through 12 years at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
+${brand.name} provides early learning and childcare for children from birth through 12 years at ${brand.address.street}, ${brand.address.city}, ${brand.address.region} ${brand.address.postalCode}. Phone: ${brand.phone}. Email: ${brand.email}.
 
 ## Area served
 Hillsville and Carroll County, Virginia.

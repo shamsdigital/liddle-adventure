@@ -60,18 +60,18 @@ export const imageUrls = {
 export const programs = [
   {
     slug: "infant",
-    age: "6 weeks–15 months",
+    age: "Birth–15 months",
     title: "Infant Care",
     shortTitle: "Infant",
     curriculum: "Frog Street Infant",
     image: siteImages.programInfant,
     href: "/programs/infant-care",
     showOnHome: true,
-    tagline: "Infant care from 6\u00a0weeks in Hillsville",
+    tagline: "Infant care from birth in Hillsville",
     summary:
       "Infant daycare with Frog Street Infant, sensory play, tummy time, and routines.",
     description:
-      "Our infant daycare program welcomes babies from 6\u00a0weeks and builds strong, secure relationships while supporting early development through play and care. With Frog Street Infant, teachers guide babies through tummy time, mirror play, and baby sign language, nurturing physical, cognitive, language and social-emotional growth every day.",
+      "Our infant daycare program welcomes babies from birth and builds strong, secure relationships while supporting early development through play and care. With Frog Street Infant, teachers guide babies through tummy time, mirror play, and baby sign language, nurturing physical, cognitive, language and social-emotional growth every day.",
   },
   {
     slug: "wobbler",
@@ -288,7 +288,7 @@ export const pages = {
     path: "/",
     title: "Daycare & Preschool in Hillsville, VA | Liddle Adventures",
     description:
-      "Licensed daycare and preschool in Hillsville, Carroll County, Virginia. Ages 6 weeks–12 years, open Mon–Fri 6 AM–6 PM. Book a tour: (276) 728-5793.",
+      "Licensed daycare and preschool in Hillsville, Carroll County, Virginia. Ages birth–12 years, open Mon–Fri 6 AM–6 PM. Book a tour: (276) 728-5793.",
   },
   team: {
     path: "/our-team",
@@ -306,13 +306,13 @@ export const pages = {
     path: "/programs",
     title: "Infant Care, Preschool & Pre-K in Hillsville, VA",
     description:
-      "Infant care from 6 weeks, toddler, preschool and Pre-K, plus before and after school and summer camp for ages 5–12 in Hillsville, Carroll County, Virginia.",
+      "Infant care from birth, toddler, preschool, and Pre-K, plus before and after school and summer camp for ages 5–12 in Hillsville, Carroll County, Virginia.",
   },
   registration: {
     path: "/enroll",
     title: "Book a Daycare Tour & Enroll | Hillsville, VA",
     description:
-      "Book a tour of Liddle Adventures Learning Academy in Hillsville, VA, then register online. Ages 6 weeks–12 years. See what to prepare before you enroll.",
+      "Book a tour of Liddle Adventures Learning Academy in Hillsville, VA, then register online. Ages birth–12 years. See what to prepare before you enroll.",
   },
   contact: {
     path: "/contact",

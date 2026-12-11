@@ -8,7 +8,7 @@ export const homeFaqs: FaqItem[] = [
     id: "ages",
     question: "What ages does Liddle Adventures accept?",
     answer:
-      "Liddle Adventures Learning Academy cares for children from 6 weeks through 12 years in Hillsville, Virginia, with infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer camp programs.",
+      "Liddle Adventures Learning Academy cares for children from birth through 12 years in Hillsville, Virginia, with infant, wobbler, toddler, preschool, Pre-K, before and after school, and summer camp programs.",
   },
   {
     id: "location",
@@ -49,6 +49,6 @@ export const enrollFaqs: FaqItem[] = [
     id: "enroll-ages",
     question: "What ages can I register?",
     answer:
-      "Registration is open for programs from 6 weeks through age 12, depending on current classroom availability.",
+      "Registration is open for programs from birth through age 12, depending on current classroom availability.",
   },
 ];
