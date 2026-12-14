@@ -1,112 +1,80 @@
 ---
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import BookOpen from "@lucide/astro/icons/book-open";
-import FlaskConical from "@lucide/astro/icons/flask-conical";
-import PencilRuler from "@lucide/astro/icons/pencil-ruler";
-import Sprout from "@lucide/astro/icons/sprout";
-import CTASection from "../components/CTASection.astro";
+import { Image } from "astro:assets";
+import CtaBand from "../components/CtaBand.astro";
 import PageHero from "../components/PageHero.astro";
-import OptimizedImage from "../components/OptimizedImage.astro";
 import { siteImages } from "../data/images";
 import { curriculums, pages } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.curriculums;
-const icons = [Sprout, FlaskConical, BookOpen, PencilRuler];
 
 function curriculumId(title: string) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 ---
 
-<BaseLayout
-  title={page.title}
-  description={page.description}
-  path={page.path}
-  breadcrumbName="Curriculums"
->
+<BaseLayout title={page.title} description={page.description} path={page.path} breadcrumbName="Curriculums">
   <PageHero
-    eyebrow="Frog Street, STREAMin3, VKRP, and PALS-K in Hillsville"
-    title="Frog Street & VKRP curriculum"
-    body="Liddle Adventures Learning Academy pairs Frog Street with VKRP, helping children in Hillsville grow at every stage on the way to kindergarten readiness."
-    accent="yellow"
+    title="Frog Street & VKRP Curriculum"
+    lead="Liddle Adventures Learning Academy pairs Frog Street with VKRP, helping children in Hillsville grow at every stage on the way to kindergarten readiness."
     image={siteImages.rhythm}
     cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
   />
-  <section class="curriculum-intro container">
-    <div class="curriculum-intro-copy tone-2">
-      <div class="curriculum-intro-visual">
-        <span class="blob blob-a"></span>
-        <span class="blob blob-b"></span>
-        <span class="blob blob-c"></span>
-        <OptimizedImage
-          src={siteImages.hero}
-          alt="A teacher sharing a storybook with a child at Liddle Adventures Learning Academy in Hillsville, VA"
-          width={520}
-          height={390}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="curriculum-intro-text">
-        <span class="eyebrow">Learning with purpose</span>
-        <h2>A partnership around your child's growth.</h2>
-        <p>
-          We share our curriculum with families through clear communication and real excitement for each child's growth. Regular updates and feedback keep parents involved and reassured that their child is in an educational daycare with structured early learning every day.
-        </p>
-        <p>
-          It is all about building a partnership with our parents, where their
-          input and engagement are welcomed and valued.
-        </p>
-        <div class="programs-intro-pills">
-          <span>Clear communication</span>
-          <span>Child's growth</span>
-          <span>Family partnership</span>
+
+  <section class="site-section bg-white">
+    <div class="site-container">
+      <div class="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
+        <div class="flex flex-col justify-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-dark">Learning with purpose</p>
+          <h2 class="mt-3 text-3xl font-bold text-plum md:text-4xl">A partnership around your child's growth.</h2>
+          <p class="mt-4 text-lg leading-relaxed text-gray-800">
+            We share our curriculum with families through clear communication and real excitement for each child's growth. Regular updates and feedback keep parents involved and reassured that their child is in an educational daycare with structured early learning every day.
+          </p>
+          <p class="mt-3 text-lg leading-relaxed text-gray-800">
+            It is all about building a partnership with our parents, where their input and engagement are welcomed and valued.
+          </p>
+        </div>
+        <div class="relative min-h-[320px] w-full overflow-hidden rounded-xl sm:min-h-[400px]">
+          <Image
+            src={siteImages.hero}
+            alt="A teacher sharing a storybook with a child at Liddle Adventures Learning Academy in Hillsville, VA"
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
         </div>
       </div>
     </div>
   </section>
-  <section class="curriculum-list-section">
-    <div class="container curriculum-grid">
-      {
-        curriculums.map((item, index) => {
-          const Icon = icons[index];
-          return (
-            <article
-              class={`participating-card tone-${index}`}
-              id={curriculumId(item.title)}
-            >
-              <a
-                class="participating-card-link"
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div class="participating-visual" aria-hidden="true">
-                  <span class="blob blob-a"></span>
-                  <span class="blob blob-b"></span>
-                  <span class="blob blob-c"></span>
-                  <div class="participating-icon">
-                    <Icon size={48} stroke-width={1.8} />
-                  </div>
-                </div>
-                <div class="participating-card-body">
-                  <span class="eyebrow">{item.eyebrow}</span>
-                  <h2>{item.title}</h2>
-                  <p>{item.description}</p>
-                  <span class="participating-cta">
-                    Learn more <ArrowUpRight size={20} />
-                  </span>
-                </div>
+
+  <section class="site-section bg-cream" aria-labelledby="curricula-heading">
+    <div class="site-container">
+      <div class="mb-10 text-center md:mb-12">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold-dark">Thoughtful by design</p>
+        <h2 id="curricula-heading" class="mt-3 text-3xl font-bold text-plum md:text-4xl">Many ways to wonder. One caring approach.</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          curriculums.map((item) => (
+            <article id={curriculumId(item.title)} class="site-card flex scroll-mt-36 flex-col">
+              <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-plum text-gold" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg>
+              </div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-dark">{item.eyebrow}</p>
+              <h3 class="mt-2 text-2xl font-bold text-plum">{item.title}</h3>
+              <p class="mt-3 flex-1 text-base leading-relaxed text-gray-800">{item.description}</p>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex min-h-6 items-center gap-1 text-sm font-semibold text-plum hover:text-gold-dark">
+                Learn more about {item.title} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
               </a>
             </article>
-          );
-        })
-      }
+          ))
+        }
+      </div>
     </div>
   </section>
-  <CTASection />
+
+  <CtaBand />
 </BaseLayout>

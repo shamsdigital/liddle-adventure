@@ -37,3 +37,12 @@ export const teamImages: Record<string, ImageMetadata> = {
   "christian-quintero.jpg": christianQuintero,
   "hope-quintero.jpg": hopeQuintero,
 };
+
+/** Home hero slides: slide 0 is the LCP image (index.astro preloads the same widths/format). */
+export const heroSlideImages: ImageMetadata[] = [
+  siteImages.hero,
+  siteImages.carousel2,
+  siteImages.carousel3,
+  siteImages.carousel4,
+];
+export const heroSlideWidths = [640, 960, 1280, 1920];

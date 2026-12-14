@@ -1,84 +1,92 @@
 ---
-import Clock from "@lucide/astro/icons/clock";
-import Mail from "@lucide/astro/icons/mail";
-import MapPin from "@lucide/astro/icons/map-pin";
-import Phone from "@lucide/astro/icons/phone";
-import ExternalLinkLabel from "./ExternalLinkLabel.astro";
-import LogoMark from "./LogoMark.astro";
 import { brand, navItems } from "../data/site";
+import SiteLogo from "./SiteLogo.astro";
 
 const year = new Date().getFullYear();
-const { address } = brand;
+const quickLinks = [...navItems.slice(1), { label: "Book a Liddle Adventures tour", href: "/enroll#tour" }];
+const pin = "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0";
+const phone = "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z";
 ---
 
-<footer class="lx-footer">
-  <div class="container lx-footer-grid">
-    <div class="lx-footer-brand">
-      <a href="/" class="brand-lockup lx-footer-lockup" aria-label={`${brand.name} home`}>
-        <span class="brand-mark"><LogoMark /></span>
-        <span class="brand-type"
-          ><strong>Liddle</strong><span>Adventures</span><small>Learning Academy</small></span
-        >
-      </a>
-      <p>
-        At Liddle Adventures Learning Academy, we create a nurturing,
-        stimulating, and welcoming learning environment for all children.
-      </p>
-      <a
-        class="lx-social"
-        href={brand.facebookUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-analytics-event="click_social"
-        aria-label="Liddle Adventures on Facebook (opens in a new tab)"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-      </a>
-    </div>
-
-    <div>
-      <h2 class="lx-footer-heading">Quick links</h2>
-      <ul class="lx-footer-links">
-        {
-          navItems.slice(1).map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))
-        }
-        <li><a href="/enroll#tour" data-analytics-event="click_tour">Book a tour</a></li>
-      </ul>
-      <h2 class="lx-footer-heading">Contact information</h2>
-      <ul class="lx-footer-contact">
-        <li>
-          <MapPin size={20} aria-hidden="true" />
-          <a href={brand.placesUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
-            >{address.street}<br />{address.city}, {address.region} {address.postalCode}<ExternalLinkLabel /></a
+<footer class="bg-gradient-to-br from-plum to-footer-deep text-white">
+  <div class="site-container py-12">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div>
+        <a href="/" class="brand-logo-offset mb-4 flex items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label={`${brand.name} home`}>
+          <SiteLogo />
+        </a>
+        <p class="mb-4 text-gray-300">
+          At Liddle Adventures Learning Academy, we create a nurturing, stimulating, and welcoming learning environment for all children.
+        </p>
+        <p class="mb-4">
+          <span class="inline-flex rounded-full border-2 border-gold bg-gold/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold">
+            Serving Hillsville &amp; Carroll County
+          </span>
+        </p>
+        <div class="flex gap-4">
+          <a
+            href={brand.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-plum transition-colors hover:bg-gold-hover"
+            aria-label="Liddle Adventures on Facebook (opens in a new tab)"
           >
-        </li>
-        <li>
-          <Phone size={20} aria-hidden="true" />
-          <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
-        </li>
-        <li>
-          <Mail size={20} aria-hidden="true" />
-          <a href={brand.emailHref} data-analytics-event="click_email">{brand.email}</a>
-        </li>
-      </ul>
-    </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <button type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-plum transition-colors hover:bg-gold-hover" onclick="window.print()" aria-label="Print page">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
 
-    <div>
-      <h2 class="lx-footer-heading">Child care hours</h2>
-      <div class="lx-footer-hours">
-        <Clock size={20} aria-hidden="true" />
-        <div>
-          <p class="lx-strong">{brand.hoursDays}</p>
-          <p>{brand.hoursTime}</p>
-          <p class="lx-note">We look forward to meeting your family.</p>
+      <div>
+        <h2 class="mb-4 text-xl font-semibold text-gold">Quick Links</h2>
+        <ul class="mb-6 space-y-2 text-gray-300">
+          {
+            quickLinks.map((link) => (
+              <li>
+                <a href={link.href} class="inline-flex min-h-6 transition-colors hover:text-gold">{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <h2 class="mb-4 text-xl font-semibold text-gold">Contact Information</h2>
+        <div class="space-y-3 text-gray-300">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-1 shrink-0 text-gold" aria-hidden="true"><path d={pin}/><circle cx="12" cy="10" r="3"/></svg>
+            <address class="not-italic">
+              <p>{brand.address.street}</p>
+              <p>{brand.address.city}, {brand.address.region} {brand.address.postalCode}</p>
+            </address>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-gold" aria-hidden="true"><path d={phone}/></svg>
+            <a href={brand.phoneHref} class="inline-flex min-h-6 transition-colors hover:text-gold" data-analytics-event="click_call">{brand.phone}</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-gold" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href={brand.emailHref} class="inline-flex min-h-6 break-all transition-colors hover:text-gold" data-analytics-event="click_email">{brand.email}</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="mb-4 text-xl font-semibold text-gold">Child Care Hours</h2>
+        <div class="flex items-start gap-3 text-gray-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-1 shrink-0 text-gold" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <p class="font-medium">{brand.hoursDays}</p>
+            <p>{brand.hoursTime}</p>
+            <p class="mt-3 text-sm">Closed weekends and on <a href="/enroll#holiday-closures" class="underline decoration-gold underline-offset-2 hover:text-gold">10 holidays</a>.</p>
+            <p class="mt-3 text-sm italic">We look forward to meeting your family!</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="container lx-footer-bottom">
-    <span>&copy; {year} {brand.name}. All rights reserved.</span>
-    <a href="/privacy">Privacy</a>
+
+    <div class="mt-8 flex flex-col items-center justify-center gap-2 border-t border-white/15 pt-8 text-center text-sm text-gray-400 sm:flex-row sm:gap-4">
+      <p>&copy; {year} {brand.name}. All rights reserved.</p>
+      <a href="/privacy" class="inline-flex min-h-6 items-center hover:text-gold">Privacy</a>
+    </div>
   </div>
 </footer>

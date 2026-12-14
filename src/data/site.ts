@@ -67,6 +67,15 @@ export const holidayClosures = [
 /** "A, B, and C" for the holiday list in running text. */
 export const holidayClosuresText = `${holidayClosures.slice(0, -1).join(", ")}, and ${holidayClosures.at(-1)}`;
 
+/** Enrollment checklist (from the current enroll page; client-approved wording). */
+export const enrollmentChecklist = [
+  "Birth Certificate Copy",
+  "Immunization / Well Child Visit Copy",
+  "School Entrance Health Form",
+  "Medication Consent Form",
+  "Registration Fee",
+];
+
 export const weatherClosings = [
   { label: "WDBJ7 Closings & Delays", url: "https://www.wdbj7.com/weather/closings/" },
   { label: "WSLS 10 School Closings", url: "https://www.wsls.com/school-closings/" },

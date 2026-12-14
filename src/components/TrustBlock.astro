@@ -1,0 +1,55 @@
+---
+import { brand } from "../data/site";
+
+const items = [
+  {
+    icon: "shield",
+    title: "Licensed child day center",
+    body: "State-licensed child care in Hillsville, Carroll County, Virginia",
+  },
+  {
+    icon: "clock",
+    title: `Open ${brand.hoursShort}`,
+    body: `Full-day care at ${brand.address.street}, ${brand.address.city}`,
+  },
+  {
+    icon: "book",
+    title: "Frog Street curriculum",
+    body: "Research-based learning from infant care through school age",
+  },
+];
+---
+
+<section class="site-strip border-y border-plum/10 bg-cream" aria-labelledby="trust-heading">
+  <div class="site-container">
+    <h2 id="trust-heading" class="sr-only">Why families trust Liddle Adventures</h2>
+    <ul class="flex flex-col md:flex-row md:divide-x md:divide-plum/15">
+      {
+        items.map((item, i) => (
+          <li
+            class:list={[
+              "flex flex-1 items-start gap-4 px-2 py-2 sm:px-4",
+              i > 0 && "mt-5 border-t border-plum/10 pt-5 md:mt-0 md:border-t-0 md:pt-2",
+            ]}
+          >
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-plum text-gold" aria-hidden="true">
+              {item.icon === "shield" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>
+              )}
+              {item.icon === "clock" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+              )}
+              {item.icon === "book" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg>
+              )}
+            </div>
+            <div class="min-w-0 text-left">
+              <p class="text-base font-bold text-plum sm:text-lg">{item.title}</p>
+              <p class="mt-1 text-sm text-gray-800">{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

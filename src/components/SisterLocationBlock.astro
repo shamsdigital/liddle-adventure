@@ -1,44 +1,43 @@
 ---
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import MapPin from "@lucide/astro/icons/map-pin";
-import Phone from "@lucide/astro/icons/phone";
-import ExternalLinkLabel from "./ExternalLinkLabel.astro";
 import { brand, sisterLocation } from "../data/site";
+
+const pin = "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0";
+const phone = "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z";
 ---
 
-<section class="lx-locations" aria-labelledby="locations-heading">
-  <div class="container">
-    <h2 id="locations-heading">Our locations</h2>
-    <div class="lx-locations-grid">
-      <div class="lx-location-card">
-        <h3>{brand.name}</h3>
-        <p class="lx-location-sub">Hillsville, Carroll County, Virginia</p>
-        <p class="lx-location-row">
-          <MapPin size={18} aria-hidden="true" />
-          <a href={brand.placesUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
-            >{brand.address.street}<br />{brand.address.city}, {brand.address.region} {brand.address.postalCode}<ExternalLinkLabel /></a
-          >
-        </p>
-        <p class="lx-location-row">
-          <Phone size={18} aria-hidden="true" />
-          <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
-        </p>
+<section class="border-t border-gold/30 bg-gradient-to-br from-footer-deep to-plum text-white" aria-labelledby="locations-heading">
+  <div class="site-container py-10">
+    <h2 id="locations-heading" class="mb-6 text-center text-2xl font-bold text-gold sm:text-left">Our Locations</h2>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+        <h3 class="mb-3 text-lg font-semibold text-gold">{brand.name}</h3>
+        <div class="space-y-2 text-sm text-gray-200">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"><path d={pin}/><circle cx="12" cy="10" r="3"/></svg>
+            <address class="not-italic">
+              {brand.address.street}<br />
+              {brand.address.city}, {brand.address.region} {brand.address.postalCode}
+            </address>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-gold" aria-hidden="true"><path d={phone}/></svg>
+            <a href={brand.phoneHref} class="inline-flex min-h-6 transition-colors hover:text-gold" data-analytics-event="click_call">{brand.phone}</a>
+          </div>
+        </div>
       </div>
-      <div class="lx-location-card">
-        <h3>{sisterLocation.name}</h3>
-        <p class="lx-location-sub">Sister location, {sisterLocation.address.city}, VA</p>
-        <p class="lx-location-row">
-          <MapPin size={18} aria-hidden="true" />
-          <a href={sisterLocation.mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="click_directions"
-            >{sisterLocation.address.street}<br />{sisterLocation.address.city}, {sisterLocation.address.region} {sisterLocation.address.postalCode}<ExternalLinkLabel /></a
-          >
-        </p>
-        <p class="lx-location-row">
-          <ArrowUpRight size={18} aria-hidden="true" />
-          <a href={sisterLocation.url} target="_blank" rel="noopener noreferrer" data-analytics-event="click_sister_location"
-            >Visit {sisterLocation.shortName}<ExternalLinkLabel /></a
-          >
-        </p>
+
+      <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+        <h3 class="mb-3 text-lg font-semibold text-gold">{sisterLocation.name}</h3>
+        <p class="mb-3 text-sm text-gray-300">Sister location — {sisterLocation.address.city}, {sisterLocation.address.region}</p>
+        <div class="space-y-2 text-sm text-gray-200">
+          <p class="text-gray-300">Visit their website for directions and contact details.</p>
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <a href={sisterLocation.url} class="inline-flex min-h-6 break-all transition-colors hover:text-gold" rel="noopener noreferrer">
+              {sisterLocation.url.replace(/^https?:\/\/(www\.)?/, "")}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

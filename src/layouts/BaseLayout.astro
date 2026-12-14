@@ -1,6 +1,5 @@
 ---
 import Analytics from "../components/Analytics.astro";
-import AtAGlance from "../components/AtAGlance.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import SisterLocationBlock from "../components/SisterLocationBlock.astro";
 import StickyCallCTA from "../components/StickyCallCTA.astro";
@@ -20,7 +19,7 @@ interface Props {
   faq?: FaqItem[];
   noIndex?: boolean;
   pageType?: "WebPage" | "ContactPage" | "AboutPage";
-  hideGlance?: boolean;
+  hideSisterLocations?: boolean;
 }
 
 const {
@@ -32,9 +31,8 @@ const {
   faq,
   noIndex = false,
   pageType = "WebPage",
-  hideGlance = false,
+  hideSisterLocations = false,
 } = Astro.props;
-const showGlance = path !== "/" && !hideGlance;
 const graph = await buildPageGraph({
   path,
   title,
@@ -47,7 +45,7 @@ const graph = await buildPageGraph({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <BaseHead
       title={title}
@@ -59,9 +57,9 @@ const graph = await buildPageGraph({
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
-  <body>
+  <body class="has-sticky-call">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="site-frame">
+    <div class="min-h-screen bg-white">
       <Header />
       {
         breadcrumbName && (
@@ -74,14 +72,7 @@ const graph = await buildPageGraph({
       <main id="main-content">
         <slot />
       </main>
-      {
-        showGlance && (
-          <div class="container lx-glance-wrap">
-            <AtAGlance variant="footer" />
-          </div>
-        )
-      }
-      <SisterLocationBlock />
+      {!hideSisterLocations && <SisterLocationBlock />}
       <Footer />
       <StickyCallCTA />
     </div>

@@ -1,0 +1,125 @@
+---
+import { Image } from "astro:assets";
+import { heroSlideImages, heroSlideWidths } from "../data/images";
+import { brand } from "../data/site";
+---
+
+<section class="home-hero relative isolate overflow-hidden bg-plum-deep sm:min-h-screen" data-home-hero>
+  <div class="home-hero-slides absolute inset-0" aria-hidden="true">
+    {
+      heroSlideImages.map((src, index) => (
+        <Image
+          src={src}
+          alt=""
+          widths={heroSlideWidths}
+          sizes="100vw"
+          format="webp"
+          quality={index === 0 ? 70 : 75}
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : "auto"}
+          decoding="async"
+          class:list={[
+            "home-hero-slide absolute inset-0 h-full w-full object-cover object-[center_38%] sm:object-center",
+            index === 0 && "is-active",
+          ]}
+          data-slide-index={index}
+        />
+      ))
+    }
+  </div>
+  <div class="home-hero-scrim absolute inset-0" aria-hidden="true"></div>
+
+  <div class="home-hero-copy relative z-10 flex min-h-[calc(100svh-12.5rem)] items-end sm:min-h-[calc(100vh-4.5rem)] sm:items-center sm:pt-6">
+    <div class="site-container w-full pb-16 text-left sm:pb-0">
+      <div class="brand-logo-offset max-w-3xl">
+        <div class="mb-2.5 flex items-center gap-3 sm:mb-4">
+          <div class="h-1 w-10 rounded-full bg-gold sm:w-12" aria-hidden="true"></div>
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold sm:text-sm sm:tracking-widest">{brand.shortName}</span>
+        </div>
+        <h1 class="mb-2 text-balance text-left text-[1.7rem] font-bold leading-[1.12] tracking-tight text-white sm:mb-4 sm:text-3xl sm:leading-tight md:text-5xl lg:text-6xl">
+          Daycare &amp; Preschool in Hillsville, VA
+        </h1>
+        <h2 class="mb-2.5 max-w-md text-balance text-base font-semibold leading-snug text-gold sm:mb-5 sm:max-w-none sm:text-2xl lg:text-3xl">
+          Unlocking curiosity every day
+        </h2>
+        <p class="mb-5 max-w-md text-sm leading-relaxed text-white/90 sm:mb-8 sm:max-w-xl sm:text-lg sm:text-gray-100">
+          Liddle Adventures Learning Academy is a licensed child care center at 564 Industrial Park Drive in Hillsville, Carroll County, Virginia, for children from birth to 12 years, open Mon–Fri, 6&nbsp;AM–6&nbsp;PM.
+        </p>
+        <div class="home-hero-actions flex flex-col gap-2.5 sm:flex-row sm:gap-4">
+          <a href="/enroll#tour" class="btn-action-gold shadow-lg sm:hidden" data-analytics-event="click_tour">Schedule a Tour</a>
+          <a href="/programs" class="btn-action-hero-outline sm:hidden">Explore Programs</a>
+          <a href={brand.phoneHref} class="btn-action-gold hidden shadow-lg hover:bg-white sm:inline-flex" data-analytics-event="click_call">Call Us Today</a>
+          <a href="/our-team" class="btn-action-hero-outline hidden sm:inline-flex">About Liddle Adventures</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-hero-controls">
+    <button type="button" class="home-hero-prev min-h-6 min-w-6 rounded-full border border-white/40 bg-black/35 p-2 text-white backdrop-blur-sm transition hover:bg-black/55" aria-label="Previous hero slide">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <div class="flex gap-1" role="tablist" aria-label="Hero background slides">
+      {
+        heroSlideImages.map((_, index) => (
+          <button
+            type="button"
+            class:list={["home-hero-dot flex h-6 w-6 items-center justify-center rounded-full", index === 0 && "is-active"]}
+            data-slide-to={index}
+            role="tab"
+            aria-label={`Show slide ${index + 1}`}
+            aria-selected={index === 0 ? "true" : "false"}
+          >
+            <span class="home-hero-dot-visual h-2.5 w-2.5 rounded-full border border-white/60 bg-white/30" aria-hidden="true" />
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="home-hero-next min-h-6 min-w-6 rounded-full border border-white/40 bg-black/35 p-2 text-white backdrop-blur-sm transition hover:bg-black/55" aria-label="Next hero slide">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function initHeroSlider() {
+      var root = document.querySelector("[data-home-hero]");
+      if (!root) return;
+      var slides = Array.prototype.slice.call(root.querySelectorAll(".home-hero-slide"));
+      var dots = Array.prototype.slice.call(root.querySelectorAll(".home-hero-dot"));
+      var prev = root.querySelector(".home-hero-prev");
+      var next = root.querySelector(".home-hero-next");
+      if (!slides.length) return;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var index = 0;
+      var timer;
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach(function (el, n) { el.classList.toggle("is-active", n === index); });
+        dots.forEach(function (el, n) {
+          el.classList.toggle("is-active", n === index);
+          el.setAttribute("aria-selected", n === index ? "true" : "false");
+        });
+      }
+      function start() {
+        clearInterval(timer);
+        if (reduce) return;
+        timer = setInterval(function () { show(index + 1); }, 3000);
+      }
+      if (prev) prev.addEventListener("click", function () { show(index - 1); start(); });
+      if (next) next.addEventListener("click", function () { show(index + 1); start(); });
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          var to = Number(dot.getAttribute("data-slide-to"));
+          if (!isNaN(to)) show(to);
+          start();
+        });
+      });
+      show(0);
+      start();
+    }
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(initHeroSlider);
+    else window.addEventListener("load", initHeroSlider);
+  })();
+</script>

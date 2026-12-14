@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+import { siteImages } from "../data/images";
+
+/** Header/footer logo: h-20 → 80px display, 160px asset for 2×. The badge already carries the name. */
+---
+
+<Image
+  src={siteImages.logo}
+  alt=""
+  width={80}
+  height={80}
+  densities={[1, 2]}
+  loading="eager"
+  decoding="async"
+  class="h-20 w-20 rounded-full bg-white transition-transform hover:scale-105"
+/>

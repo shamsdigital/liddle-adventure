@@ -1,50 +1,49 @@
 ---
+/** Tykes inner-page banner: photo, purple scrim, white wave. */
+import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import OptimizedImage from "./OptimizedImage.astro";
+import WaveDivider from "./WaveDivider.astro";
 
 interface Props {
-  eyebrow: string;
   title: string;
-  body?: string;
-  accent?: "yellow" | "coral" | "blue";
-  image?: ImageMetadata;
+  lead: string;
+  image: ImageMetadata;
+  /** object-position classes for the photo */
+  position?: string;
+  /** Long lead text wraps instead of staying on one line */
+  wrapLead?: boolean;
   cta?: { label: string; href: string; event?: string };
 }
 
-const { eyebrow, title, body, accent = "yellow", image, cta } = Astro.props;
+const { title, lead, image, position = "object-[center_40%] sm:object-center", wrapLead = true, cta } = Astro.props;
 ---
 
-<section class:list={["page-hero", "lx-banner", `accent-${accent}`, { "has-image": image }]}>
-  {
-    image && (
-      <OptimizedImage
-        src={image}
-        alt=""
-        width={1600}
-        height={900}
-        widths={[640, 960, 1280, 1600]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="lx-banner-img"
-      />
-    )
-  }
-  <div class="lx-banner-scrim" aria-hidden="true"></div>
-  <div class="container lx-banner-inner">
-    <span class="eyebrow">{eyebrow}</span>
-    <h1>{title}</h1>
-    {body && <p>{body}</p>}
-    {
-      cta && (
-        <a class="button lx-banner-cta" href={cta.href} data-analytics-event={cta.event}>
-          {cta.label}
-        </a>
-      )
-    }
+<section class="page-hero relative h-[24rem] overflow-hidden bg-plum sm:h-[400px]">
+  <Image
+    src={image}
+    alt=""
+    widths={[640, 960, 1280, 1600]}
+    sizes="100vw"
+    format="webp"
+    quality={70}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class:list={["absolute inset-0 h-full w-full object-cover", position]}
+  />
+  <div class="page-hero-scrim absolute inset-0" aria-hidden="true"></div>
+  <div class="site-container relative z-10 flex h-full items-end pb-14 sm:items-center sm:pb-8">
+    <div class="brand-logo-offset max-w-3xl text-white">
+      <h1 class="mb-2 text-[2rem] font-bold leading-none tracking-tight sm:mb-4 sm:text-5xl sm:leading-tight lg:text-6xl">{title}</h1>
+      <p class={wrapLead ? "page-hero-lead-wrap" : "page-hero-lead"}>{lead}</p>
+      {
+        cta && (
+          <a href={cta.href} class="btn-action-gold mt-4 sm:mt-6" data-analytics-event={cta.event}>
+            {cta.label}
+          </a>
+        )
+      }
+    </div>
   </div>
-  <svg class="lx-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"
-    ><path d="M0 34c160 22 320 26 480 12S800 4 960 8s320 30 480 26v26H0z"></path></svg
-  >
+  <div class="absolute bottom-0 left-0 right-0" aria-hidden="true"><WaveDivider /></div>
 </section>
-

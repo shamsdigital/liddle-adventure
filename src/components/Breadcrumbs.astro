@@ -1,16 +1,30 @@
 ---
+/** Visual trail only; the BreadcrumbList lives in the page's JSON-LD graph. */
 interface Props {
   current: string;
   parent?: { label: string; href: string };
 }
 
 const { current, parent } = Astro.props;
+const trail = [{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label: current }];
 ---
 
-<nav class="lx-breadcrumbs" aria-label="Breadcrumb">
-  <ol class="container">
-    <li><a href="/">Home</a></li>
-    {parent && <li><a href={parent.href}>{parent.label}</a></li>}
-    <li><span aria-current="page">{current}</span></li>
+<nav class="site-container py-2 text-sm sm:py-3" aria-label="Breadcrumb">
+  <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-gray-800">
+    {
+      trail.map((crumb, index) => {
+        const isLast = index === trail.length - 1;
+        return (
+          <li class="flex items-center gap-2">
+            {isLast || !("href" in crumb) ? (
+              <span class="font-medium text-plum" aria-current="page">{crumb.label}</span>
+            ) : (
+              <a href={crumb.href} class="inline-flex min-h-6 items-center transition-colors hover:text-plum">{crumb.label}</a>
+            )}
+            {!isLast && <span class="text-gray-400" aria-hidden="true">/</span>}
+          </li>
+        );
+      })
+    }
   </ol>
 </nav>

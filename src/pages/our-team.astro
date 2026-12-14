@@ -1,81 +1,161 @@
 ---
-import OptimizedImage from "../components/OptimizedImage.astro";
-import CTASection from "../components/CTASection.astro";
+import { Image } from "astro:assets";
 import PageHero from "../components/PageHero.astro";
+import TrustBlock from "../components/TrustBlock.astro";
 import { siteImages } from "../data/images";
-import { pages, team } from "../data/site";
+import { brand, pages, programs, team, volunteerProgram } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = pages.team;
+
+const programHighlights = [
+  ...programs.map((p) => `${p.title} (${p.age}) with ${p.curriculum}`),
+  `${volunteerProgram.title} (${volunteerProgram.age})`,
+];
+
+const gallery = [
+  { image: siteImages.hero, caption: "Story time", alt: "A teacher sharing a storybook with a child at Liddle Adventures Learning Academy" },
+  { image: siteImages.rhythm, caption: "Creative play", alt: "Children painting together in a Liddle Adventures classroom" },
+  { image: siteImages.carousel2, caption: "Playground fun", alt: "A child swinging on the Liddle Adventures playground" },
+  { image: siteImages.carousel3, caption: "Exploring together", alt: "Children exploring and discovering together at Liddle Adventures" },
+  { image: siteImages.statement, caption: "Group outings", alt: "Children on a group outing with Liddle Adventures Learning Academy" },
+  { image: siteImages.playroom, caption: "Learning through play", alt: "A child playing and learning at Liddle Adventures Learning Academy" },
+];
 ---
 
-<BaseLayout
-  title={page.title}
-  description={page.description}
-  path={page.path}
-  breadcrumbName="About Us"
-  pageType="AboutPage"
->
+<BaseLayout title={page.title} description={page.description} path={page.path} breadcrumbName="About Us" pageType="AboutPage">
   <PageHero
-    eyebrow="The people behind the play"
-    title="Meet our Hillsville team"
-    body="The five leaders of Liddle Adventures Learning Academy, a licensed child day center in Hillsville, Virginia, from ownership to daily operations."
-    accent="coral"
+    title="About Us"
+    lead="Liddle Adventures, a licensed child day center in Hillsville"
+    wrapLead={false}
     image={siteImages.hero}
-    cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
+    position="object-[center_30%] sm:object-[center_35%]"
   />
-  <section class="team-section container">
-    <div class="team-intro">
-      <div class="team-intro-copy">
-        <span class="eyebrow">Leadership first</span>
-        <p>
-          At Liddle Adventures Learning Academy, our managers lead a safe,
-          nurturing, and enriching environment where every child can flourish.
+
+  <section class="site-section bg-white">
+    <div class="site-container">
+      <div class="mb-16 grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div class="flex flex-col justify-center">
+          <h2 class="mb-4 text-3xl font-bold text-gray-800">Who We Are</h2>
+          <p class="text-lg leading-relaxed text-gray-700">
+            Liddle Adventures Learning Academy is a licensed child day center offering daycare and preschool under one roof. Guided by our mission, vision, and values, we give every child a caring, safe, nurturing, and welcoming place to learn and grow.
+          </p>
+        </div>
+        <div class="flex flex-col justify-center">
+          <h2 class="mb-4 text-3xl font-bold text-gray-800">Our Approach</h2>
+          <p class="text-lg leading-relaxed text-gray-700">
+            As an educational daycare, we give children the tools they need for future happiness and success. Our programs blend a variety of educational approaches with hands-on, experiential learning, always putting each child’s needs first.
+          </p>
+          <p class="mt-4 text-xl font-semibold italic text-plum">Growing futures with heart, patience, and play.</p>
+        </div>
+      </div>
+
+      <div class="mb-16 rounded-2xl bg-gradient-to-br from-gold/10 to-plum/5 p-8 sm:p-12">
+        <h2 class="mb-6 text-3xl font-bold text-gray-800">Partnering With Families</h2>
+        <p class="mb-6 text-lg leading-relaxed text-gray-700">
+          We share our curriculum with families through clear communication and real excitement for each child's growth. Regular updates and feedback keep parents involved and reassured that their child is in an educational daycare with structured early learning every day.
+        </p>
+        <p class="text-lg font-medium leading-relaxed text-gray-700">
+          It is all about building a partnership with our parents, where their input and engagement are welcomed and valued.
         </p>
       </div>
-      <div class="team-intro-facts">
-        <div>
-          <strong>{team.length}</strong>
-          <span>Managers</span>
-        </div>
-        <div>
-          <strong>Birth–12 yrs</strong>
-          <span>Ages we serve</span>
-        </div>
-        <div>
-          <strong>Licensed</strong>
-          <span>Virginia child care</span>
+
+      <div class="mb-16">
+        <h2 class="mb-8 text-center text-3xl font-bold text-gray-800">Our Programs</h2>
+        <div class="flex flex-col gap-8 md:flex-row md:items-stretch">
+          <div class="flex flex-1 flex-col gap-4">
+            {
+              programHighlights.map((item) => (
+                <div class="flex items-start gap-3 rounded-lg bg-white p-4 shadow-md">
+                  <span class="font-bold text-plum" aria-hidden="true">✓</span>
+                  <p class="text-lg text-gray-700">{item}</p>
+                </div>
+              ))
+            }
+          </div>
+          <div class="relative min-h-[12rem] flex-1 overflow-hidden rounded-xl shadow-sm sm:min-h-[14rem] md:min-h-0">
+            <Image
+              src={siteImages.playroom}
+              alt="A child playing and learning at Liddle Adventures Learning Academy in Hillsville, VA"
+              widths={[480, 640, 960]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
         </div>
       </div>
-    </div>
-    <div class="team-grid">
-      {
-        team.map((member, index) => (
-          <article class={`participating-card team-card tone-${index % 4}`}>
-            <div class="participating-visual">
-              <span class="blob blob-a"></span>
-              <span class="blob blob-b"></span>
-              <span class="blob blob-c"></span>
-              <div class="team-photo">
-                <OptimizedImage
-                  src={member.image}
-                  alt={`${member.name}, ${member.role} at Liddle Adventures Learning Academy`}
-                  width={360}
-                  height={360}
-                  loading="lazy"
-                  sizes="(max-width: 720px) 92vw, 360px"
-                />
-              </div>
-            </div>
-            <div class="participating-card-body team-card-copy">
-              <span class="eyebrow">{member.role}</span>
-              <h2>{member.name}</h2>
-              <p>{member.bio}</p>
-            </div>
-          </article>
-        ))
-      }
+
+      <div class="mx-auto mb-16 flex max-w-3xl flex-col items-center justify-center rounded-2xl bg-gradient-to-r from-plum to-plum-light p-8 text-center text-white">
+        <h2 class="mb-4 text-2xl font-bold">Licensing &amp; Meal Program</h2>
+        <p class="text-lg leading-relaxed">
+          {brand.name} is a licensed child day center in Hillsville, Carroll County, Virginia. We also take part in the CACFP/USDA food program.
+        </p>
+      </div>
     </div>
   </section>
-  <CTASection compact />
+
+  <section class="site-section bg-gradient-to-br from-gold/10 to-plum/5">
+    <div class="site-container">
+      <h2 class="mb-4 text-center text-4xl font-bold text-plum">Meet Our Team</h2>
+      <p class="mx-auto mb-12 max-w-3xl text-center text-xl text-gray-700">
+        Our managers lead a safe, nurturing, and enriching environment where every child can flourish.
+      </p>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          team.map((member) => (
+            <article class="flex flex-col overflow-hidden rounded-3xl border border-plum/10 bg-white shadow-md transition-shadow hover:shadow-xl">
+              <div class="m-4 mb-0 aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
+                <Image
+                  src={member.image}
+                  alt={`${member.name}, ${member.role} at Liddle Adventures Learning Academy in Hillsville, VA`}
+                  widths={[400, 640, 800]}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  format="webp"
+                  class="h-full w-full object-cover object-top"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-6 pt-5">
+                <h3 class="text-xl font-bold text-plum">{member.name}</h3>
+                <p class="mt-1 text-sm font-semibold uppercase tracking-wide text-gold-dark">{member.role}</p>
+                <p class="mt-4 text-base leading-relaxed text-gray-800">{member.bio}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section bg-white">
+    <div class="site-container">
+      <h2 class="mb-12 text-center text-4xl font-bold text-gray-800">Our Facility Gallery</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          gallery.map((item) => (
+            <figure class="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[400, 640, 960]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                format="webp"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 font-semibold text-white">
+                {item.caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <TrustBlock />
 </BaseLayout>

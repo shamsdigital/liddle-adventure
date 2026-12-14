@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:8788",
-  "at": "2026-12-11T16:00:58.148Z",
+  "base": "http://127.0.0.1:8789",
+  "at": "2026-12-14T18:18:46.088Z",
   "pass": true,
   "results": [
     {
@@ -161,7 +161,7 @@
     {
       "check": "/_astro/* immutable",
       "ok": true,
-      "detail": "/_astro/_slug_.CKGih61U.css cache-control=public, max-age=31536000, immutable"
+      "detail": "/_astro/_slug_.Bt9OMMzk.css cache-control=public, max-age=31536000, immutable"
     }
   ]
 }

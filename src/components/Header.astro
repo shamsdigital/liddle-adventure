@@ -1,11 +1,6 @@
 ---
-import Clock from "@lucide/astro/icons/clock";
-import Mail from "@lucide/astro/icons/mail";
-import Menu from "@lucide/astro/icons/menu";
-import Phone from "@lucide/astro/icons/phone";
-import X from "@lucide/astro/icons/x";
-import LogoMark from "./LogoMark.astro";
 import { brand, navItems } from "../data/site";
+import SiteLogo from "./SiteLogo.astro";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -15,86 +10,130 @@ function isActive(href: string): boolean {
 }
 ---
 
-<div class="lx-topbar">
-  <div class="container lx-topbar-inner">
-    <div class="lx-topbar-contact">
-      <a href={brand.phoneHref} data-analytics-event="click_call" aria-label={`Call ${brand.phone}`}>
-        <Phone size={16} aria-hidden="true" />
-        <span class="lx-hide-sm">{brand.phone}</span>
-        <span class="lx-show-sm">Call</span>
+<div class="bg-plum px-2 py-1.5 text-white sm:px-4 sm:py-2">
+  <div class="site-container flex items-center justify-between gap-1.5 text-[11px] sm:gap-2 sm:text-sm">
+    <div class="flex min-w-0 items-center gap-3 sm:gap-6">
+      <a href={brand.phoneHref} class="flex min-h-6 shrink-0 items-center gap-1.5 transition-colors hover:text-gold" data-analytics-event="click_call" title={`Call ${brand.phone}`}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="max-sm:hidden">{brand.phone}</span>
+        <span class="font-semibold sm:hidden">Call</span>
       </a>
-      <a href={brand.emailHref} data-analytics-event="click_email" aria-label={`Email ${brand.email}`}>
-        <Mail size={16} aria-hidden="true" />
-        <span class="lx-hide-sm">{brand.email}</span>
-        <span class="lx-show-sm">Email</span>
+      <a href={brand.emailHref} class="flex min-h-6 min-w-0 items-center gap-1.5 transition-colors hover:text-gold" data-analytics-event="click_email" title={brand.email}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="hidden max-w-[9rem] truncate min-[400px]:inline sm:max-w-none">{brand.email}</span>
+        <span class="font-semibold min-[400px]:hidden">Email</span>
       </a>
     </div>
-    <p class="lx-topbar-hours"><Clock size={16} aria-hidden="true" /> {brand.hoursShort}</p>
+    <div class="shrink-0 text-right">
+      <span class="font-medium leading-snug text-white/95 sm:hidden">{brand.hoursShort}</span>
+      <span class="hidden font-medium leading-snug text-white/95 sm:inline">{brand.hoursDays}: {brand.hoursTime}</span>
+    </div>
   </div>
 </div>
 
-<header class="lx-header">
-  <div class="container lx-header-inner">
-    <div class="lx-brand">
-      <a href="/" class="brand-lockup" aria-label={`${brand.name} home`}>
-        <span class="brand-mark"><LogoMark /></span>
-        <span class="brand-type"
-          ><strong>Liddle</strong><span>Adventures</span><small>Learning Academy</small></span
-        >
+<header class="sticky top-0 z-50 bg-white shadow-md">
+  <div class="site-container">
+    <div class="flex flex-wrap items-center justify-between gap-2 py-3 sm:gap-3 sm:py-4">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="/" class="brand-logo-offset group flex shrink-0 items-center" aria-label={`${brand.name} home`}>
+          <SiteLogo />
+        </a>
+        <span class="hidden whitespace-nowrap rounded-full border-2 border-gold bg-gold/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-plum sm:inline-flex sm:text-sm" title={brand.name}>
+          {brand.areaLabel}
+        </span>
+      </div>
+
+      <nav class="hidden items-center gap-6 md:flex xl:gap-8" aria-label="Main">
+        {
+          navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  "group relative inline-flex items-center gap-1.5 pb-1 text-base transition-colors lg:text-lg",
+                  active ? "font-bold text-plum" : "font-medium text-gray-700 hover:text-plum",
+                ]}
+                aria-current={active ? "page" : undefined}
+              >
+                {active && <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />}
+                {item.label}
+                <span
+                  class:list={[
+                    "absolute -bottom-0.5 left-0 h-0.5 w-full origin-left bg-gold transition-transform",
+                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                  ]}
+                />
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <a
+        href={brand.phoneHref}
+        class="hidden items-center gap-2 rounded-full bg-gold px-5 py-2.5 font-semibold text-plum shadow-sm transition-colors hover:bg-gold-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 lg:inline-flex"
+        data-analytics-event="click_call"
+        title={`Call ${brand.phone}`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call us
       </a>
-      <span class="lx-area-pill">{brand.areaLabel}</span>
+
+      <button
+        type="button"
+        class="min-h-6 min-w-6 rounded-lg p-2 transition-colors hover:bg-gray-100 md:hidden"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open main menu"
+      >
+        <span class="menu-icon-open" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </span>
+        <span class="menu-icon-close hidden" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </span>
+      </button>
     </div>
-    <nav class="lx-nav" aria-label="Main">
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-gray-200 bg-white shadow-lg md:hidden">
+    <nav class="space-y-2 px-4 py-4" aria-label="Mobile">
       {
         navItems.map((item) => {
           const active = isActive(item.href);
           return (
-            <a href={item.href} class:list={[{ active }]} aria-current={active ? "page" : undefined}>
+            <a
+              href={item.href}
+              class:list={[
+                "block w-full rounded-lg px-4 py-3 font-medium transition-colors",
+                active ? "bg-gold font-bold text-plum" : "text-gray-700 hover:bg-gray-100",
+              ]}
+              aria-current={active ? "page" : undefined}
+            >
               {item.label}
             </a>
           );
         })
       }
     </nav>
-    <a href={brand.phoneHref} class="lx-call" data-analytics-event="click_call"
-      ><Phone size={16} aria-hidden="true" /> Call us</a
-    >
-    <button
-      class="lx-menu-toggle"
-      type="button"
-      aria-label="Open main menu"
-      aria-expanded="false"
-      aria-controls="lx-mobile-menu"
-      data-menu-toggle
-    >
-      <span class="lx-icon-open"><Menu size={26} aria-hidden="true" /></span>
-      <span class="lx-icon-close"><X size={26} aria-hidden="true" /></span>
-    </button>
   </div>
-  <nav id="lx-mobile-menu" class="lx-mobile-menu" aria-label="Mobile">
-    {
-      navItems.map((item) => {
-        const active = isActive(item.href);
-        return (
-          <a href={item.href} class:list={[{ active }]} aria-current={active ? "page" : undefined}>
-            {item.label}
-          </a>
-        );
-      })
-    }
-  </nav>
 </header>
 
-<script>
-  function setupMenu() {
-    const header = document.querySelector(".lx-header");
-    const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-    if (!header || !toggle) return;
-    toggle.addEventListener("click", () => {
-      const open = header.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close main menu" : "Open main menu");
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("mobile-menu-btn");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    var openIcon = btn.querySelector(".menu-icon-open");
+    var closeIcon = btn.querySelector(".menu-icon-close");
+    btn.addEventListener("click", function () {
+      var expanded = menu.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(expanded));
+      btn.setAttribute("aria-label", expanded ? "Close main menu" : "Open main menu");
+      if (openIcon) openIcon.classList.toggle("hidden", expanded);
+      if (closeIcon) closeIcon.classList.toggle("hidden", !expanded);
     });
-  }
-  setupMenu();
+  })();
 </script>

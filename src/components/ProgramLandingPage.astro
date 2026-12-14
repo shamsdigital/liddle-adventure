@@ -1,10 +1,7 @@
 ---
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import CTASection from "./CTASection.astro";
+import { Image } from "astro:assets";
 import FAQSection from "./FAQSection.astro";
-import OptimizedImage from "./OptimizedImage.astro";
-import PageHero from "./PageHero.astro";
-import SectionIntro from "./SectionIntro.astro";
+import TrustBlock from "./TrustBlock.astro";
 import type { ProgramPageDef } from "../data/programPages";
 import { getProgramPage } from "../data/programPages";
 import { brand, pages, programs } from "../data/site";
@@ -16,12 +13,12 @@ interface Props {
 
 const { page } = Astro.props;
 const programBlocks = page.programSlugs
-  .map(slug => programs.find(p => p.slug === slug))
-  .filter(Boolean);
-const heroImage = programBlocks[0]?.image;
-const relatedPages = page.relatedSlugs
-  .map(slug => getProgramPage(slug))
-  .filter(Boolean);
+  .map((slug) => programs.find((p) => p.slug === slug))
+  .filter((p): p is (typeof programs)[number] => Boolean(p));
+const lead = programBlocks[0];
+const relatedPages = page.relatedSlugs.map((slug) => getProgramPage(slug)).filter((p): p is ProgramPageDef => Boolean(p));
+const curricula = [...new Set(programBlocks.map((p) => p.curriculum))].join(" and ");
+const icon = page.slug;
 ---
 
 <BaseLayout
@@ -32,141 +29,102 @@ const relatedPages = page.relatedSlugs
   breadcrumbParent={{ name: "Programs", path: pages.programs.path }}
   faq={page.faqs}
 >
-  <PageHero
-    eyebrow={page.heroEyebrow}
-    title={page.heroTitle}
-    body={page.heroBody}
-    accent="blue"
-    image={heroImage}
-    cta={{ label: "Book a tour", href: "/enroll#tour", event: "click_tour" }}
-  />
-  <section class="age-groups-section">
-    <div class="container">
-      <SectionIntro
-        eyebrow="Program details"
-        title="What families can expect."
-        body="The overview below matches our classroom goals and Frog Street curriculum for this age group at Liddle Adventures Learning Academy."
-      />
-      <div class="age-groups-stack">
+  <article class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-6 flex items-start gap-4">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-plum text-white" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            {icon === "infant-care" && <Fragment><path d="M9 12h.01" /><path d="M15 12h.01" /><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /></Fragment>}
+            {icon === "preschool-pre-k" && <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />}
+            {icon === "before-after-school" && <Fragment><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" /><path d="M8 10h8" /><path d="M8 18h8" /><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></Fragment>}
+            {icon === "summer-camp" && <Fragment><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></Fragment>}
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-dark">{page.heroEyebrow}</p>
+          <h1 class="text-3xl font-bold text-plum sm:text-4xl">{page.heroTitle}</h1>
+          {lead && <p class="mt-2 text-lg text-gray-700">{lead.tagline}</p>}
+        </div>
+      </div>
+
+      <p class="mb-8 text-lg leading-relaxed text-gray-800">{page.heroBody}</p>
+
+      {
+        lead && (
+          <div class="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl shadow-md">
+            <Image
+              src={lead.image}
+              alt={`${lead.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 896px) 100vw, 896px"
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        )
+      }
+
+      <div class="mb-10 space-y-8">
         {
-          programBlocks.map((program, index) => (
-            <article class={`programs-intro-copy age-group-card tone-${index % 4}`} id={program!.slug}>
-              <div class="programs-intro-visual">
-                <span class="blob blob-a"></span>
-                <span class="blob blob-b"></span>
-                <span class="blob blob-c"></span>
-                <OptimizedImage
-                  src={program!.image}
-                  alt={`${program!.title} at Liddle Adventures Learning Academy in Hillsville, VA`}
-                  width={520}
-                  height={390}
-                  loading="lazy"
-                />
+          programBlocks.map((program) => (
+            <section id={program.slug} class="scroll-mt-36" aria-labelledby={`${program.slug}-heading`}>
+              {programBlocks.length > 1 && (
+                <p class="text-sm font-semibold uppercase tracking-wide text-gold-dark">{program.age}</p>
+              )}
+              <h2 id={`${program.slug}-heading`} class="mb-3 text-2xl font-bold text-plum">{program.title}</h2>
+              <div class="space-y-4 text-lg text-gray-700">
+                <p><strong class="text-gray-900">{program.summary}</strong> {program.description}</p>
               </div>
-              <div class="programs-intro-text">
-                <span class="eyebrow">{program!.age}</span>
-                <h2>{program!.title}</h2>
-                <p class="age-group-tagline">{program!.tagline}</p>
-                <p>
-                  <strong>{program!.summary}</strong> {program!.description}
-                </p>
-                <div class="programs-intro-pills">
-                  <span>{program!.curriculum}</span>
-                </div>
-              </div>
-            </article>
+            </section>
           ))
         }
       </div>
-    </div>
-  </section>
-  <section class="container program-landing-links">
-    <h2>Explore more</h2>
-    <ul class="program-landing-link-list">
-      <li><a href={pages.programs.path}>All programs</a></li>
-      <li><a href={pages.curriculums.path}>Curriculum &amp; readiness</a></li>
-      <li><a class="is-primary" href={pages.registration.path}>Enroll or book a tour</a></li>
-      {
-        relatedPages.map(related => (
-          <li>
-            <a href={related!.path}>
-              {related!.breadcrumbName}
-              <ArrowUpRight size={16} />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="program-landing-nap">
-      {brand.name} · {brand.address.street}, {brand.address.city},{" "}
-      {brand.address.region} {brand.address.postalCode} ·{" "}
-      <a href={brand.phoneHref} data-analytics-event="click_call">{brand.phone}</a>
-    </p>
-  </section>
-  <FAQSection items={page.faqs} />
-  <CTASection />
-</BaseLayout>
 
-<style>
-  .program-landing-links {
-    padding-block: 2rem 1rem;
-  }
-  .program-landing-links h2 {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-  }
-  .program-landing-link-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 12px;
-  }
-  .program-landing-link-list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 2px solid var(--navy);
-    border-radius: 4px;
-    background: var(--white);
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 700;
-    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease), box-shadow 180ms var(--ease), gap 180ms var(--ease);
-  }
-  .program-landing-link-list a:hover {
-    background: var(--navy);
-    color: var(--white);
-    gap: 10px;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px #3d0b7820;
-  }
-  .program-landing-link-list a.is-primary {
-    background: var(--navy);
-    color: var(--white);
-  }
-  .program-landing-link-list a.is-primary:hover {
-    background: var(--navy-2);
-    border-color: var(--navy-2);
-  }
-  .program-landing-nap {
-    font-size: 16px;
-    color: var(--muted);
-    max-width: 42rem;
-  }
-  .program-landing-nap a {
-    color: var(--navy);
-    font-weight: 700;
-    white-space: nowrap;
-    border-bottom: 2px solid var(--navy);
-    padding-bottom: 2px;
-    transition: color 180ms ease, border-color 180ms ease;
-  }
-  .program-landing-nap a:hover {
-    color: var(--coral);
-    border-color: var(--coral);
-  }
-</style>
+      <section class="mb-10 rounded-xl border border-gold/30 bg-gradient-to-br from-gold/15 to-plum/5 p-6" aria-labelledby="curriculum-heading">
+        <h2 id="curriculum-heading" class="mb-2 text-xl font-bold text-plum">Frog Street curriculum</h2>
+        <p class="text-gray-700">
+          {curricula} guides daily lesson plans with play-based, research-backed activities.
+          <a href="/curriculum" class="font-semibold text-plum underline decoration-gold underline-offset-2">See our curriculum</a>.
+        </p>
+      </section>
+
+      <div class="mb-12 flex flex-wrap gap-4">
+        <a href={brand.phoneHref} class="inline-flex min-h-6 items-center rounded-lg bg-gold px-8 py-3 font-semibold text-plum-deep hover:bg-gold-hover" data-analytics-event="click_call">
+          Call to schedule a tour
+        </a>
+        <a href="/enroll#tour" class="inline-flex min-h-6 items-center rounded-lg border-2 border-plum px-8 py-3 font-semibold text-plum hover:bg-plum hover:text-white" data-analytics-event="click_tour">
+          Book a Liddle Adventures tour
+        </a>
+        <a href={pages.programs.path} class="inline-flex min-h-6 items-center font-semibold text-plum underline">View all childcare programs</a>
+      </div>
+
+      {
+        relatedPages.length > 0 && (
+          <section aria-labelledby="related-heading">
+            <h2 id="related-heading" class="mb-4 text-xl font-bold text-plum">Related programs</h2>
+            <ul class="flex flex-wrap gap-3">
+              {relatedPages.map((rel) => (
+                <li>
+                  <a href={rel.path} class="inline-flex min-h-6 items-center rounded-full border border-plum/20 bg-white px-4 py-2 font-medium text-plum hover:border-gold">
+                    {rel.breadcrumbName}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <p class="mt-10 text-sm text-gray-600">
+        {brand.name} · {brand.address.street}, {brand.address.city}, {brand.address.region} {brand.address.postalCode} ·{" "}
+        <a href={brand.phoneHref} class="font-semibold text-plum" data-analytics-event="click_call">{brand.phone}</a>
+      </p>
+    </div>
+  </article>
+
+  <FAQSection items={page.faqs} tone="cream" />
+  <TrustBlock />
+</BaseLayout>

@@ -2,17 +2,17 @@ import { siteUrl } from "./site";
 
 /** ISO date (YYYY-MM-DD) per canonical URL; shared by the sitemap lastmod and schema dateModified (no visible stamp since 2026-12-11). */
 export const pageLastModified: Record<string, string> = {
-  [`${siteUrl}/`]: "2026-12-11",
-  [`${siteUrl}/our-team`]: "2026-12-11",
-  [`${siteUrl}/curriculum`]: "2026-12-11",
-  [`${siteUrl}/programs`]: "2026-12-11",
-  [`${siteUrl}/programs/infant-care`]: "2026-12-11",
-  [`${siteUrl}/programs/preschool-pre-k`]: "2026-12-11",
-  [`${siteUrl}/programs/before-after-school`]: "2026-12-11",
-  [`${siteUrl}/programs/summer-camp`]: "2026-12-11",
-  [`${siteUrl}/enroll`]: "2026-12-11",
-  [`${siteUrl}/contact`]: "2026-12-11",
-  [`${siteUrl}/privacy`]: "2026-10-14",
+  [`${siteUrl}/`]: "2026-12-15",
+  [`${siteUrl}/our-team`]: "2026-12-15",
+  [`${siteUrl}/curriculum`]: "2026-12-15",
+  [`${siteUrl}/programs`]: "2026-12-15",
+  [`${siteUrl}/programs/infant-care`]: "2026-12-15",
+  [`${siteUrl}/programs/preschool-pre-k`]: "2026-12-15",
+  [`${siteUrl}/programs/before-after-school`]: "2026-12-15",
+  [`${siteUrl}/programs/summer-camp`]: "2026-12-15",
+  [`${siteUrl}/enroll`]: "2026-12-15",
+  [`${siteUrl}/contact`]: "2026-12-15",
+  [`${siteUrl}/privacy`]: "2026-12-15",
 };
 
 export function lastModifiedForPath(path: string): string {

@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+  narrow?: boolean;
+}
+
+const { class: className, narrow = false } = Astro.props;
+---
+
+<div class:list={["site-container w-full", narrow && "!max-w-4xl", className]}>
+  <slot />
+</div>
