@@ -21,6 +21,8 @@ const heroPreloadSrcSet = heroPreload.map((img, i) => `${img.src} ${heroSlideWid
 
 const childCareServices = [
   { title: "Infant Care", ages: "Birth – 15 months", href: "/programs/infant-care" },
+  { title: "Wobbler Care", ages: "16 – 23 months", href: "/programs#wobbler" },
+  { title: "Toddler Care", ages: "2 years", href: "/programs#toddler" },
   { title: "Preschool & Pre-K", ages: "3 – 5 years", href: "/programs/preschool-pre-k" },
   { title: "Before & After School", ages: "Ages 5 – 12", href: "/programs/before-after-school" },
   { title: "Summer Camp", ages: "Ages 5 – 12", href: "/programs/summer-camp" },
@@ -125,10 +127,10 @@ function curriculumId(title: string) {
         <p class="text-xs font-bold uppercase tracking-wider text-gold-dark">Child Care Services</p>
         <h2 id="child-care-services-heading" class="mt-3 text-3xl font-bold text-plum md:text-4xl">Full-day care for every stage</h2>
         <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-800">
-          Infant care from birth, preschool and Pre-K, school-age care, and summer camp, all in one Hillsville center.
+          Infant, wobbler, and toddler care, preschool and Pre-K, school-age care, and summer camp, all in one Hillsville center.
         </p>
       </div>
-      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           childCareServices.map((item) => (
             <li>

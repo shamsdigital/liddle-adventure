@@ -49,7 +49,7 @@ ${mealLines}
 ## How to enroll
 1. Book a tour: call ${brand.phone} or email ${brand.email}. Details: ${siteUrl}/enroll#tour
 2. Register online through Procare: ${brand.registrationUrl}
-3. Prepare: birth certificate copy, immunization / well-child visit copy, school entrance health form, medication consent form, registration fee.
+3. Prepare: birth certificate copy, immunization / well-child visit copy, school entrance health form, child enrollment packet, registration fee.
 
 ## Leadership
 ${leadershipLines}

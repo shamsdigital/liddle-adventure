@@ -72,7 +72,7 @@ export const enrollmentChecklist = [
   "Birth Certificate Copy",
   "Immunization / Well Child Visit Copy",
   "School Entrance Health Form",
-  "Medication Consent Form",
+  "Child Enrollment Packet",
   "Registration Fee",
 ];
 
